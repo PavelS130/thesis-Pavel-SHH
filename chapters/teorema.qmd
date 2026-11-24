@@ -131,7 +131,7 @@ Para $n\geq 0$, definimos recursivamente la sucesión de procesos estocásticos:
 
 $$
     \begin{aligned}
-        Z_{n+1}(t) & := Z_0 +\int _0^t f(Z_n(s-))\,ds+\int_0^t g(Z(s-))\,dW(s)\\ 
+        Z_{n+1}(t) & := Z_0 +\int _0^t f(Z_n(s-))\,ds+\int_0^t g(Z_n(s-))\,dW(s)\\ 
         & \qquad\qquad + \int_0^t h(Z_n(s-))\,d\widetilde{N}(s).
     \end{aligned}
 $$ {#eq-4.07}
