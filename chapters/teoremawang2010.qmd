@@ -14,7 +14,9 @@ format:
 
 # Estabilidad media cuadrática del Método CSTM {#sec-cap5}
 
-Habiendo establecido en la @sec-cap4 el andamiaje teórico que garantiza la existencia, unicidad y regularidad de las soluciones para ecuaciones diferenciales estocásticas (EDEs) generales con saltos, resulta natural preguntarse no solo si el modelo está bien planteado, sino también cómo se comportan sus soluciones a largo plazo y cómo pueden aproximarse numéricamente. Para abordar estas cuestiones de manera rigurosa y gradual, en este capítulo nos centraremos en el análisis de una ecuación diferencial estocástica lineal con saltos, que servirá como problema de prueba para estudiar la estabilidad de los métodos numéricos y su capacidad para reproducir el comportamiento de la solución exacta.
+En el @sec-cap4 establecimos los fundamentos teóricos que garantizan la existencia, unicidad y regularidad de las soluciones para ecuaciones diferenciales estocásticas (EDEs) generales con saltos. Una vez que sabemos que el modelo está bien planteado, el siguiente paso natural es estudiar cómo se comportan sus soluciones a largo plazo y de qué manera pueden aproximarse mediante métodos numéricos.
+
+Para abordar estas cuestiones de forma ordenada, en este capítulo analizaremos una ecuación diferencial estocástica lineal con saltos, la cual servirá como problema de prueba para estudiar la estabilidad de los métodos numéricos y su capacidad para reproducir el comportamiento de la solución exacta.
 
 Dicha ecuación se expresa mediante el siguiente sistema lineal:
 
