@@ -1040,7 +1040,7 @@ Para martingalas con saltos, en cambio, no debe sustituirse automáticamente $[M
 
 En conjunto, las desigualdades maximales complementan las isometrías de Itô y las desigualdades analíticas introducidas en las secciones anteriores. La desigualdad de Doob permite estimar el supremo de una martingala a partir de su valor final, mientras que BDG relaciona dicho supremo con su variación cuadrática. Estas herramientas serán utilizadas para controlar las integrales estocásticas y obtener estimaciones uniformes en el tiempo, necesarias para el análisis de existencia, unicidad y convergencia fuerte de las EDEs con saltos y del método numérico $\text{CSS}\theta$.
 
-Habiendo asegurado el control de los supremos de las martingalas, el último eslabón para cerrar las estimaciones temporales requiere transformar desigualdades integrales y discretas en cotas explícitas. Además, debemos conectar la convergencia en probabilidad con la convergencia casi segura. En la siguiente sección se establecen el lema de Borel-Cantelli y las desigualdades de Gronwall, continua y discreta, que actuarán como el mecanismo de cierre para las demostraciones de los capítulos subsecuentes.
+Habiendo asegurado el control de los supremos de las martingalas, el último eslabón para cerrar las estimaciones temporales requiere transformar desigualdades integrales y discretas en cotas explícitas. Además, debemos conectar la convergencia en probabilidad con la convergencia casi segura. En la siguiente sección se establecen el lema de Borel-Cantelli y las desigualdades de Gronwall, continua y discreta, que actuarán como las herramientasde cierre para las demostraciones de los capítulos subsecuentes.
 
 :::
 

@@ -26,7 +26,7 @@ $$ {#eq-5.01}
 
 con condición inicial $X(0) = X_0$, donde $a, b, c \in \mathbb{R}$ son constantes, $W(t)$ es un movimiento browniano estándar y $N(t)$ es un proceso de Poisson con intensidad $\lambda > 0$, definido sobre un espacio de probabilidad filtrado $(\Omega, \mathcal{F}, (\mathcal{F}_t)_{t \geq 0}, \mathbb{P})$.
 
-A lo largo de este capítulo, deduciremos la solución explícita de este sistema utilizando la fórmula de Itô para procesos de difusión con saltos. Posteriormente, analizaremos su $\textbf{estabilidad media cuadrática}$, determinando la condición exacta bajo la cual la solución analítica decae asintóticamente a cero. Finalmente, introduciremos un esquema numérico básico, el método Theta Compensado Estocástico (CSTM), demostrando bajo qué condiciones las aproximaciones discretas logran heredar la estabilidad del sistema continuo. Este análisis lineal servirá como el cimiento metodológico para la @sec-cap6, donde enfrentaremos el caso no lineal con crecimiento polinomial mediante el método $\text{CSS}\theta$.
+A lo largo de este capítulo, deduciremos la solución explícita de este sistema utilizando la fórmula de Itô para procesos de difusión con saltos. Posteriormente, analizaremos su $\textbf{estabilidad media cuadrática}$, determinando la condición exacta bajo la cual la solución analítica decae asintóticamente a cero. Finalmente, introduciremos un esquema numérico básico, el método Theta Compensado Estocástico (CSTM), demostrando bajo qué condiciones las aproximaciones discretas logran heredar la estabilidad del sistema continuo. Este análisis lineal servirá como el cimiento metodológico para el @sec-cap6, donde enfrentaremos el caso no lineal con crecimiento polinomial mediante el método $\text{CSS}\theta$.
 
 :::
 
@@ -188,7 +188,7 @@ $$
     \end{aligned}
 $$
 
-Dado que $X_0$ es la condición inicial determinita (es decir , no es una variable aleatoria), y aprovechando la independencia entre el movimiento browniano $W(t)$ y el proceso de Poisson $N(t)$, al obtener el valor esperado del segundo momento tenemos
+Dado que $X_0$ es la condición inicial, y aprovechando la independencia entre el movimiento browniano $W(t)$ y el proceso de Poisson $N(t)$, al obtener el valor esperado del segundo momento tenemos
 
 $$
     \mathbb{E}[|X(t)|^2] = |X_0|^2\mathbb{E}\left[|\exp\left((2a-b^2)t+2bW(t)\right)|\right]\mathbb{E}[(1+c)^{2N(t)}].
@@ -217,7 +217,7 @@ $$
     \mathbb{E}\left[(1+c)^{2N(t)}\right] = \exp\left(\lambda t (e^{2\ln(1+c)}-1)\right)=\exp(\lambda t((1+c)^2)-1).
 $$
 
-Desarrollando el término álgebraico, obtenemos $(1+c)^2-1=1+2c+c^2-1=c(2+c)$. Por lo que al sustituir tenemos
+Desarrollando el término algebraico, obtenemos $(1+c)^2-1=1+2c+c^2-1=c(2+c)$. Por lo que al sustituir tenemos
 
 $$
     \mathbb{E}\left[(1+c)^{2N(t)}\right] = \exp(\lambda c(2+c)t). 

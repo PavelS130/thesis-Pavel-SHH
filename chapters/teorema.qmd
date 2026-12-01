@@ -256,7 +256,7 @@ $$
     L(s):= \int_0^s h(Z_0)\, d\widetilde{N}(s),
 $$
 
-podemos afirmar que es una martingala cuadrado-integrable. Utilizando @thm-maximaldoob y @thm-isometriaito para el proceso de Poisson compensado, donde la variación cuadratica es $[L]_t=\lambda\int_0^t |h(Z_0)|^2du$, obtenemos
+podemos afirmar que es una martingala cuadrado-integrable. Utilizando @thm-maximaldoob y @thm-isometriaito para el proceso de Poisson compensado, donde la variación cuadrática es $[L]_t=\lambda\int_0^t |h(Z_0)|^2du$, obtenemos
 
 $$
     \begin{aligned}
@@ -275,7 +275,7 @@ $$
 \end{aligned}
 $$ {#eq-4.015}
 
-Para acotar la @eq-4.015 utilizando la condición de crecimiento lineal dada en la @eq-4.03, dfinimos la constante $C_1(t):=\max{\{3t,12,12\lambda\}}$, notemos que 
+Para acotar la @eq-4.015 utilizando la condición de crecimiento lineal dada en la @eq-4.03, definimos la constante $C_1(t):=\max{\{3t,12,12\lambda\}}$, notemos que 
 
 $$
     \begin{aligned}
@@ -525,7 +525,7 @@ $$
 d_k(s) \leq \frac{C_2(s)^k K_3^k}{k!} = \frac{s^k C_1(s)^k K_3^k}{k!}.
 $$
 
-Observemos que la función $C_1(t)$ es no decreciente en $t$, ya que es el máximo de funciones no decrecientes. Por lo tanto, para todo $0\leq s\leq t$, se cumple que $C_1(s)\leq C_1(t)$. Esto nos permite acotar el integranndo de la siguiente manera 
+Observemos que la función $C_1(t)$ es no decreciente en $t$, ya que es el máximo de funciones no decrecientes. Por lo tanto, para todo $0\leq s\leq t$, se cumple que $C_1(s)\leq C_1(t)$. Esto nos permite acotar el integrando de la siguiente manera 
 
 $$
 d_k(s) \leq \frac{s^k C_1(t)^k K_3^k}{k!}.
@@ -558,7 +558,7 @@ $$
 d_n(t) \leq \frac{C_2(t)^n K_3^n}{n!}.
 $$
 
-A continuación, demostraremos que la sucesión que la sucesión $\{Z_n(t)\}_{n\in \mathbb{N}}$ es una sucesión de Cauchy en el espacio $L^2(\Omega,\mathcal{F},\mathbb{P})$, el cual es un espacio de Banach bajo la norma $\|Y\|_2:=[\mathbb{E}(|Y|^2)]^{1/2}$.
+A continuación, demostraremos que la sucesión $\{Z_n(t)\}_{n\in \mathbb{N}}$ es una sucesión de Cauchy en el espacio $L^2(\Omega,\mathcal{F},\mathbb{P})$, el cual es un espacio de Banach bajo la norma $\|Y\|_2:=[\mathbb{E}(|Y|^2)]^{1/2}$.
 
 Sean $m,n \in \mathbb{N}$, sin perdida de generalidad, supongamos que $m<n$. Aplicando la desigualdad triangular para la norma $\|\cdot\|_2$, podemos afirmmar que para cada $0\leq s\leq t$ se cumple
 
@@ -657,7 +657,7 @@ $$
     \|Z(s)-Z_n(s)\|_2\leq \|Z(s)-Z_m(s)\|_2+\|Z_m(s)-Z_n(s)\|_2.
 $$
 
-Tomando límite cuando $m\rightarrow\infty$ en ambos lados y utilizando lla convergencia en $L^2$ dada por la por la @eq-4.030, el primer término del lado derecho se anula. Además, dado que ya demostramos que la serie de cotas converge, el segundo término está acotado por la cola de la serie: 
+Tomando límite cuando $m\rightarrow\infty$ en ambos lados y utilizando lla convergencia en $L^2$ dada por la @eq-4.030, el primer término del lado derecho se anula. Además, dado que ya demostramos que la serie de cotas converge, el segundo término está acotado por la cola de la serie: 
 
 $$
     \lim\limits_{m\rightarrow\infty} \|Z_m(s)-Z_n(s)\|_2\leq \lim\limits_{m\rightarrow\infty}\sum\limits_{r=n+1}^m\frac{C_2(t)^{r/2}K_3^{r/2}}{(r!)^{1/2}}=\sum\limits_{r=n+1}^{\infty}\frac{C_2(t)^{r/2}K_3^{r/2}}{(r!)^{1/2}}.
@@ -880,7 +880,7 @@ $$
 
 ::: {.proof style="text-align: justify"}
 
-Veamos ahora que dicha solución es única. Supongamos que $Z^{(1)}= (Z^{(1)}(t))_{t \geq 0}$ y $Z^{(2)} = (Z^{(2)}(t))_{t \geq 0}$ son dos soluciones fuertes de la EDE modificada dada en la @eq-6.01. Es decir, son procesos adaptados, càdlàg, cuadrado-integrables y que satisfacen, para todo $t \geq 0$, las ecuaciones integrales:
+Veamos ahora que dicha solución es única. Supongamos que $Z^{(1)}= (Z^{(1)}(t))_{t \geq 0}$ y $Z^{(2)} = (Z^{(2)}(t))_{t \geq 0}$ son dos soluciones fuertes de la EDE modificada dada en la @eq-4.01. Es decir, son procesos adaptados, càdlàg, cuadrado-integrables y que satisfacen, para todo $t \geq 0$, las ecuaciones integrales:
 
 $$
 \begin{aligned}
@@ -1164,7 +1164,7 @@ $$
     Z_0^{(m)}(\omega)=Z_0(\omega)=Z_0^{(n)} \text{   para todo $\omega\in \Omega_N$}.
 $$ {#eq-4.039}
 
-Es deicr, en $\Omega_N$, las condiciones iniciales de $Z^{(m)}$ y $Z^{(n)}$ coinciden. Por la unicidad demostrada anteriormente, se sigue que para todo $t\geq 0$
+Es decir, en $\Omega_N$, las condiciones iniciales de $Z^{(m)}$ y $Z^{(n)}$ coinciden. Por la unicidad demostrada anteriormente, se sigue que para todo $t\geq 0$
 
 $$
     Z^{(m)}(t)=Z^{(n)}(t),\quad \text{para casi todo}\ \omega\in\Omega_N

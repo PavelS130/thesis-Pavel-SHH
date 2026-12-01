@@ -36,7 +36,7 @@ con condición inicial $X(0-)=X_0$, donde
 
 definidos sobre un espacio de probabilidad filtrado $(\Omega,\mathcal{F},(\mathcal{F}_t)_{t\geq 0}, \mathbb{P})$. La solución de esta ecuación se aproximará mediante una discretización temporal con paso constante $\Delta t>0$, generando una sucesión $Y_n$ que aproxima los valores de la solución exacta $X(t)$ en los puntos de la malla $t_n=n\Delta t$.
 
-Para facilitar el manejo análitico y numérico de los saltos, introducimos el proceso de Poisson compensado definido por
+Para facilitar el manejo analítico y numérico de los saltos, introducimos el proceso de Poisson compensado definido por
 
 $$
   \widetilde{N}(t):=N(t)-\lambda t,\quad t\geq 0.
@@ -58,7 +58,7 @@ $$ {#eq-6.03}
 
 Esta formulación resulta especialmente útil en el análisis numérico, pues permite separar de manera natural la componente determinista de la componente puramente martingala del sistema, facilitando así el estudio de las propiedades de convergencia y estabilidad del esquema.
 
-Con el propósito de aproximar la solución de la @eq-6.01, fijamos un horizonte $T>0$ y construimos una discretización uniforme del intervalo $[0,T]$. Sea $N_T\in \mathbb{N}$ el número de subintervalos de la partición, y definimos el tamaño del paso $\Delta t= T/N_T$ junto con los nodos de la malla $t_n=n\Delta t$ para $n=1,\ldots, N_T$. A partir de esta malla, el método $\text{CSS}\theta$ genera dos suceciones de aproximacciones numéricas, $\{Y_n^{*}\}_{n=0}^{N_T}$ y $\{Y_n\}_{n=0}^{N_T}$, que aproximan los valores de la solución exacta $X(t)$ en los puntos de la malla.
+Con el propósito de aproximar la solución de la @eq-6.01, fijamos un horizonte $T>0$ y construimos una discretización uniforme del intervalo $[0,T]$. Sea $N_T\in \mathbb{N}$ el número de subintervalos de la partición, y definimos el tamaño del paso $\Delta t= T/N_T$ junto con los nodos de la malla $t_n=n\Delta t$ para $n=1,\ldots, N_T$. A partir de esta malla, el método $\text{CSS}\theta$ genera dos sucesiones de aproximacciones numéricas, $\{Y_n^{*}\}_{n=0}^{N_T}$ y $\{Y_n\}_{n=0}^{N_T}$, que aproximan los valores de la solución exacta $X(t)$ en los puntos de la malla.
 :::
 
 ::: {#def-CSS style="text-align: justify"}
@@ -112,7 +112,7 @@ $$
   \end{aligned}
 $$ {#eq-6.07}
 
-  Alternativamente, la extensión continua $\overline{Y}(t)$ admite una representación integral que resulta de pparticular utilidad en las demostraciones de convergencia. En efecto, puede verificarse
+  Alternativamente, la extensión continua $\overline{Y}(t)$ admite una representación integral que resulta de particular utilidad en las demostraciones de convergencia. En efecto, puede verificarse
 
 $$
   \begin{aligned}
@@ -574,7 +574,7 @@ $$
   Y_n=Y_n^*-\theta\Delta tf_{\lambda}(Y_n^*),
 $$ {#eq-6.27}
 
-de donde tammbién podemos expresar $f_{\lambda}(Y_n^*)\Delta t$ como
+de donde también podemos expresar $f_{\lambda}(Y_n^*)\Delta t$ como
 
 $$
   f_{\lambda}(Y_n^*)\Delta t=\frac{Y_n^*-Y_n}{\theta}.
@@ -663,7 +663,7 @@ $$
   2\left(1-\frac{1}{\theta}\right)Y_n\, g(Y_n^*)\Delta W_n+\frac{2}{\theta}Y_n^*g(Y_n^*)\Delta W_n.
 $$ {#eq-6.32}
 
-De manera identica, para la suma de los términos
+De manera idéntica, para la suma de los términos
 
 $$
   2Y_n\, h(Y_n^*)\Delta \widetilde{N}_n+2f_{\lambda}(Y_n^*)\Delta t\, h(Y_n^*)\Delta \widetilde{N}_n.
@@ -1070,7 +1070,7 @@ $$
   (2p-1)!!=1\cdot 3\cdot 5\cdots(2p-1).
 $$
 
-Procedicendo por inducción, para nuestro caso base, para $p=1$ es claro que $\mathbb{E}[Z^2]=Var(Z)=1$. Por definición, se tiene que $(2\cdot 1-1)!!=1!!=1$. Por lo tanto, la igualdad se cumple para $p=1$,
+Procediendo por inducción, para nuestro caso base, para $p=1$ es claro que $\mathbb{E}[Z^2]=Var(Z)=1$. Por definición, se tiene que $(2\cdot 1-1)!!=1!!=1$. Por lo tanto, la igualdad se cumple para $p=1$,
 
 $$
   \mathbb{E}[Z^2]=1=(2\cdot 1-1)!!
@@ -1931,7 +1931,7 @@ $$
 \end{aligned}
 $$
 
-Notemos que la tomar valor esperado, tenemos como resultado la primera cota de la @eq-6.84
+Notemos que al tomar valor esperado, tenemos como resultado la primera cota de la @eq-6.84
 
 $$
 \begin{aligned}
@@ -1995,7 +1995,7 @@ $$
 \end{aligned}
 $$ {#eq-6.86}
 
-Notemos que por la construcción de las cotas para el cuarto y quinto término de la @eq-6.42, estás dadas por la @eq-6.55 y @eq-6.56 respectivamente, tenemos que
+Notemos que por la construcción de las cotas para el cuarto y quinto término de la @eq-6.42, la cuales están dadas por la @eq-6.55 y @eq-6.56 respectivamente, tenemos que
 
 $$
   \begin{aligned}
@@ -2004,7 +2004,7 @@ $$
   \end{aligned}
 $$
 
-Sustituyendo esto en @eq-6.86
+Sustituyendo esto en la @eq-6.86
 
 $$
 \begin{aligned}
@@ -2640,7 +2640,7 @@ donde $X(t)$ es la solución exacta de la @eq-6.01.
 
 
 ::: {.proof style="text-align: justify"}
-Comenzaremos acotanto la solución exacta denotada por $X(t)$ y definida en la @eq-6.01. Vamos a establecer una cota para el momento de orden $p\geq 4$. Consideremos la siguiente función
+Comenzaremos acotando la solución exacta denotada por $X(t)$ y definida en la @eq-6.01. Vamos a establecer una cota para el momento de orden $p\geq 4$. Consideremos la siguiente función
 
 $$
   U(x)=(1+x^2)^{p/2}, \qquad p\geq 4,
@@ -2799,9 +2799,9 @@ Nuestro objetivo es demostrar que $\tau_N\rightarrow T$ casi seguramente cuando 
 > |f(s)-f(t^*)|<\varepsilon,\qquad\forall s\in [t^*,t^*+\delta).
 > $$
 >
-> En particular, $f$ está acotada en $[t^*,t^*+\delta)$, lo que contardice que $|f(t_n)|\rightarrow\infty$ para $t_{n_k}\geq t^*$.
+> En particular, $f$ está acotada en $[t^*,t^*+\delta)$, lo que contradice que $|f(t_n)|\rightarrow\infty$ para $t_{n_k}\geq t^*$.
 >
-> **Caso 2.** $t_{n_k}\rightarrow t^*$ por la izquiera, es decir, $t_{n_k} \uparrow t^*$. Por la propiedad càdlàg de $f$, el límite por la izquierda 
+> **Caso 2.** $t_{n_k}\rightarrow t^*$ por la izquierda, es decir, $t_{n_k} \uparrow t^*$. Por la propiedad càdlàg de $f$, el límite por la izquierda 
 >
 > $$
 > f(t^{*-}) := \lim_{s \uparrow t^*} f(s)
@@ -2949,7 +2949,7 @@ $$
   M_W(t):=\int_0^{t\wedge\tau_N} (1+(X(s-))^2)^{(p-2)/2}X(s-)g(X(s-)) dW(s). 
 $$ {#eq-6.114}
 
-Demostraremos que esta integral estocástica es una martingala, lo cual grantiza que su esperanza sea cero. Para ello, es suficiente probar que el integrando pertenece al espacio $L^2$, es decir, que su norma cuadrada tiene esperanza finita:
+Demostraremos que esta integral estocástica es una martingala, lo cual garantiza que su esperanza sea cero. Para ello, es suficiente probar que el integrando pertenece al espacio $L^2$, es decir, que su norma cuadrada tiene esperanza finita:
 
 $$
 \mathbb{E}\Bigg[\int_0^{t\wedge\tau_N} |(1+X(s-))^{(p-2)/2}X(s-)g(X(s-))|^2\Bigg]<\infty,\quad s\in[0,t\wedge\tau_N]. 
@@ -3538,7 +3538,7 @@ $$
 (1+|x|^2)^2\leq 4(1+|x|^4). 
 $$
 
-Dado que se establece por hipótesis que $p\geq 4$, en la @eq-6.136 garantizamos que para momentos de orden $q\leq p$ de la sokución exacta están uniformemente acotados. En particular para $q=4$, se cumple 
+Dado que se establece por hipótesis que $p\geq 4$, en la @eq-6.136 garantizamos que para momentos de orden $q\leq p$ de la solución exacta están uniformemente acotados. En particular para $q=4$, se cumple 
 
 $$
 \mathbb{E}\Big[|X(t)|^4\Big]\leq \sup_{0\leq \tau\leq T}\mathbb{E}\Big[|X(\tau)|^4\Big]\leq \widehat{C}(1+\mathbb{E}[X_0^4])\leq \infty. 
@@ -3734,7 +3734,7 @@ donde $Y(t)$ es la función escalón definida por @eq-6.06 y $\overline{Y}(t)$ e
 :::
 
 ::: {.proof style="text-align: justify"}
-Tomemos a $t\in[n\Delta t,(n+1)\Delta t]$. Por la función escalonada está definida en @eq-6.06, se tiene que $Y(t)=Y_n^*$, usando la definidición de $Y_n^*$ dada en la @eq-6.04 tenemos entonces $Y(t)=Y_n+\theta f_{\lambda}(Y_n^*)\Delta t$. Con esto, la diferencia entre la función escalonada $Y(t)$ y la extensión continua $\overline{Y}(t)$ obtenemos
+Tomemos a $t\in[n\Delta t,(n+1)\Delta t]$. Por la función escalonada está definida en @eq-6.06, se tiene que $Y(t)=Y_n^*$, usando la definición de $Y_n^*$ dada en la @eq-6.04 tenemos entonces $Y(t)=Y_n+\theta f_{\lambda}(Y_n^*)\Delta t$. Con esto, la diferencia entre la función escalonada $Y(t)$ y la extensión continua $\overline{Y}(t)$ obtenemos
 
 $$
 \begin{aligned}
@@ -3838,7 +3838,7 @@ u & := q+2,\\
 \end{aligned}
 $$
 
-Con estas manupilaciones es posible acotar de manera uniforme la @eq-6.155 de tal forma que tenemos
+Con estas manipulaciones es posible acotar de manera uniforme la @eq-6.155 de tal forma que tenemos
 
 $$
 \begin{aligned}
@@ -4062,7 +4062,7 @@ $$
 :::
 
 ::: {.proof style="text-align: justify"}
-Para análizar la convergencia del método $\text{CSS}\theta$, definimos el proceso de error continuo como la diferencia entre la extensión a tiempo continuo de la aproximación númerica, $Y(t)$, y la solución exacta de la ecuación diferencial estocástica, $X(t)$. Usaremos la siguiente notación para denotar dicho proceso
+Para analizar la convergencia del método $\text{CSS}\theta$, definimos el proceso de error continuo como la diferencia entre la extensión a tiempo continuo de la aproximación númerica, $Y(t)$, y la solución exacta de la ecuación diferencial estocástica, $X(t)$. Usaremos la siguiente notación para denotar dicho proceso
 
 $$
 E(t)=\overline{Y}(t)-X(t). 
@@ -4687,7 +4687,7 @@ $$
 \mathbb{E}\Bigg[\int_0^t |2E(s)(h(Y(s))-h(X(s)))|^2\, ds\Bigg]<\infty, 
 $$ 
 
-es completammente análoga a lo hecho previamente con $M_1(t)$. Por tanto, $M_2(t)$ es una martingala cuadrado-integrable. Ahora bien, para el proceso $M_3(t)$, demostraremos que se cumple 
+es completamente análoga a lo hecho previamente con $M_1(t)$. Por tanto, $M_2(t)$ es una martingala cuadrado-integrable. Ahora bien, para el proceso $M_3(t)$, demostraremos que se cumple 
 
 $$
 \mathbb{E}\Bigg[\int_0^t |2(h(Y(s))-h(X(s)))^2|^2\, ds\Bigg]<\infty.
