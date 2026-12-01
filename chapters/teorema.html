@@ -638,7 +638,7 @@ Z_1(t)-Z_0 = \int_0^t f(Z_0)\,ds + \int_0^t g(Z_0)\,dW(s) + \int_0^t h(Z_0)\,d\w
 <p><span class="math display">\[
     L(s):= \int_0^s h(Z_0)\, d\widetilde{N}(s),
 \]</span></p>
-<p>podemos afirmar que es una martingala cuadrado-integrable. Utilizando <a href="preliminares.html#thm-maximaldoob" class="quarto-xref">Teorema&nbsp;<span>3.15</span></a> y <a href="preliminares.html#thm-isometriaito" class="quarto-xref">Teorema&nbsp;<span>3.13</span></a> para el proceso de Poisson compensado, donde la variación cuadratica es <span class="math inline">\([L]_t=\lambda\int_0^t |h(Z_0)|^2du\)</span>, obtenemos</p>
+<p>podemos afirmar que es una martingala cuadrado-integrable. Utilizando <a href="preliminares.html#thm-maximaldoob" class="quarto-xref">Teorema&nbsp;<span>3.15</span></a> y <a href="preliminares.html#thm-isometriaito" class="quarto-xref">Teorema&nbsp;<span>3.13</span></a> para el proceso de Poisson compensado, donde la variación cuadrática es <span class="math inline">\([L]_t=\lambda\int_0^t |h(Z_0)|^2du\)</span>, obtenemos</p>
 <p><span id="eq-4.014"><span class="math display">\[
     \begin{aligned}
         \mathbb{E}\left[\sup_{0\leq s\leq t}|L(s)|^2\right] &amp; \leq 4\,\mathbb{E}[|L(t)|^2] \\
@@ -653,7 +653,7 @@ Z_1(t)-Z_0 = \int_0^t f(Z_0)\,ds + \int_0^t g(Z_0)\,dW(s) + \int_0^t h(Z_0)\,d\w
     &amp; \leq 3\Bigg( t^2\,\mathbb{E}[|f(Z_0)|^2] + 4t\,\mathbb{E}[|g(Z_0)|^2] + 4\lambda t\,\mathbb{E}[|h(Z_0)|^2] \Bigg).
 \end{aligned}
 \tag{4.13}\]</span></span></p>
-<p>Para acotar la <a href="#eq-4.015" class="quarto-xref">Ecuación&nbsp;<span>4.13</span></a> utilizando la condición de crecimiento lineal dada en la <a href="#eq-4.03" class="quarto-xref">Ecuación&nbsp;<span>4.3</span></a>, dfinimos la constante <span class="math inline">\(C_1(t):=\max{\{3t,12,12\lambda\}}\)</span>, notemos que</p>
+<p>Para acotar la <a href="#eq-4.015" class="quarto-xref">Ecuación&nbsp;<span>4.13</span></a> utilizando la condición de crecimiento lineal dada en la <a href="#eq-4.03" class="quarto-xref">Ecuación&nbsp;<span>4.3</span></a>, definimos la constante <span class="math inline">\(C_1(t):=\max{\{3t,12,12\lambda\}}\)</span>, notemos que</p>
 <p><span class="math display">\[
     \begin{aligned}
         3t^2 &amp; = 3t\cdot t \leq \max{\{3t,12,12\lambda\}}\cdot t = C_1(t)\cdot t,\\
@@ -838,7 +838,7 @@ Z_{n+1}(t) - Z_n(t)
 <p><span class="math display">\[
 d_k(s) \leq \frac{C_2(s)^k K_3^k}{k!} = \frac{s^k C_1(s)^k K_3^k}{k!}.
 \]</span></p>
-<p>Observemos que la función <span class="math inline">\(C_1(t)\)</span> es no decreciente en <span class="math inline">\(t\)</span>, ya que es el máximo de funciones no decrecientes. Por lo tanto, para todo <span class="math inline">\(0\leq s\leq t\)</span>, se cumple que <span class="math inline">\(C_1(s)\leq C_1(t)\)</span>. Esto nos permite acotar el integranndo de la siguiente manera</p>
+<p>Observemos que la función <span class="math inline">\(C_1(t)\)</span> es no decreciente en <span class="math inline">\(t\)</span>, ya que es el máximo de funciones no decrecientes. Por lo tanto, para todo <span class="math inline">\(0\leq s\leq t\)</span>, se cumple que <span class="math inline">\(C_1(s)\leq C_1(t)\)</span>. Esto nos permite acotar el integrando de la siguiente manera</p>
 <p><span class="math display">\[
 d_k(s) \leq \frac{s^k C_1(t)^k K_3^k}{k!}.
 \]</span></p>
@@ -863,7 +863,7 @@ d_{k+1}(t) &amp; \leq \frac{C_1(t)^{k+1} K_3^{k+1} t^{k+1}}{(k+1)!} \\
 <p><span class="math display">\[
 d_n(t) \leq \frac{C_2(t)^n K_3^n}{n!}.
 \]</span></p>
-<p>A continuación, demostraremos que la sucesión que la sucesión <span class="math inline">\(\{Z_n(t)\}_{n\in \mathbb{N}}\)</span> es una sucesión de Cauchy en el espacio <span class="math inline">\(L^2(\Omega,\mathcal{F},\mathbb{P})\)</span>, el cual es un espacio de Banach bajo la norma <span class="math inline">\(\|Y\|_2:=[\mathbb{E}(|Y|^2)]^{1/2}\)</span>.</p>
+<p>A continuación, demostraremos que la sucesión <span class="math inline">\(\{Z_n(t)\}_{n\in \mathbb{N}}\)</span> es una sucesión de Cauchy en el espacio <span class="math inline">\(L^2(\Omega,\mathcal{F},\mathbb{P})\)</span>, el cual es un espacio de Banach bajo la norma <span class="math inline">\(\|Y\|_2:=[\mathbb{E}(|Y|^2)]^{1/2}\)</span>.</p>
 <p>Sean <span class="math inline">\(m,n \in \mathbb{N}\)</span>, sin perdida de generalidad, supongamos que <span class="math inline">\(m&lt;n\)</span>. Aplicando la desigualdad triangular para la norma <span class="math inline">\(\|\cdot\|_2\)</span>, podemos afirmmar que para cada <span class="math inline">\(0\leq s\leq t\)</span> se cumple</p>
 <p><span class="math display">\[
     \begin{aligned}
@@ -934,7 +934,7 @@ d_n(t) \leq \frac{C_2(t)^n K_3^n}{n!}.
 <p><span class="math display">\[
     \|Z(s)-Z_n(s)\|_2\leq \|Z(s)-Z_m(s)\|_2+\|Z_m(s)-Z_n(s)\|_2.
 \]</span></p>
-<p>Tomando límite cuando <span class="math inline">\(m\rightarrow\infty\)</span> en ambos lados y utilizando lla convergencia en <span class="math inline">\(L^2\)</span> dada por la por la <a href="#eq-4.030" class="quarto-xref">Ecuación&nbsp;<span>4.28</span></a>, el primer término del lado derecho se anula. Además, dado que ya demostramos que la serie de cotas converge, el segundo término está acotado por la cola de la serie:</p>
+<p>Tomando límite cuando <span class="math inline">\(m\rightarrow\infty\)</span> en ambos lados y utilizando lla convergencia en <span class="math inline">\(L^2\)</span> dada por la <a href="#eq-4.030" class="quarto-xref">Ecuación&nbsp;<span>4.28</span></a>, el primer término del lado derecho se anula. Además, dado que ya demostramos que la serie de cotas converge, el segundo término está acotado por la cola de la serie:</p>
 <p><span class="math display">\[
     \lim\limits_{m\rightarrow\infty} \|Z_m(s)-Z_n(s)\|_2\leq \lim\limits_{m\rightarrow\infty}\sum\limits_{r=n+1}^m\frac{C_2(t)^{r/2}K_3^{r/2}}{(r!)^{1/2}}=\sum\limits_{r=n+1}^{\infty}\frac{C_2(t)^{r/2}K_3^{r/2}}{(r!)^{1/2}}.
 \]</span></p>
@@ -1084,7 +1084,7 @@ Z_n(t) = Z_0 + \int_0^t f(Z_{n-1}(s-))\,ds &amp; + \int_0^t g(Z_{n-1}(s-))\,dW(s
 \]</span></p>
 </div>
 <div class="proof" style="text-align: justify">
-<p><span class="proof-title"><em>Demostración</em>. </span>Veamos ahora que dicha solución es única. Supongamos que <span class="math inline">\(Z^{(1)}= (Z^{(1)}(t))_{t \geq 0}\)</span> y <span class="math inline">\(Z^{(2)} = (Z^{(2)}(t))_{t \geq 0}\)</span> son dos soluciones fuertes de la EDE modificada dada en la <a href="teorem2017.html#eq-6.01" class="quarto-xref">Ecuación&nbsp;<span>6.1</span></a>. Es decir, son procesos adaptados, càdlàg, cuadrado-integrables y que satisfacen, para todo <span class="math inline">\(t \geq 0\)</span>, las ecuaciones integrales:</p>
+<p><span class="proof-title"><em>Demostración</em>. </span>Veamos ahora que dicha solución es única. Supongamos que <span class="math inline">\(Z^{(1)}= (Z^{(1)}(t))_{t \geq 0}\)</span> y <span class="math inline">\(Z^{(2)} = (Z^{(2)}(t))_{t \geq 0}\)</span> son dos soluciones fuertes de la EDE modificada dada en la <a href="#eq-4.01" class="quarto-xref">Ecuación&nbsp;<span>4.1</span></a>. Es decir, son procesos adaptados, càdlàg, cuadrado-integrables y que satisfacen, para todo <span class="math inline">\(t \geq 0\)</span>, las ecuaciones integrales:</p>
 <p><span class="math display">\[
 \begin{aligned}
 Z^{(i)}(t) &amp; = Z_0 + \int_0^t f(Z^{(i)}(s-))\,ds \\
@@ -1279,7 +1279,7 @@ Z_0^{(n)} \xrightarrow[n \to \infty]{\text{c.s.}} Z_0.
 <p><span id="eq-4.039"><span class="math display">\[
     Z_0^{(m)}(\omega)=Z_0(\omega)=Z_0^{(n)} \text{   para todo $\omega\in \Omega_N$}.
 \tag{4.41}\]</span></span></p>
-<p>Es deicr, en <span class="math inline">\(\Omega_N\)</span>, las condiciones iniciales de <span class="math inline">\(Z^{(m)}\)</span> y <span class="math inline">\(Z^{(n)}\)</span> coinciden. Por la unicidad demostrada anteriormente, se sigue que para todo <span class="math inline">\(t\geq 0\)</span></p>
+<p>Es decir, en <span class="math inline">\(\Omega_N\)</span>, las condiciones iniciales de <span class="math inline">\(Z^{(m)}\)</span> y <span class="math inline">\(Z^{(n)}\)</span> coinciden. Por la unicidad demostrada anteriormente, se sigue que para todo <span class="math inline">\(t\geq 0\)</span></p>
 <p><span class="math display">\[
     Z^{(m)}(t)=Z^{(n)}(t),\quad \text{para casi todo}\ \omega\in\Omega_N
 \]</span></p>
