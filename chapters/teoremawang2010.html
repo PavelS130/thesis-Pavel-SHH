@@ -461,7 +461,7 @@ window.Quarto = {
     dX(t) = aX(t-)dt + bX(t-)dW(t) + cX(t-)dN(t), \qquad t \geq 0,
 \tag{5.1}\]</span></span></p>
 <p>con condición inicial <span class="math inline">\(X(0) = X_0\)</span>, donde <span class="math inline">\(a, b, c \in \mathbb{R}\)</span> son constantes, <span class="math inline">\(W(t)\)</span> es un movimiento browniano estándar y <span class="math inline">\(N(t)\)</span> es un proceso de Poisson con intensidad <span class="math inline">\(\lambda &gt; 0\)</span>, definido sobre un espacio de probabilidad filtrado <span class="math inline">\((\Omega, \mathcal{F}, (\mathcal{F}_t)_{t \geq 0}, \mathbb{P})\)</span>.</p>
-<p>A lo largo de este capítulo, deduciremos la solución explícita de este sistema utilizando la fórmula de Itô para procesos de difusión con saltos. Posteriormente, analizaremos su <span class="math inline">\(\textbf{estabilidad media cuadrática}\)</span>, determinando la condición exacta bajo la cual la solución analítica decae asintóticamente a cero. Finalmente, introduciremos un esquema numérico básico, el método Theta Compensado Estocástico (CSTM), demostrando bajo qué condiciones las aproximaciones discretas logran heredar la estabilidad del sistema continuo. Este análisis lineal servirá como el cimiento metodológico para la <a href="teorem2017.html" class="quarto-xref"><span>Capítulo 6</span></a>, donde enfrentaremos el caso no lineal con crecimiento polinomial mediante el método <span class="math inline">\(\text{CSS}\theta\)</span>.</p>
+<p>A lo largo de este capítulo, deduciremos la solución explícita de este sistema utilizando la fórmula de Itô para procesos de difusión con saltos. Posteriormente, analizaremos su <span class="math inline">\(\textbf{estabilidad media cuadrática}\)</span>, determinando la condición exacta bajo la cual la solución analítica decae asintóticamente a cero. Finalmente, introduciremos un esquema numérico básico, el método Theta Compensado Estocástico (CSTM), demostrando bajo qué condiciones las aproximaciones discretas logran heredar la estabilidad del sistema continuo. Este análisis lineal servirá como el cimiento metodológico para el <a href="teorem2017.html" class="quarto-xref"><span>Capítulo 6</span></a>, donde enfrentaremos el caso no lineal con crecimiento polinomial mediante el método <span class="math inline">\(\text{CSS}\theta\)</span>.</p>
 </div>
 <section id="solución-explícita-y-estabilidad-del-sistema-continuo" class="level2" style="text-align: justify" data-number="5.1">
 <h2 data-number="5.1" class="anchored" data-anchor-id="solución-explícita-y-estabilidad-del-sistema-continuo"><span class="header-section-number">5.1</span> Solución explícita y estabilidad del sistema continuo</h2>
@@ -565,7 +565,7 @@ window.Quarto = {
         &amp; = |X_0|^2\cdot\left|\exp\left((2a-b^2)t+2bW(t)\right)\right|\cdot (1+c)^{2N(t)}.
     \end{aligned}
 \]</span></p>
-<p>Dado que <span class="math inline">\(X_0\)</span> es la condición inicial determinita (es decir , no es una variable aleatoria), y aprovechando la independencia entre el movimiento browniano <span class="math inline">\(W(t)\)</span> y el proceso de Poisson <span class="math inline">\(N(t)\)</span>, al obtener el valor esperado del segundo momento tenemos</p>
+<p>Dado que <span class="math inline">\(X_0\)</span> es la condición inicial, y aprovechando la independencia entre el movimiento browniano <span class="math inline">\(W(t)\)</span> y el proceso de Poisson <span class="math inline">\(N(t)\)</span>, al obtener el valor esperado del segundo momento tenemos</p>
 <p><span id="eq-5.04"><span class="math display">\[
     \mathbb{E}[|X(t)|^2] = |X_0|^2\mathbb{E}\left[|\exp\left((2a-b^2)t+2bW(t)\right)|\right]\mathbb{E}[(1+c)^{2N(t)}].
 \tag{5.4}\]</span></span></p>
@@ -586,7 +586,7 @@ window.Quarto = {
 <p><span class="math display">\[
     \mathbb{E}\left[(1+c)^{2N(t)}\right] = \exp\left(\lambda t (e^{2\ln(1+c)}-1)\right)=\exp(\lambda t((1+c)^2)-1).
 \]</span></p>
-<p>Desarrollando el término álgebraico, obtenemos <span class="math inline">\((1+c)^2-1=1+2c+c^2-1=c(2+c)\)</span>. Por lo que al sustituir tenemos</p>
+<p>Desarrollando el término algebraico, obtenemos <span class="math inline">\((1+c)^2-1=1+2c+c^2-1=c(2+c)\)</span>. Por lo que al sustituir tenemos</p>
 <p><span class="math display">\[
     \mathbb{E}\left[(1+c)^{2N(t)}\right] = \exp(\lambda c(2+c)t).
 \]</span></p>
