@@ -474,7 +474,7 @@ window.Quarto = {
 <li><span class="math inline">\(\{N(t)\}_{t\geq 0}\)</span> es un proceso de Poisson con intensidad <span class="math inline">\(\lambda &gt;0\)</span>,</li>
 </ul>
 <p>definidos sobre un espacio de probabilidad filtrado <span class="math inline">\((\Omega,\mathcal{F},(\mathcal{F}_t)_{t\geq 0}, \mathbb{P})\)</span>. La solución de esta ecuación se aproximará mediante una discretización temporal con paso constante <span class="math inline">\(\Delta t&gt;0\)</span>, generando una sucesión <span class="math inline">\(Y_n\)</span> que aproxima los valores de la solución exacta <span class="math inline">\(X(t)\)</span> en los puntos de la malla <span class="math inline">\(t_n=n\Delta t\)</span>.</p>
-<p>Para facilitar el manejo análitico y numérico de los saltos, introducimos el proceso de Poisson compensado definido por</p>
+<p>Para facilitar el manejo analítico y numérico de los saltos, introducimos el proceso de Poisson compensado definido por</p>
 <p><span class="math display">\[
   \widetilde{N}(t):=N(t)-\lambda t,\quad t\geq 0.
 \]</span></p>
@@ -488,7 +488,7 @@ window.Quarto = {
   f_{\lambda}(x):=f(x)+\lambda h(x),\quad x\in \mathbb{R}.
 \tag{6.3}\]</span></span></p>
 <p>Esta formulación resulta especialmente útil en el análisis numérico, pues permite separar de manera natural la componente determinista de la componente puramente martingala del sistema, facilitando así el estudio de las propiedades de convergencia y estabilidad del esquema.</p>
-<p>Con el propósito de aproximar la solución de la <a href="#eq-6.01" class="quarto-xref">Ecuación&nbsp;<span>6.1</span></a>, fijamos un horizonte <span class="math inline">\(T&gt;0\)</span> y construimos una discretización uniforme del intervalo <span class="math inline">\([0,T]\)</span>. Sea <span class="math inline">\(N_T\in \mathbb{N}\)</span> el número de subintervalos de la partición, y definimos el tamaño del paso <span class="math inline">\(\Delta t= T/N_T\)</span> junto con los nodos de la malla <span class="math inline">\(t_n=n\Delta t\)</span> para <span class="math inline">\(n=1,\ldots, N_T\)</span>. A partir de esta malla, el método <span class="math inline">\(\text{CSS}\theta\)</span> genera dos suceciones de aproximacciones numéricas, <span class="math inline">\(\{Y_n^{*}\}_{n=0}^{N_T}\)</span> y <span class="math inline">\(\{Y_n\}_{n=0}^{N_T}\)</span>, que aproximan los valores de la solución exacta <span class="math inline">\(X(t)\)</span> en los puntos de la malla.</p>
+<p>Con el propósito de aproximar la solución de la <a href="#eq-6.01" class="quarto-xref">Ecuación&nbsp;<span>6.1</span></a>, fijamos un horizonte <span class="math inline">\(T&gt;0\)</span> y construimos una discretización uniforme del intervalo <span class="math inline">\([0,T]\)</span>. Sea <span class="math inline">\(N_T\in \mathbb{N}\)</span> el número de subintervalos de la partición, y definimos el tamaño del paso <span class="math inline">\(\Delta t= T/N_T\)</span> junto con los nodos de la malla <span class="math inline">\(t_n=n\Delta t\)</span> para <span class="math inline">\(n=1,\ldots, N_T\)</span>. A partir de esta malla, el método <span class="math inline">\(\text{CSS}\theta\)</span> genera dos sucesiones de aproximacciones numéricas, <span class="math inline">\(\{Y_n^{*}\}_{n=0}^{N_T}\)</span> y <span class="math inline">\(\{Y_n\}_{n=0}^{N_T}\)</span>, que aproximan los valores de la solución exacta <span class="math inline">\(X(t)\)</span> en los puntos de la malla.</p>
 </section>
 <div id="def-CSS" class="theorem definition" style="text-align: justify">
 <p><span class="theorem-title"><strong>Definición 6.1 (Esquema Discreto del Método <span class="math inline">\(\text{CSS}\theta\)</span>)</strong></span> Dado un parámetro <span class="math inline">\(\theta\in[0,1]\)</span>, un tamaño de paso <span class="math inline">\(\Delta t&gt;0\)</span> y la condición inicial <span class="math inline">\(Y_0=X_0\)</span>, el método <span class="math inline">\(\text{CSS}\theta\)</span> genera dos sucesiones de aproximaciones numéricas, <span class="math inline">\(\{Y_n\}_{n\geq 0}\)</span> y <span class="math inline">\(\{Y_n^{*}\}_{n\geq 0}\)</span>, mediante el siguiente sistema de ecuaciones en diferencias</p>
@@ -527,7 +527,7 @@ Y(t) = \sum_{n=0}^{N_T-1} Y_n^{*}1_{[t_n,t_{n+1})}(t),\qquad t\in [0,T],
       &amp; \qquad\qquad +h(Y_n^*)(\widetilde{N}(t)-\widetilde{N}(t_n)), \qquad t\in[t_n,t_{n+1}).
   \end{aligned}
 \tag{6.7}\]</span></span></p>
-<p>Alternativamente, la extensión continua <span class="math inline">\(\overline{Y}(t)\)</span> admite una representación integral que resulta de pparticular utilidad en las demostraciones de convergencia. En efecto, puede verificarse</p>
+<p>Alternativamente, la extensión continua <span class="math inline">\(\overline{Y}(t)\)</span> admite una representación integral que resulta de particular utilidad en las demostraciones de convergencia. En efecto, puede verificarse</p>
 <p><span id="eq-6.08"><span class="math display">\[
   \begin{aligned}
     \overline{Y}(t) &amp; = Y_0 +\int_0^t f_{\lambda}(Y(s-))ds+\int_0^tg(Y(s-))dW(s)\\
@@ -843,7 +843,7 @@ Y(t) = \sum_{n=0}^{N_T-1} Y_n^{*}1_{[t_n,t_{n+1})}(t),\qquad t\in [0,T],
 <p><span id="eq-6.27"><span class="math display">\[
   Y_n=Y_n^*-\theta\Delta tf_{\lambda}(Y_n^*),
 \tag{6.27}\]</span></span></p>
-<p>de donde tammbién podemos expresar <span class="math inline">\(f_{\lambda}(Y_n^*)\Delta t\)</span> como</p>
+<p>de donde también podemos expresar <span class="math inline">\(f_{\lambda}(Y_n^*)\Delta t\)</span> como</p>
 <p><span id="eq-6.28"><span class="math display">\[
   f_{\lambda}(Y_n^*)\Delta t=\frac{Y_n^*-Y_n}{\theta}.
 \tag{6.28}\]</span></span></p>
@@ -906,7 +906,7 @@ Y(t) = \sum_{n=0}^{N_T-1} Y_n^{*}1_{[t_n,t_{n+1})}(t),\qquad t\in [0,T],
 <p><span id="eq-6.32"><span class="math display">\[
   2\left(1-\frac{1}{\theta}\right)Y_n\, g(Y_n^*)\Delta W_n+\frac{2}{\theta}Y_n^*g(Y_n^*)\Delta W_n.
 \tag{6.32}\]</span></span></p>
-<p>De manera identica, para la suma de los términos</p>
+<p>De manera idéntica, para la suma de los términos</p>
 <p><span class="math display">\[
   2Y_n\, h(Y_n^*)\Delta \widetilde{N}_n+2f_{\lambda}(Y_n^*)\Delta t\, h(Y_n^*)\Delta \widetilde{N}_n.
 \]</span></p>
@@ -1210,7 +1210,7 @@ Y(t) = \sum_{n=0}^{N_T-1} Y_n^{*}1_{[t_n,t_{n+1})}(t),\qquad t\in [0,T],
 <p><span class="math display">\[
   (2p-1)!!=1\cdot 3\cdot 5\cdots(2p-1).
 \]</span></p>
-<p>Procedicendo por inducción, para nuestro caso base, para <span class="math inline">\(p=1\)</span> es claro que <span class="math inline">\(\mathbb{E}[Z^2]=Var(Z)=1\)</span>. Por definición, se tiene que <span class="math inline">\((2\cdot 1-1)!!=1!!=1\)</span>. Por lo tanto, la igualdad se cumple para <span class="math inline">\(p=1\)</span>,</p>
+<p>Procediendo por inducción, para nuestro caso base, para <span class="math inline">\(p=1\)</span> es claro que <span class="math inline">\(\mathbb{E}[Z^2]=Var(Z)=1\)</span>. Por definición, se tiene que <span class="math inline">\((2\cdot 1-1)!!=1!!=1\)</span>. Por lo tanto, la igualdad se cumple para <span class="math inline">\(p=1\)</span>,</p>
 <p><span class="math display">\[
   \mathbb{E}[Z^2]=1=(2\cdot 1-1)!!
 \]</span></p>
@@ -1860,7 +1860,7 @@ C:=\max\{c_1,c_2,c_3,c_4,c_5,c_5,c_7,c_8\}.
   &amp; \leq \frac{1}{2^p}\sup\limits_{0\leq n\leq M}\Bigg(\sum\limits_{j=0}^{n-1}(|g(Y_j^*)\Delta W_j|^2+|h(Y_j^*)\Delta \widetilde{N}_j|^2)\Bigg)^p.
 \end{aligned}
 \]</span></p>
-<p>Notemos que la tomar valor esperado, tenemos como resultado la primera cota de la <a href="#eq-6.84" class="quarto-xref">Ecuación&nbsp;<span>6.84</span></a></p>
+<p>Notemos que al tomar valor esperado, tenemos como resultado la primera cota de la <a href="#eq-6.84" class="quarto-xref">Ecuación&nbsp;<span>6.84</span></a></p>
 <p><span id="eq-6.85"><span class="math display">\[
 \begin{aligned}
   \mathbb{E}&amp;\Bigg[\sup\limits_{0\leq n\leq M} \Bigg|\sum\limits_{j=0}^{n-1}g(Y_j^*)\Delta W_jh(Y_j^*)\Delta\widetilde{N}_j\Bigg|^p\Bigg]\\
@@ -1910,14 +1910,14 @@ a_j = |g(Y_j^*)\Delta W_j|^2+|h(Y_j^*)\Delta\widetilde{N}_j|^2.
   &amp;\qquad\quad +\frac{1}{2}M^{p-1}\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1}|h(Y_j^*)\Delta\widetilde{N}_j|^{2p}\Bigg].
 \end{aligned}
 \tag{6.86}\]</span></span></p>
-<p>Notemos que por la construcción de las cotas para el cuarto y quinto término de la <a href="#eq-6.42" class="quarto-xref">Ecuación&nbsp;<span>6.42</span></a>, estás dadas por la <a href="#eq-6.55" class="quarto-xref">Ecuación&nbsp;<span>6.55</span></a> y <a href="#eq-6.56" class="quarto-xref">Ecuación&nbsp;<span>6.56</span></a> respectivamente, tenemos que</p>
+<p>Notemos que por la construcción de las cotas para el cuarto y quinto término de la <a href="#eq-6.42" class="quarto-xref">Ecuación&nbsp;<span>6.42</span></a>, la cuales están dadas por la <a href="#eq-6.55" class="quarto-xref">Ecuación&nbsp;<span>6.55</span></a> y <a href="#eq-6.56" class="quarto-xref">Ecuación&nbsp;<span>6.56</span></a> respectivamente, tenemos que</p>
 <p><span class="math display">\[
   \begin{aligned}
     M^{p-1}\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1}|g(Y_j^*)\Delta W_j|^{2p}\Bigg] &amp; \leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}],\\
     M^{p-1}\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1}|h(Y_j^*)\Delta\widetilde{N}_j|^{2p}\Bigg]&amp; \leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}].
   \end{aligned}
 \]</span></p>
-<p>Sustituyendo esto en <a href="#eq-6.86" class="quarto-xref">Ecuación&nbsp;<span>6.86</span></a></p>
+<p>Sustituyendo esto en la <a href="#eq-6.86" class="quarto-xref">Ecuación&nbsp;<span>6.86</span></a></p>
 <p><span id="eq-6.87"><span class="math display">\[
 \begin{aligned}
   \mathbb{E}&amp;\Bigg[\sup\limits_{0\leq n\leq M}\Bigg|\sum\limits_{j=0}^{n-1}g(Y_j^*)\Delta W_jh(Y_j^*)\Delta\widetilde{N}_j\Bigg|^p\Bigg]\\
@@ -2384,7 +2384,7 @@ W(t_j+s) - W(t_j) = (W(t_j+s) - W(t_j+u)) + (W(t_j+u) - W(t_j)).
 <p>donde <span class="math inline">\(X(t)\)</span> es la solución exacta de la <a href="#eq-6.01" class="quarto-xref">Ecuación&nbsp;<span>6.1</span></a>.</p>
 </div>
 <div class="proof" style="text-align: justify">
-<p><span class="proof-title"><em>Demostración</em>. </span>Comenzaremos acotanto la solución exacta denotada por <span class="math inline">\(X(t)\)</span> y definida en la <a href="#eq-6.01" class="quarto-xref">Ecuación&nbsp;<span>6.1</span></a>. Vamos a establecer una cota para el momento de orden <span class="math inline">\(p\geq 4\)</span>. Consideremos la siguiente función</p>
+<p><span class="proof-title"><em>Demostración</em>. </span>Comenzaremos acotando la solución exacta denotada por <span class="math inline">\(X(t)\)</span> y definida en la <a href="#eq-6.01" class="quarto-xref">Ecuación&nbsp;<span>6.1</span></a>. Vamos a establecer una cota para el momento de orden <span class="math inline">\(p\geq 4\)</span>. Consideremos la siguiente función</p>
 <p><span class="math display">\[
   U(x)=(1+x^2)^{p/2}, \qquad p\geq 4,
 \]</span></p>
@@ -2506,8 +2506,8 @@ t_{n_k}\rightarrow t^*\quad\text{cuando}\quad k\rightarrow\infty.
 <p><span class="math display">\[
 |f(s)-f(t^*)|&lt;\varepsilon,\qquad\forall s\in [t^*,t^*+\delta).
 \]</span></p>
-<p>En particular, <span class="math inline">\(f\)</span> está acotada en <span class="math inline">\([t^*,t^*+\delta)\)</span>, lo que contardice que <span class="math inline">\(|f(t_n)|\rightarrow\infty\)</span> para <span class="math inline">\(t_{n_k}\geq t^*\)</span>.</p>
-<p><strong>Caso 2.</strong> <span class="math inline">\(t_{n_k}\rightarrow t^*\)</span> por la izquiera, es decir, <span class="math inline">\(t_{n_k} \uparrow t^*\)</span>. Por la propiedad càdlàg de <span class="math inline">\(f\)</span>, el límite por la izquierda</p>
+<p>En particular, <span class="math inline">\(f\)</span> está acotada en <span class="math inline">\([t^*,t^*+\delta)\)</span>, lo que contradice que <span class="math inline">\(|f(t_n)|\rightarrow\infty\)</span> para <span class="math inline">\(t_{n_k}\geq t^*\)</span>.</p>
+<p><strong>Caso 2.</strong> <span class="math inline">\(t_{n_k}\rightarrow t^*\)</span> por la izquierda, es decir, <span class="math inline">\(t_{n_k} \uparrow t^*\)</span>. Por la propiedad càdlàg de <span class="math inline">\(f\)</span>, el límite por la izquierda</p>
 <p><span class="math display">\[
 f(t^{*-}) := \lim_{s \uparrow t^*} f(s)
 \]</span></p>
@@ -2610,7 +2610,7 @@ C_N:=\max\limits_{|x|\leq N}|h(x)|&lt;\infty.
 <p><span id="eq-6.114"><span class="math display">\[
   M_W(t):=\int_0^{t\wedge\tau_N} (1+(X(s-))^2)^{(p-2)/2}X(s-)g(X(s-)) dW(s).
 \tag{6.114}\]</span></span></p>
-<p>Demostraremos que esta integral estocástica es una martingala, lo cual grantiza que su esperanza sea cero. Para ello, es suficiente probar que el integrando pertenece al espacio <span class="math inline">\(L^2\)</span>, es decir, que su norma cuadrada tiene esperanza finita:</p>
+<p>Demostraremos que esta integral estocástica es una martingala, lo cual garantiza que su esperanza sea cero. Para ello, es suficiente probar que el integrando pertenece al espacio <span class="math inline">\(L^2\)</span>, es decir, que su norma cuadrada tiene esperanza finita:</p>
 <p><span id="eq-6.115"><span class="math display">\[
 \mathbb{E}\Bigg[\int_0^{t\wedge\tau_N} |(1+X(s-))^{(p-2)/2}X(s-)g(X(s-))|^2\Bigg]&lt;\infty,\quad s\in[0,t\wedge\tau_N].
 \tag{6.115}\]</span></span></p>
@@ -3062,7 +3062,7 @@ M_{\widetilde{N},2}(\tau) &amp; : = \int_0^{\tau} h(X(s-))^2\,d\widetilde{N}(s).
 <p><span class="math display">\[
 (1+|x|^2)^2\leq 4(1+|x|^4).
 \]</span></p>
-<p>Dado que se establece por hipótesis que <span class="math inline">\(p\geq 4\)</span>, en la <a href="#eq-6.136" class="quarto-xref">Ecuación&nbsp;<span>6.136</span></a> garantizamos que para momentos de orden <span class="math inline">\(q\leq p\)</span> de la sokución exacta están uniformemente acotados. En particular para <span class="math inline">\(q=4\)</span>, se cumple</p>
+<p>Dado que se establece por hipótesis que <span class="math inline">\(p\geq 4\)</span>, en la <a href="#eq-6.136" class="quarto-xref">Ecuación&nbsp;<span>6.136</span></a> garantizamos que para momentos de orden <span class="math inline">\(q\leq p\)</span> de la solución exacta están uniformemente acotados. En particular para <span class="math inline">\(q=4\)</span>, se cumple</p>
 <p><span class="math display">\[
 \mathbb{E}\Big[|X(t)|^4\Big]\leq \sup_{0\leq \tau\leq T}\mathbb{E}\Big[|X(\tau)|^4\Big]\leq \widehat{C}(1+\mathbb{E}[X_0^4])\leq \infty.
 \]</span></p>
@@ -3202,7 +3202,7 @@ M_{\widetilde{N},2}(\tau) &amp; : = \int_0^{\tau} h(X(s-))^2\,d\widetilde{N}(s).
 <p>donde <span class="math inline">\(Y(t)\)</span> es la función escalón definida por <a href="#eq-6.06" class="quarto-xref">Ecuación&nbsp;<span>6.6</span></a> y <span class="math inline">\(\overline{Y}(t)\)</span> es la extensión continua definida en la <a href="#eq-6.07" class="quarto-xref">Ecuación&nbsp;<span>6.7</span></a></p>
 </div>
 <div class="proof" style="text-align: justify">
-<p><span class="proof-title"><em>Demostración</em>. </span>Tomemos a <span class="math inline">\(t\in[n\Delta t,(n+1)\Delta t]\)</span>. Por la función escalonada está definida en <a href="#eq-6.06" class="quarto-xref">Ecuación&nbsp;<span>6.6</span></a>, se tiene que <span class="math inline">\(Y(t)=Y_n^*\)</span>, usando la definidición de <span class="math inline">\(Y_n^*\)</span> dada en la <a href="#eq-6.04" class="quarto-xref">Ecuación&nbsp;<span>6.4</span></a> tenemos entonces <span class="math inline">\(Y(t)=Y_n+\theta f_{\lambda}(Y_n^*)\Delta t\)</span>. Con esto, la diferencia entre la función escalonada <span class="math inline">\(Y(t)\)</span> y la extensión continua <span class="math inline">\(\overline{Y}(t)\)</span> obtenemos</p>
+<p><span class="proof-title"><em>Demostración</em>. </span>Tomemos a <span class="math inline">\(t\in[n\Delta t,(n+1)\Delta t]\)</span>. Por la función escalonada está definida en <a href="#eq-6.06" class="quarto-xref">Ecuación&nbsp;<span>6.6</span></a>, se tiene que <span class="math inline">\(Y(t)=Y_n^*\)</span>, usando la definición de <span class="math inline">\(Y_n^*\)</span> dada en la <a href="#eq-6.04" class="quarto-xref">Ecuación&nbsp;<span>6.4</span></a> tenemos entonces <span class="math inline">\(Y(t)=Y_n+\theta f_{\lambda}(Y_n^*)\Delta t\)</span>. Con esto, la diferencia entre la función escalonada <span class="math inline">\(Y(t)\)</span> y la extensión continua <span class="math inline">\(\overline{Y}(t)\)</span> obtenemos</p>
 <p><span id="eq-6.149"><span class="math display">\[
 \begin{aligned}
 Y(t)-\overline{Y}(t) &amp; = Y_n+\theta f_{\lambda}(Y_n^*)\Delta t - (Y_n-f_{\lambda}(Y_n^*)(t-t_n)\\
@@ -3284,7 +3284,7 @@ u &amp; := q+2,\\
 \Delta \widetilde{N}_n(t) &amp; :=\widetilde{N}(t)-\widetilde{N}(t_n).
 \end{aligned}
 \]</span></p>
-<p>Con estas manupilaciones es posible acotar de manera uniforme la <a href="#eq-6.155" class="quarto-xref">Ecuación&nbsp;<span>6.155</span></a> de tal forma que tenemos</p>
+<p>Con estas manipulaciones es posible acotar de manera uniforme la <a href="#eq-6.155" class="quarto-xref">Ecuación&nbsp;<span>6.155</span></a> de tal forma que tenemos</p>
 <p><span id="eq-6.156"><span class="math display">\[
 \begin{aligned}
 |Y(t) &amp; - \overline{Y}(t)|^2\\
@@ -3450,7 +3450,7 @@ u &amp; := q+2,\\
 \]</span></p>
 </div>
 <div class="proof" style="text-align: justify">
-<p><span class="proof-title"><em>Demostración</em>. </span>Para análizar la convergencia del método <span class="math inline">\(\text{CSS}\theta\)</span>, definimos el proceso de error continuo como la diferencia entre la extensión a tiempo continuo de la aproximación númerica, <span class="math inline">\(Y(t)\)</span>, y la solución exacta de la ecuación diferencial estocástica, <span class="math inline">\(X(t)\)</span>. Usaremos la siguiente notación para denotar dicho proceso</p>
+<p><span class="proof-title"><em>Demostración</em>. </span>Para analizar la convergencia del método <span class="math inline">\(\text{CSS}\theta\)</span>, definimos el proceso de error continuo como la diferencia entre la extensión a tiempo continuo de la aproximación númerica, <span class="math inline">\(Y(t)\)</span>, y la solución exacta de la ecuación diferencial estocástica, <span class="math inline">\(X(t)\)</span>. Usaremos la siguiente notación para denotar dicho proceso</p>
 <p><span class="math display">\[
 E(t)=\overline{Y}(t)-X(t).
 \]</span></p>
@@ -3939,7 +3939,7 @@ D_1:= \max\{1+2K_{\lambda}+2(L_g+2\lambda L_h),2(L_g+2\lambda L_h)+D\}.
 <p><span class="math display">\[
 \mathbb{E}\Bigg[\int_0^t |2E(s)(h(Y(s))-h(X(s)))|^2\, ds\Bigg]&lt;\infty,
 \]</span></p>
-<p>es completammente análoga a lo hecho previamente con <span class="math inline">\(M_1(t)\)</span>. Por tanto, <span class="math inline">\(M_2(t)\)</span> es una martingala cuadrado-integrable. Ahora bien, para el proceso <span class="math inline">\(M_3(t)\)</span>, demostraremos que se cumple</p>
+<p>es completamente análoga a lo hecho previamente con <span class="math inline">\(M_1(t)\)</span>. Por tanto, <span class="math inline">\(M_2(t)\)</span> es una martingala cuadrado-integrable. Ahora bien, para el proceso <span class="math inline">\(M_3(t)\)</span>, demostraremos que se cumple</p>
 <p><span class="math display">\[
 \mathbb{E}\Bigg[\int_0^t |2(h(Y(s))-h(X(s)))^2|^2\, ds\Bigg]&lt;\infty.
 \]</span></p>
