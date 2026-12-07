@@ -21,20 +21,23 @@ En este capítulo abordamos el estudio de la convergencia del método numérico 
 $$
     \begin{aligned}
         d X(t) & = f(X(t-))\,d t + g(X(t-))\,d W(t) \\ 
-        & \qquad \quad + h(X(t-))\, N(t), \qquad t\geq 0,
+        & \qquad \quad + h(X(t-))\, dN(t), \qquad t\geq 0,
     \end{aligned}
 $$ {#eq-6.01}
 
 con condición inicial $X(0-)=X_0$, donde
 
+
+- $X_0$ es $\mathcal{F}_0$-medible.
 - $X(t-)$ denota el límite por la izquierda en el instante $t$,
 - $f:\mathbb{R}\rightarrow \mathbb{R}$ es el coeficiente de deriva,
 - $g:\mathbb{R}\rightarrow \mathbb{R}$ es el coeficiente de difusión,
 - $h:\mathbb{R}\rightarrow \mathbb{R}$ es el coeficiente de los saltos,
 - $\{W(t)\}_{t\geq 0}$ es un movimiento browniano estándar,
 - $\{N(t)\}_{t\geq 0}$ es un proceso de Poisson con intensidad $\lambda >0$,
+- $W$ y $N$ son procesos independientes entre sí.
 
-definidos sobre un espacio de probabilidad filtrado $(\Omega,\mathcal{F},(\mathcal{F}_t)_{t\geq 0}, \mathbb{P})$. La solución de esta ecuación se aproximará mediante una discretización temporal con paso constante $\Delta t>0$, generando una sucesión $Y_n$ que aproxima los valores de la solución exacta $X(t)$ en los puntos de la malla $t_n=n\Delta t$.
+definidos sobre un espacio de probabilidad filtrado $(\Omega,\mathcal{F},(\mathcal{F}_t)_{t\geq 0}, \mathbb{P})$.
 
 Para facilitar el manejo analítico y numérico de los saltos, introducimos el proceso de Poisson compensado definido por
 
@@ -58,7 +61,7 @@ $$ {#eq-6.03}
 
 Esta formulación resulta especialmente útil en el análisis numérico, pues permite separar de manera natural la componente determinista de la componente puramente martingala del sistema, facilitando así el estudio de las propiedades de convergencia y estabilidad del esquema.
 
-Con el propósito de aproximar la solución de la @eq-6.01, fijamos un horizonte $T>0$ y construimos una discretización uniforme del intervalo $[0,T]$. Sea $N_T\in \mathbb{N}$ el número de subintervalos de la partición, y definimos el tamaño del paso $\Delta t= T/N_T$ junto con los nodos de la malla $t_n=n\Delta t$ para $n=1,\ldots, N_T$. A partir de esta malla, el método $\text{CSS}\theta$ genera dos sucesiones de aproximacciones numéricas, $\{Y_n^{*}\}_{n=0}^{N_T}$ y $\{Y_n\}_{n=0}^{N_T}$, que aproximan los valores de la solución exacta $X(t)$ en los puntos de la malla.
+Con el propósito de aproximar la solución de la @eq-6.01, fijamos un horizonte $T>0$ y construimos una discretización uniforme del intervalo $[0,T]$. Sea $N_T\in \mathbb{N}$ el número de subintervalos de la partición, y definimos el tamaño del paso $\delta:=\Delta t= T/N_T$ junto con los puntos de la malla $t_n=n\delta t$ para $n=0,\ldots, N_T$. A partir de esta malla, el método $\text{CSS}\theta$ genera dos sucesiones de aproximacciones numéricas, $\{Y_n^{*}\}_{n=0}^{N_T}$ y $\{Y_n\}_{n=0}^{N_T}$, que aproximan los valores de la solución exacta $X(t)$ en los puntos de la malla.
 :::
 
 ::: {#def-CSS style="text-align: justify"}
@@ -102,6 +105,8 @@ Para extender las sucesiones discretas al intervalo continuo $[0, T]$, definimos
 $$
   Y(t) = \sum_{n=0}^{N_T-1} Y_n^{*}1_{[t_n,t_{n+1})}(t),\qquad t\in [0,T], 
 $$ {#eq-6.06}
+
+notemos que para $t=T$ se tiene que $Y(T)=Y_{N_T-1}^{*}$, es decir, el proceso $Y(t)$ es constante en cada subintervalo de la malla y toma el valor de la variable auxiliar $Y_n^*$ correspondiente al subintervalo $[t_n,t_{n+1})$. Esta construcción permite analizar el comportamiento del método en tiempo continuo y facilita la aplicación de técnicas de análisis estocástico.
 
 - **Extensión continua:** El proceso $Y(t)$ definido para $t\in[t_n,t_{n+1}]$ como 
 
@@ -338,32 +343,19 @@ $$
 
 ## Existencia y unicidad de la variable auxiliar $Y_n^*$
 
-Supóngamos que $f_{\lambda}:\mathbb{R}\to\mathbb{R}$ es continua y satisface la condición de Lipschitz unilateral dada por la @eq-6.18, es decir, existe una constante $K_{\lambda}$ tal que
+Supóngamos que $f_{\lambda}:\mathbb{R}\to\mathbb{R}$ es continua y satisface la condición de Lipschitz unilateral dada por la @eq-6.18. Si $\theta\in[0,1]$, $\Delta t>0$ y $\theta\,\Delta t\,K_{\lambda}<1$, entonces para cada $Y_{n}\in\mathbb{R}$  y $\mathcal{F}_{t_n}$-medible existe unna única solución $Y_n^*$ de la @eq-6.04, también $\mathcal{F}_{t_n}$-medible. Además, $G(x)=x-\theta\Delta t f_{\lambda}(x)$ es biyectiva y 
 
 $$
-  (x-y)\big(f_{\lambda}(x)-f_{\lambda}(y)\big)\leq K_{\lambda}\,|x-y|^{2},
-  \qquad \forall\, x,y\in\mathbb{R}.
+  |G^{-1}(a)-G^{-1}(b)|\leq \frac{|a-b|}{1-\theta\Delta t K_{\lambda}},\quad a,b\in\mathbb{R}.
 $$
 
-Sea $\theta\in[0,1]$ y $\Delta t>0$ tales que $\theta\,\Delta t\,K_{\lambda}<1$. Entonces, para cada $Y_{n}\in\mathbb{R}$ dado, la ecuación implícita
-
-$$
-  Y_{n}^{*}=Y_{n}+\theta\,\Delta t\,f_{\lambda}\big(Y_{n}^{*}\big)
-$$
-
-admite una única solución $Y_{n}^{*}\in\mathbb{R}$.
+En particular, $Y_n^*=G^{-1}(Y_n)$.
 
 :::
 
 ::: {.proof style="text-align: justify"}
 
-Definimos la función auxiliar $G:\mathbb{R}\rightarrow \mathbb{R}$ como
-
-$$
-  G(y):=y-\theta\Delta tf_{\lambda}(y).
-$$
-
-Con esta definición, la @eq-6.04 puede escribirse de la forma
+Con la definición de la función $G$, la @eq-6.04 puede escribirse de la forma
 
 $$
   G(Y_n^*)=Y_n.
@@ -388,7 +380,7 @@ $$
   (G(x)-G(y))(x-y)=(x-y)^2-\theta\Delta t(f_{\lambda}(x)-f_{\lambda}(y))(x-y)
 $$
 
-Así, aplicando la condición de Lipschitz unilateral dada por la @eq-6.18 para $f_{\lambda}$, sabemos que $(f_{\lambda}(x)-f_{\lambda}(y))(x-y)\leq K_{\lambda}(x-y)^2$. Sustituyendo esta cota en la expresión anterior
+Así, aplicando la condición de Lipschitz unilateral dada por la @eq-6.18 para la función $f_{\lambda}$, sabemos que $(f_{\lambda}(x)-f_{\lambda}(y))(x-y)\leq K_{\lambda}(x-y)^2$. Sustituyendo esta cota en la expresión anterior
 
 $$
   \begin{aligned}
@@ -407,7 +399,7 @@ Esta desigualdad nos indica que $G(x)-G(y)$ y $x-y$ siempre tienen el mismo sign
 
 - **Suprayectividad**
 
-Por la definición de $f_{\lambda}$, esta es una composición de funciones continuas, por ende $f_{\lambda}\in C^1(\mathbb{R})$, y así la función $G$ es continua en $\mathbb{R}$ por ser combinación lineal de funciones continuas.
+Por la continuidad de $f_{\lambda}$, la función $G$ es continua en $\mathbb{R}$ por ser combinación lineal de funciones continuas.
 
 Para demostrar que $G$ alcanza todos los valores reales, analizaremos su comportamiento asintótico. A partir de la cota coerciva establecida previamente, para cualquier $x \in \mathbb{R}$ se cumple
 
@@ -421,19 +413,45 @@ Análogamente, para $x < 0$, al dividir por $x$ (y cambiar el sentido de la desi
 
 Sea $Y_n \in \mathbb{R}$ un valor arbitrario. Dado que $G$ es continua y sus límites en los extremos son $+\infty$ y $-\infty$, por el @thm-valorintermedio, existe al menos un punto $Y_n^* \in \mathbb{R}$ tal que $G(Y_n^*) = Y_n$. Por lo tanto, $G$ es suprayectiva.
 
-Al ser $G$ inyectiva y suprayectiva, concluimos que $G$ es biyectiva. 
+Al ser $G$ inyectiva y suprayectiva, concluimos que $G$ es biyectiva, de modo que existe la función inversa $G^{-1}:\mathbb{R}\rightarrow\mathbb{R}$. La suprayectividad de $G$ garantiza la existencia de una solución para la ecuación implícita, independientemente del valor de la aproximación previa $Y_n$, mientras que la inyectividad garantiza la unicidad, pues no pueden existir dos valores distintos $Y_n^*$ y $\tilde{Y}_n^*$ que satisfagan simultáneamente $G(Y_n^*) = G(\tilde{Y}_n^*) = Y_n$. 
 
-La suprayectividad de $G$ garantiza que, para cualquier valor $Y_n \in \mathbb{R}$, existe al menos un $Y_n^* \in \mathbb{R}$ tal que $G(Y_n^*) = Y_n$. Esto asegura la **existencia** de una solución para la ecuación implícita, independientemente del valor de la aproximación previa $Y_n$.
-
-Por otro lado, la inyectividad de $G$ implica que si $G(x) = G(y)$, entonces necesariamente $x = y$. Aplicado a nuestro problema, esto significa que no pueden existir dos valores distintos $Y_n^*$ y $\tilde{Y}_n^*$ que satisfagan simultáneamente $G(Y_n^*) = G(\tilde{Y}_n^*) = Y_n$. Esto garantiza la unicidad de la solución.
-
-En consecuencia, la biyectividad de $G$ asegura que la ecuación implícita
+A partir de la cota ya establecida, para todo $x,y\in\mathbb{R}$ se tiene 
 
 $$
-  Y_n^*=Y_n+\theta\Delta t f_{\lambda}(Y_n^*)
+(G(x)-G(y))(x-y)\geq c(x-y)^2. 
 $$
 
-admite una **única** solución $Y_n^*\in \mathbb{R}$ para cualquier condición inicial $Y_n \in \mathbb{R}$. Con esto, el paso implícito del método CSS$\theta$ queda bien definido bajo las hipótesis $\theta \Delta t K_\lambda < 1$.
+Aplicando valor absoluto y la desigualdad de Cauchy-Schwars en $\mathbb{R}$, se tiene 
+
+$$
+  |G(x)-G(y)|\cdot |x-y|\geq |(G(x)-G(y))(x-y)|\geq c|x-y|^2.
+$$ 
+
+Si $x\neq y$, podemos dividir por $|x-y|$ para obtener 
+
+$$
+  |G(x)-G(y)|\geq c|x-y|.
+$$
+
+Esta desigualdad sse cumple trivialmente cuando $x=y$. Haciendo el cambio de variables $u=G(x),\ v=G(y)$, es decir, $x=G^{-1}(u)$, $y=G^{-1}(v)$, obtenemos la cota de Lipschitz de la función inversa:
+
+$$
+  |G^{-1}(u)-G^{-1}(v)|\leq \frac{1}{c}|u-v|=(1-\theta\Delta t K_{\lambda})^{-1}|u-v|,\quad \forall u,v\in\mathbb{R}. 
+$$
+
+Dicha cota  muestra que $G^{-1}$ es una función Lipschitz continua, y en particular continua. Como toda función continua entre espacios métricos Borel-Medible, se concluye que $G^{-1}$ es Borel-Medible.
+
+Dado que $Y_n^*=G^{-1}(Y_n)$ y $G^{-1}$ es Borel-Medible, se sigue que si $Y_n$ es $\mathcal{F}_{t_n}$-medible, entonces $Y_n^*$ también es $\mathcal{F}_{t_n}$-medible.
+
+Finalmente, la actualización del esquema dado por la @eq-6.05
+
+$$
+  Y_{n+1} = Y_n + f_\lambda(Y_n^*)\Delta t + g(Y_n^*)\Delta W_n + h(Y_n^*)\Delta \tilde{N}_n,
+$$
+
+muestra por inducción que $Y_{n+1}$ es $\mathcal{F}_{t_{n+1}}$-medible. En efecto, el caso base $Y_0=X_0$ es $\mathcal{F}_{t_0}$-medible por hipótesis. Suponiendo que $Y_n$ es $\mathcal{F}_{t_n}$-medible, entonces $Y_n^*=G^{-1}(Y_n)$ es $\mathcal{F}_{t_n}$-medible, y como $f_\lambda,g,h$ son funciones continuas (y por tanto Borel-medibles), las composiciones $f_\lambda(Y_n^*)$, $g(Y_n^*)$, $h(Y_n^*)$ son $\mathcal{F}_{t_n}$-medibles. Puesto que los incrementos $\Delta W_n$ y $\Delta \tilde{N}_n$ son $\mathcal{F}_{t_{n+1}}$-medibles y $\mathcal{F}_{t_n}\subseteq\mathcal{F}_{t_{n+1}}$, se concluye que $Y_{n+1}$ es $\mathcal{F}_{t_{n+1}}$-medible. Con esto, el paso implícito del método CSS$\theta$ queda bien definido bajo las hipótesis $\theta \Delta t K_\lambda < 1$ y $\Delta t\leq \min\{1,(4L_\lambda)^{-1}\}$.
+
+
 :::
 
 ::: {#lem-6.2 style="text-align: justify"}
@@ -5005,7 +5023,7 @@ donde
 $$
 \begin{aligned}
   \overline{A} & = 12C_1^2L_g+12C_2^2\lambda L_h+12(C_3L_h)^2\lambda, \\ 
-  \overline{B} & = 12C_1^2L_g E T +12C_2^2\lambda L_h E T +C_3\sqrt{8\lambda\lambda T}L_h E, \\ 
+  \overline{B} & = 12C_1^2L_g E T +12C_2^2\lambda L_h E T +C_3\sqrt{8\lambda T}L_h E, \\ 
   \overline{D} & := \max\{\overline{A},\overline{B}\}. 
 \end{aligned}
 $$
