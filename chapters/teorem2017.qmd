@@ -145,7 +145,7 @@ Para garantizar la existencia, unicidad y convergencia del método numérico pro
 
 Se asume que los coeficientes $f,g,h:\mathbb{R}\rightarrow\mathbb{R}$ son diferenciables y para todo $x,y\in \mathbb{R}$ se satisfacen las siguientes condiciones:
 
-**Condición unilateral de Lipschitz (Deriva)**:
+**(H1) Condición unilateral de Lipschitz (Deriva)**:
 
 Existe una constante $K>0$ tal que el coeficiente $f$ satisface
 
@@ -153,7 +153,7 @@ $$
   (x-y)(f(x)-f(y))\leq K|x-y|^2.
 $$ {#eq-6.09}
 
-**Condición global de Lipschitz (Difusión)**:
+**(H2) Condición global de Lipschitz (Difusión)**:
 
 Existe una constante $L_g>0$ tal que el coeficiente de difusión $g$ cumple
 
@@ -161,7 +161,7 @@ $$
     |g(x)-g(y)|^2\leq L_g |x-y|^2.
 $$ {#eq-6.010}
 
-**Condición global de Lipschitz (Salto)**:
+**(H3) Condición global de Lipschitz (Salto)**:
 
 Existe una constante $L_h>0$ tal que el coeficiente de salto $h$ verifica
 
@@ -169,21 +169,25 @@ $$
     |h(x)-h(y)|^2\leq L_h |x-y|^2.
 $$ {#eq-6.11}
 
-**Acotamiento del momento inicial**: 
+**(H4) Acotamiento del momento inicial**: 
 
-Supondremos que los momentos iniciales están acotados, es decir, para todo $p\geq 1$
+Supondremos que $X_0$ es $\mathcal{F}_0$-medible, y que para todo $p\geq 1$ se cumple
 
 $$
 \mathbb{E}[|X_0|^p]<\infty.
 $$ {#eq-6.12}
 
-**Condición de crecimiento polinomial para el coeficiente de deriva**:
+**(H5) Condición de crecimiento polinomial para el coeficiente de deriva**:
 
-Supondremos que existen constantes $D>0$ y $q\in\mathbb{Z}^+$ tales que para todo $a,b\in \mathbb{R}$,
+Supondremos que existen constantes $D>0$ y $q\in\mathbb{N}$ tales que para todo $a,b\in \mathbb{R}$,
 
 $$
   |f_{\lambda}(a)-f_{\lambda}(b)|^2\leq D(1+|a|^q+|b|^q)|a-b|^2.
 $$ {#eq-6.13}
+
+**(H6) Independencia entre los procesos**:
+
+$W$ y $N$ son procesos independientes entre sí, y sus incrementos conjuntos posteriores a cada tiempo determinista $t$ son independientes de $\mathcal{F}_t$. Ambos procesos son adaptados. 
 
 :::
 
@@ -212,7 +216,7 @@ $$
     & = (x-y)(f(x)-f(y)+\lambda(h(x)-h(y)))\\ 
     & = (x-y)(f(x)-f(y))+(x-y)(\lambda(h(x)-h(y)))\\ 
     & \leq K|x-y|^2+\lambda (x-y)(h(x)-h(y))\\ 
-    & \leq K|x-y|^2+\lambda (x-y)|x-y|\sqrt{L_h}\\ 
+    & \leq K|x-y|^2+\lambda |(x-y)(h(x)-h(y))|\\
     & \leq K|x-y|^2+\lambda \sqrt{L_h}|x-y|^2\\ 
     & = (K+\lambda \sqrt{L_h})|x-y|^2= K_{\lambda}|x-y|^2.
   \end{aligned}
@@ -335,8 +339,10 @@ $$ {#eq-6.19}
 La expresión explícita para esta constante, viene dada por
 
 $$
-  L_{\lambda}=\max\left\{K_{\lambda}+\frac{1}{2}, 2L_g,2L_h,\frac{1}{2}|f_{\lambda}(0)|^2, 2|g(0)|^2,2|h(0)|^2\right\}.
+  L_{\lambda}=\max\left\{K_{\lambda}+\frac{1}{2}, 2L_g,2L_h,\frac{1}{2}|f_{\lambda}(0)|^2, 2|g(0)|^2,2|h(0)|^2\right\}, 
 $$
+
+particularmente, note que $L_{\lambda}>1/2$
 :::
 
 ::: {#lem-6.1 style="text-align: justify"}
@@ -458,25 +464,18 @@ muestra por inducción que $Y_{n+1}$ es $\mathcal{F}_{t_{n+1}}$-medible. En efec
 
 ## Acotamiento uniforme de momentos para las sucesiones discretas
 
-Bajo la hipótesis dada por la @eq-6.09, sea $\theta\in [0,1]$. Supongamos que $\Delta t>0$ satisface
+Bajo $\textbf{(H1)}$, $\textbf{(H2)}$, $\textbf{(H3)}$, $\textbf{(H4)}$, $\textbf{(H5)}$, sea $\theta\in [1/2,1]$. Supongamos que $\Delta t>0$ satisface
 
 $$
-  0<\Delta t<\min\left\{1,\frac{1}{2\theta L_{\lambda}}\right\}.
+  0<\Delta t<\min\left\{1,(4L_{\lambda})^{-1}\right\}.
 $$
 
-Entonces, para todo $p\geq 1$, existe una constante positiva $A$ independiente de $\Delta t$ y de $N_T$, tal que
+Entonces, para todo real $p\geq 1$, existe una constante positiva $A_p>0$ independiente de $\Delta t$ y de $N_T$, tal que las sucesiones generadas por el método $\text{CSS}\theta$ mediante la @eq-6.04 y @eq-6.05 satisfacen 
 
 $$
-  \mathbb{E}\left[\sup\limits_{0\leq n\Delta t\leq T}|Y_n|^{2p}\right]\vee \mathbb{E}\left[\sup\limits_{0\leq n\Delta t\leq T}|Y_n^{*}|^{2p}\right]\leq A,
+  \mathbb{E}\left[\sup\limits_{0\leq n\leq N_T}|Y_n|^{2p}\right]\vee \mathbb{E}\left[\sup\limits_{0\leq n\leq N_T}|Y_n^{*}|^{2p}\right]\leq A_p.
 $$
 
-equivalentemente, dado que $N_T$ es el mayor entero con $N_T\Delta t\leq T$, 
-
-$$
-  \mathbb{E}\left[\sup\limits_{0\leq n\leq N_T}|Y_n|^{2p}\right]\vee \mathbb{E}\left[\sup\limits_{0\leq n\leq N_T}|Y_n^{*}|^{2p}\right]\leq A,
-$$
-
-donde $Y_n$ y $Y_n^*$ son las sucesiones generadas por el método $\text{CSS}\theta$ mediante la @eq-6.04 y @eq-6.05.
 :::
 
 ::: {.proof style="text-align: justify"}
@@ -552,14 +551,30 @@ $$
 Por hipótesis, establecimos que
 
 $$
-  0<\Delta t< \min\left\{1,\frac{1}{2\theta L_{\lambda}}\right\}.
+  0<\Delta t< \min\left\{1,(4L_{\lambda})^{-1}\right\}.
 $$
 
-En particular $\Delta t<\frac{1}{2\theta L_{\lambda}}$, esto implica que $2\theta\Delta tL_{\lambda}<1$, por lo tanto $1-2\theta\Delta tL_{\lambda}>0$. Por tanto, es posible dividir y conservar la desigualdad, es decir
+En particular $\Delta t<(4L_{\lambda})^{-1}$, esto implica que 
+
+$$
+1-2\theta\Delta tL_{\lambda}\leq 1-2\theta (4L_{\lambda})^{-1}L_{\lambda}=\frac{2-\theta}{2},
+$$
+
+Dado que $\theta\in[1/2,1]$, se tiene $2-\theta>0$, por lo tanto $1-2\theta\Delta tL_{\lambda}>0$. Por tanto, es posible dividir y conservar la desigualdad, obteniendo
 
 $$
   |Y_n^*|^2\leq \frac{1}{1-2\theta\Delta t L_{\lambda}} |Y_n|^2+\frac{2\theta\Delta tL_{\lambda}}{1-2\theta\Delta t L_{\lambda}}.
 $$ {#eq-6.24}
+
+Dado que $\Delta t\leq (4L_{\lambda})^{-1}$, se tiene 
+
+$$
+\begin{aligned}
+  \frac{2\theta\Delta tL_{\lambda}}{1-2\theta\Delta t L_{\lambda}} & \leq \frac{2\theta(4L_{\lambda})^{-1}L_{\lambda}}{1-2\theta(4L_{\lambda})^{-1}L_{\lambda}}\\ 
+  & = \frac{\theta/2}{1-\theta/2}\\ 
+  & = \frac{\theta}{2-\theta}\leq 1.
+\end{aligned}
+$$
 
 Para facilitar la notación, definimos las siguientes constantes
 
@@ -882,7 +897,7 @@ $$
   |T_5|^p=2^p\left(\frac{1}{\theta}-1\right)^p\left|\sum\limits_{j=0}^{n-1}Y_j\,g(Y_j^*)\Delta W_j\right|^p.
 $$
 
-De manera identica para el término $T_6$, se tiene
+De manera idéntica para el término $T_6$, se tiene
 
 $$
   |T_6|^p=2^p\left(\frac{1}{\theta}-1\right)^p\left|\sum\limits_{j=0}^{n-1}Y_j\,h(Y_j^*)\Delta\widetilde{N}_j\right|^p.
