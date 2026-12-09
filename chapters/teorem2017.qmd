@@ -648,7 +648,7 @@ $$
   \end{aligned}
 $$ {#eq-6.29}
 
-Para $\displaystyle \theta\geq\frac{1}{2}$ se tiene $1-2\theta\leq 0$. Por lo tanto
+Dado que $\displaystyle \theta\geq\frac{1}{2}$ se tiene entonces $1-2\theta\leq 0$. Por lo tanto
 
 $$
   (1-2\theta)|f_{\lambda}(Y_n^*)\Delta t|^2\leq 0.
@@ -678,7 +678,7 @@ $$
 Sustituyendo la @eq-6.28 para reemplazar $f_{\lambda}(Y_n^*)\Delta t$,
 
 $$
-  2Y_ng(Y_n^*)\Delta W_n+2\left(\frac{Y_n^*-Y_n}{\theta}\right)\Delta t\, g(Y_n^*)\Delta W_n. 
+  2Y_ng(Y_n^*)\Delta W_n+2\left(\frac{Y_n^*-Y_n}{\theta}\right)\, g(Y_n^*)\Delta W_n. 
 $$ {#eq-6.31}
 
 Factorizando $2g(Y_n^*)\Delta W_n$ de la ecuación anterior,
