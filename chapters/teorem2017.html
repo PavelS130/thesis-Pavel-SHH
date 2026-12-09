@@ -907,15 +907,15 @@ Y(t) = \sum_{n=0}^{N_T-1} Y_n^{*}1_{[t_n,t_{n+1})}(t),\qquad t\in [0,T],
     &amp; \leq 2Y_n^*f_{\lambda}(Y_n^*)\Delta t.
   \end{aligned}
 \]</span></p>
-<p>Luego, usando <a href="#eq-6.19" class="quarto-xref">Ecuación&nbsp;<span>6.19</span></a> en la desigualdad anterior</p>
+<p>Luego, usando la <a href="#eq-6.19" class="quarto-xref">Ecuación&nbsp;<span>6.19</span></a> en la desigualdad anterior</p>
 <p><span id="eq-6.30"><span class="math display">\[
   2Y_n^*f_{\lambda}(Y_n^*)\Delta t\leq 2L_{\lambda}\Delta t(1+|Y_n^*|^2).
 \tag{6.30}\]</span></span></p>
-<p>Consideremos ahora la suma de los siguientes términos de <a href="#eq-6.26" class="quarto-xref">Ecuación&nbsp;<span>6.26</span></a></p>
+<p>Consideremos ahora la suma de los siguientes términos de la <a href="#eq-6.26" class="quarto-xref">Ecuación&nbsp;<span>6.26</span></a></p>
 <p><span class="math display">\[
   2Y_ng(Y_n^*)\Delta W_n+2f_{\lambda}(Y_n^*)\Delta t\, g(Y_n^*)\Delta W_n.
 \]</span></p>
-<p>Sustituyendo <a href="#eq-6.28" class="quarto-xref">Ecuación&nbsp;<span>6.28</span></a> para reemplazar <span class="math inline">\(f_{\lambda}(Y_n^*)\Delta t\)</span>,</p>
+<p>Sustituyendo la <a href="#eq-6.28" class="quarto-xref">Ecuación&nbsp;<span>6.28</span></a> para reemplazar <span class="math inline">\(f_{\lambda}(Y_n^*)\Delta t\)</span>,</p>
 <p><span id="eq-6.31"><span class="math display">\[
   2Y_ng(Y_n^*)\Delta W_n+2\left(\frac{Y_n^*-Y_n}{\theta}\right)\Delta t\, g(Y_n^*)\Delta W_n.
 \tag{6.31}\]</span></span></p>
@@ -939,7 +939,7 @@ Y(t) = \sum_{n=0}^{N_T-1} Y_n^{*}1_{[t_n,t_{n+1})}(t),\qquad t\in [0,T],
 <p><span id="eq-6.33"><span class="math display">\[
   2\left(1-\frac{1}{\theta}\right)Y_nh(Y_n^*)\Delta\widetilde{N}_n+\frac{2}{\theta}Y_n^*h(Y_n^*)\Delta\widetilde{N}_n.
 \tag{6.33}\]</span></span></p>
-<p>Sustituyendo <a href="#eq-6.30" class="quarto-xref">Ecuación&nbsp;<span>6.30</span></a>, <a href="#eq-6.32" class="quarto-xref">Ecuación&nbsp;<span>6.32</span></a> y <a href="#eq-6.33" class="quarto-xref">Ecuación&nbsp;<span>6.33</span></a> en <a href="#eq-6.26" class="quarto-xref">Ecuación&nbsp;<span>6.26</span></a>, tenemos,</p>
+<p>Sustituyendo la <a href="#eq-6.30" class="quarto-xref">Ecuación&nbsp;<span>6.30</span></a>, <a href="#eq-6.32" class="quarto-xref">Ecuación&nbsp;<span>6.32</span></a> y <a href="#eq-6.33" class="quarto-xref">Ecuación&nbsp;<span>6.33</span></a> en la <a href="#eq-6.26" class="quarto-xref">Ecuación&nbsp;<span>6.26</span></a>, tenemos,</p>
 <p><span id="eq-6.34"><span class="math display">\[
   \begin{aligned}
     |Y_{n+1}|^2 &amp; \leq |Y_n|^2+ 2L_{\lambda}\Delta t(1+|Y_n^*|^2)\\
@@ -950,13 +950,13 @@ Y(t) = \sum_{n=0}^{N_T-1} Y_n^{*}1_{[t_n,t_{n+1})}(t),\qquad t\in [0,T],
     &amp; \quad +2g(Y_n^*)\Delta W_n\, h(Y_n^*)\Delta\widetilde{N}_n.
   \end{aligned}
 \tag{6.34}\]</span></span></p>
-<p>Por <a href="#eq-6.25" class="quarto-xref">Ecuación&nbsp;<span>6.25</span></a> podemos acotar el término <span class="math inline">\(2L_{\lambda}\Delta t(1+|Y_n^*|^2)\)</span> de la forma</p>
+<p>Por la <a href="#eq-6.25" class="quarto-xref">Ecuación&nbsp;<span>6.25</span></a> podemos acotar el término <span class="math inline">\(2L_{\lambda}\Delta t(1+|Y_n^*|^2)\)</span> de la forma</p>
 <p><span class="math display">\[
   \begin{aligned}
     2L_{\lambda}\Delta t(1+|Y_n^*|^2) &amp; = 2L_{\lambda}\Delta t +2L_{\lambda}\Delta t |Y_n^*|^2\\
-    &amp; \leq 2L_{\lambda}\Delta t +2L_{\lambda}\Delta t(\beta|Y_n|^2+\alpha)\\
-    &amp; = 2L_{\lambda}\Delta t+2L_{\lambda}\Delta t\beta|Y_n|^2+2L_{\lambda}\Delta t \alpha\\
-    &amp; = 2\beta L_{\lambda}\Delta t|Y_n|^2+2L_{\lambda}\Delta t(\alpha +1).
+    &amp; \leq 2L_{\lambda}\Delta t +2L_{\lambda}\Delta t(|Y_n|^2+1)\\
+    &amp; = 2L_{\lambda}\Delta t+4L_{\lambda}\Delta t|Y_n|^2+2L_{\lambda}\Delta t\\
+    &amp; = 4L_{\lambda}\Delta t|Y_n|^2+4L_{\lambda}\Delta t.
   \end{aligned}
 \]</span></p>
 <p>Reemplazando el término <span class="math inline">\(2L_{\lambda}\Delta t(1+|Y_n^*|^2)\)</span> en <a href="#eq-6.34" class="quarto-xref">Ecuación&nbsp;<span>6.34</span></a> por la cota anterior</p>
