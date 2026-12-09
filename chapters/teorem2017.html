@@ -549,31 +549,33 @@ Y(t) = \sum_{n=0}^{N_T-1} Y_n^{*}1_{[t_n,t_{n+1})}(t),\qquad t\in [0,T],
 <h2 data-number="6.2" class="anchored" data-anchor-id="hipótesis-de-regularidad"><span class="header-section-number">6.2</span> Hipótesis de Regularidad</h2>
 <p>Para garantizar la existencia, unicidad y convergencia del método numérico propuesto, establecemos las siguientes condiciones sobre los coeficientes de la ecuación diferencial estocástica con saltos. Estas hipótesis se dividen en condiciones de regularidad base y condiciones adicionales para la tasa de convergencia.</p>
 <p>Se asume que los coeficientes <span class="math inline">\(f,g,h:\mathbb{R}\rightarrow\mathbb{R}\)</span> son diferenciables y para todo <span class="math inline">\(x,y\in \mathbb{R}\)</span> se satisfacen las siguientes condiciones:</p>
-<p><strong>Condición unilateral de Lipschitz (Deriva)</strong>:</p>
+<p><strong>(H1) Condición unilateral de Lipschitz (Deriva)</strong>:</p>
 <p>Existe una constante <span class="math inline">\(K&gt;0\)</span> tal que el coeficiente <span class="math inline">\(f\)</span> satisface</p>
 <p><span id="eq-6.09"><span class="math display">\[
   (x-y)(f(x)-f(y))\leq K|x-y|^2.
 \tag{6.9}\]</span></span></p>
-<p><strong>Condición global de Lipschitz (Difusión)</strong>:</p>
+<p><strong>(H2) Condición global de Lipschitz (Difusión)</strong>:</p>
 <p>Existe una constante <span class="math inline">\(L_g&gt;0\)</span> tal que el coeficiente de difusión <span class="math inline">\(g\)</span> cumple</p>
 <p><span id="eq-6.010"><span class="math display">\[
     |g(x)-g(y)|^2\leq L_g |x-y|^2.
 \tag{6.10}\]</span></span></p>
-<p><strong>Condición global de Lipschitz (Salto)</strong>:</p>
+<p><strong>(H3) Condición global de Lipschitz (Salto)</strong>:</p>
 <p>Existe una constante <span class="math inline">\(L_h&gt;0\)</span> tal que el coeficiente de salto <span class="math inline">\(h\)</span> verifica</p>
 <p><span id="eq-6.11"><span class="math display">\[
     |h(x)-h(y)|^2\leq L_h |x-y|^2.
 \tag{6.11}\]</span></span></p>
-<p><strong>Acotamiento del momento inicial</strong>:</p>
-<p>Supondremos que los momentos iniciales están acotados, es decir, para todo <span class="math inline">\(p\geq 1\)</span></p>
+<p><strong>(H4) Acotamiento del momento inicial</strong>:</p>
+<p>Supondremos que <span class="math inline">\(X_0\)</span> es <span class="math inline">\(\mathcal{F}_0\)</span>-medible, y que para todo <span class="math inline">\(p\geq 1\)</span> se cumple</p>
 <p><span id="eq-6.12"><span class="math display">\[
 \mathbb{E}[|X_0|^p]&lt;\infty.
 \tag{6.12}\]</span></span></p>
-<p><strong>Condición de crecimiento polinomial para el coeficiente de deriva</strong>:</p>
-<p>Supondremos que existen constantes <span class="math inline">\(D&gt;0\)</span> y <span class="math inline">\(q\in\mathbb{Z}^+\)</span> tales que para todo <span class="math inline">\(a,b\in \mathbb{R}\)</span>,</p>
+<p><strong>(H5) Condición de crecimiento polinomial para el coeficiente de deriva</strong>:</p>
+<p>Supondremos que existen constantes <span class="math inline">\(D&gt;0\)</span> y <span class="math inline">\(q\in\mathbb{N}\)</span> tales que para todo <span class="math inline">\(a,b\in \mathbb{R}\)</span>,</p>
 <p><span id="eq-6.13"><span class="math display">\[
   |f_{\lambda}(a)-f_{\lambda}(b)|^2\leq D(1+|a|^q+|b|^q)|a-b|^2.
 \tag{6.13}\]</span></span></p>
+<p><strong>(H6) Independencia entre los procesos</strong>:</p>
+<p><span class="math inline">\(W\)</span> y <span class="math inline">\(N\)</span> son procesos independientes entre sí, y sus incrementos conjuntos posteriores a cada tiempo determinista <span class="math inline">\(t\)</span> son independientes de <span class="math inline">\(\mathcal{F}_t\)</span>. Ambos procesos son adaptados.</p>
 </section>
 <section id="resultados-preliminares-y-acotamiento-de-momentos" class="level2" style="text-align: justify" data-number="6.3">
 <h2 data-number="6.3" class="anchored" data-anchor-id="resultados-preliminares-y-acotamiento-de-momentos"><span class="header-section-number">6.3</span> Resultados Preliminares y Acotamiento de Momentos</h2>
@@ -593,7 +595,7 @@ Y(t) = \sum_{n=0}^{N_T-1} Y_n^{*}1_{[t_n,t_{n+1})}(t),\qquad t\in [0,T],
     &amp; = (x-y)(f(x)-f(y)+\lambda(h(x)-h(y)))\\
     &amp; = (x-y)(f(x)-f(y))+(x-y)(\lambda(h(x)-h(y)))\\
     &amp; \leq K|x-y|^2+\lambda (x-y)(h(x)-h(y))\\
-    &amp; \leq K|x-y|^2+\lambda (x-y)|x-y|\sqrt{L_h}\\
+    &amp; \leq K|x-y|^2+\lambda |(x-y)(h(x)-h(y))|\\
     &amp; \leq K|x-y|^2+\lambda \sqrt{L_h}|x-y|^2\\
     &amp; = (K+\lambda \sqrt{L_h})|x-y|^2= K_{\lambda}|x-y|^2.
   \end{aligned}
@@ -680,8 +682,9 @@ Y(t) = \sum_{n=0}^{N_T-1} Y_n^{*}1_{[t_n,t_{n+1})}(t),\qquad t\in [0,T],
 \tag{6.19}\]</span></span></p>
 <p>La expresión explícita para esta constante, viene dada por</p>
 <p><span class="math display">\[
-  L_{\lambda}=\max\left\{K_{\lambda}+\frac{1}{2}, 2L_g,2L_h,\frac{1}{2}|f_{\lambda}(0)|^2, 2|g(0)|^2,2|h(0)|^2\right\}.
+  L_{\lambda}=\max\left\{K_{\lambda}+\frac{1}{2}, 2L_g,2L_h,\frac{1}{2}|f_{\lambda}(0)|^2, 2|g(0)|^2,2|h(0)|^2\right\},
 \]</span></p>
+<p>particularmente, note que <span class="math inline">\(L_{\lambda}&gt;1/2\)</span></p>
 </section>
 <div id="lem-6.1" class="theorem lemma" style="text-align: justify">
 <p><span class="theorem-title"><strong>Lema 6.1 (Existencia y unicidad de la variable auxiliar <span class="math inline">\(Y_n^*\)</span>)</strong></span> Supóngamos que <span class="math inline">\(f_{\lambda}:\mathbb{R}\to\mathbb{R}\)</span> es continua y satisface la condición de Lipschitz unilateral dada por la <a href="#eq-6.18" class="quarto-xref">Ecuación&nbsp;<span>6.18</span></a>. Si <span class="math inline">\(\theta\in[0,1]\)</span>, <span class="math inline">\(\Delta t&gt;0\)</span> y <span class="math inline">\(\theta\,\Delta t\,K_{\lambda}&lt;1\)</span>, entonces para cada <span class="math inline">\(Y_{n}\in\mathbb{R}\)</span> y <span class="math inline">\(\mathcal{F}_{t_n}\)</span>-medible existe unna única solución <span class="math inline">\(Y_n^*\)</span> de la <a href="#eq-6.04" class="quarto-xref">Ecuación&nbsp;<span>6.4</span></a>, también <span class="math inline">\(\mathcal{F}_{t_n}\)</span>-medible. Además, <span class="math inline">\(G(x)=x-\theta\Delta t f_{\lambda}(x)\)</span> es biyectiva y</p>
@@ -759,19 +762,14 @@ Y(t) = \sum_{n=0}^{N_T-1} Y_n^{*}1_{[t_n,t_{n+1})}(t),\qquad t\in [0,T],
 <p>muestra por inducción que <span class="math inline">\(Y_{n+1}\)</span> es <span class="math inline">\(\mathcal{F}_{t_{n+1}}\)</span>-medible. En efecto, el caso base <span class="math inline">\(Y_0=X_0\)</span> es <span class="math inline">\(\mathcal{F}_{t_0}\)</span>-medible por hipótesis. Suponiendo que <span class="math inline">\(Y_n\)</span> es <span class="math inline">\(\mathcal{F}_{t_n}\)</span>-medible, entonces <span class="math inline">\(Y_n^*=G^{-1}(Y_n)\)</span> es <span class="math inline">\(\mathcal{F}_{t_n}\)</span>-medible, y como <span class="math inline">\(f_\lambda,g,h\)</span> son funciones continuas (y por tanto Borel-medibles), las composiciones <span class="math inline">\(f_\lambda(Y_n^*)\)</span>, <span class="math inline">\(g(Y_n^*)\)</span>, <span class="math inline">\(h(Y_n^*)\)</span> son <span class="math inline">\(\mathcal{F}_{t_n}\)</span>-medibles. Puesto que los incrementos <span class="math inline">\(\Delta W_n\)</span> y <span class="math inline">\(\Delta \tilde{N}_n\)</span> son <span class="math inline">\(\mathcal{F}_{t_{n+1}}\)</span>-medibles y <span class="math inline">\(\mathcal{F}_{t_n}\subseteq\mathcal{F}_{t_{n+1}}\)</span>, se concluye que <span class="math inline">\(Y_{n+1}\)</span> es <span class="math inline">\(\mathcal{F}_{t_{n+1}}\)</span>-medible. Con esto, el paso implícito del método CSS<span class="math inline">\(\theta\)</span> queda bien definido bajo las hipótesis <span class="math inline">\(\theta \Delta t K_\lambda &lt; 1\)</span> y <span class="math inline">\(\Delta t\leq \min\{1,(4L_\lambda)^{-1}\}\)</span>.</p>
 </div>
 <div id="lem-6.2" class="theorem lemma" style="text-align: justify">
-<p><span class="theorem-title"><strong>Lema 6.2 (Acotamiento uniforme de momentos para las sucesiones discretas)</strong></span> Bajo la hipótesis dada por la <a href="#eq-6.09" class="quarto-xref">Ecuación&nbsp;<span>6.9</span></a>, sea <span class="math inline">\(\theta\in [0,1]\)</span>. Supongamos que <span class="math inline">\(\Delta t&gt;0\)</span> satisface</p>
+<p><span class="theorem-title"><strong>Lema 6.2 (Acotamiento uniforme de momentos para las sucesiones discretas)</strong></span> Bajo <span class="math inline">\(\textbf{(H1)}\)</span>, <span class="math inline">\(\textbf{(H2)}\)</span>, <span class="math inline">\(\textbf{(H3)}\)</span>, <span class="math inline">\(\textbf{(H4)}\)</span>, <span class="math inline">\(\textbf{(H5)}\)</span>, sea <span class="math inline">\(\theta\in [1/2,1]\)</span>. Supongamos que <span class="math inline">\(\Delta t&gt;0\)</span> satisface</p>
 <p><span class="math display">\[
-  0&lt;\Delta t&lt;\min\left\{1,\frac{1}{2\theta L_{\lambda}}\right\}.
+  0&lt;\Delta t&lt;\min\left\{1,(4L_{\lambda})^{-1}\right\}.
 \]</span></p>
-<p>Entonces, para todo <span class="math inline">\(p\geq 1\)</span>, existe una constante positiva <span class="math inline">\(A\)</span> independiente de <span class="math inline">\(\Delta t\)</span> y de <span class="math inline">\(N_T\)</span>, tal que</p>
+<p>Entonces, para todo real <span class="math inline">\(p\geq 1\)</span>, existe una constante positiva <span class="math inline">\(A_p&gt;0\)</span> independiente de <span class="math inline">\(\Delta t\)</span> y de <span class="math inline">\(N_T\)</span>, tal que las suceciones generadas por el método <span class="math inline">\(\text{CSS}\theta\)</span> mediante la <a href="#eq-6.04" class="quarto-xref">Ecuación&nbsp;<span>6.4</span></a> y <a href="#eq-6.05" class="quarto-xref">Ecuación&nbsp;<span>6.5</span></a> satisfacen</p>
 <p><span class="math display">\[
-  \mathbb{E}\left[\sup\limits_{0\leq n\Delta t\leq T}|Y_n|^{2p}\right]\vee \mathbb{E}\left[\sup\limits_{0\leq n\Delta t\leq T}|Y_n^{*}|^{2p}\right]\leq A,
+  \mathbb{E}\left[\sup\limits_{0\leq n\leq N_T}|Y_n|^{2p}\right]\vee \mathbb{E}\left[\sup\limits_{0\leq n\leq N_T}|Y_n^{*}|^{2p}\right]\leq A_p.
 \]</span></p>
-<p>equivalentemente, dado que <span class="math inline">\(N_T\)</span> es el mayor entero con <span class="math inline">\(N_T\Delta t\leq T\)</span>,</p>
-<p><span class="math display">\[
-  \mathbb{E}\left[\sup\limits_{0\leq n\leq N_T}|Y_n|^{2p}\right]\vee \mathbb{E}\left[\sup\limits_{0\leq n\leq N_T}|Y_n^{*}|^{2p}\right]\leq A,
-\]</span></p>
-<p>donde <span class="math inline">\(Y_n\)</span> y <span class="math inline">\(Y_n^*\)</span> son las sucesiones generadas por el método <span class="math inline">\(\text{CSS}\theta\)</span> mediante la <a href="#eq-6.04" class="quarto-xref">Ecuación&nbsp;<span>6.4</span></a> y <a href="#eq-6.05" class="quarto-xref">Ecuación&nbsp;<span>6.5</span></a>.</p>
 </div>
 <div class="proof" style="text-align: justify">
 <p><span class="proof-title"><em>Demostración</em>. </span>Sea <span class="math inline">\(M\)</span> un entero positivo tal que <span class="math inline">\(n\Delta t \leq M\Delta t\leq T\)</span>. Veamos la relación entre <span class="math inline">\(Y_n^*\)</span> y <span class="math inline">\(Y_n\)</span> a partir de la <a href="#eq-6.04" class="quarto-xref">Ecuación&nbsp;<span>6.4</span></a> que define la variable auxiliar, <span class="math inline">\(Y_n^*\)</span>. Elevando al cuadrado ambos miembros y desarrollando el producto, podemos observar que</p>
@@ -1071,7 +1069,7 @@ Y(t) = \sum_{n=0}^{N_T-1} Y_n^{*}1_{[t_n,t_{n+1})}(t),\qquad t\in [0,T],
 <p><span class="math display">\[
   |T_5|^p=2^p\left(\frac{1}{\theta}-1\right)^p\left|\sum\limits_{j=0}^{n-1}Y_j\,g(Y_j^*)\Delta W_j\right|^p.
 \]</span></p>
-<p>De manera identica para el término <span class="math inline">\(T_6\)</span>, se tiene</p>
+<p>De manera idéntica para el término <span class="math inline">\(T_6\)</span>, se tiene</p>
 <p><span class="math display">\[
   |T_6|^p=2^p\left(\frac{1}{\theta}-1\right)^p\left|\sum\limits_{j=0}^{n-1}Y_j\,h(Y_j^*)\Delta\widetilde{N}_j\right|^p.
 \]</span></p>
