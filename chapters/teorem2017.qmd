@@ -663,19 +663,19 @@ $$
   \end{aligned}
 $$
 
-Luego, usando @eq-6.19 en la desigualdad anterior
+Luego, usando la @eq-6.19 en la desigualdad anterior
 
 $$
   2Y_n^*f_{\lambda}(Y_n^*)\Delta t\leq 2L_{\lambda}\Delta t(1+|Y_n^*|^2).
 $$ {#eq-6.30}
 
-Consideremos ahora la suma de los siguientes términos de @eq-6.26
+Consideremos ahora la suma de los siguientes términos de la @eq-6.26
 
 $$
   2Y_ng(Y_n^*)\Delta W_n+2f_{\lambda}(Y_n^*)\Delta t\, g(Y_n^*)\Delta W_n.
 $$
 
-Sustituyendo @eq-6.28 para reemplazar $f_{\lambda}(Y_n^*)\Delta t$,
+Sustituyendo la @eq-6.28 para reemplazar $f_{\lambda}(Y_n^*)\Delta t$,
 
 $$
   2Y_ng(Y_n^*)\Delta W_n+2\left(\frac{Y_n^*-Y_n}{\theta}\right)\Delta t\, g(Y_n^*)\Delta W_n. 
@@ -711,7 +711,7 @@ $$
   2\left(1-\frac{1}{\theta}\right)Y_nh(Y_n^*)\Delta\widetilde{N}_n+\frac{2}{\theta}Y_n^*h(Y_n^*)\Delta\widetilde{N}_n.
 $$ {#eq-6.33}
 
-Sustituyendo @eq-6.30, @eq-6.32 y @eq-6.33 en @eq-6.26, tenemos,
+Sustituyendo la @eq-6.30, @eq-6.32 y @eq-6.33 en la @eq-6.26, tenemos,
 
 $$
   \begin{aligned}
@@ -724,34 +724,35 @@ $$
   \end{aligned}
 $$ {#eq-6.34}
 
-Por @eq-6.25 podemos acotar el término $2L_{\lambda}\Delta t(1+|Y_n^*|^2)$ de la forma
+Por la @eq-6.25 podemos acotar el término $2L_{\lambda}\Delta t(1+|Y_n^*|^2)$ de la forma
 
 $$
   \begin{aligned}
     2L_{\lambda}\Delta t(1+|Y_n^*|^2) & = 2L_{\lambda}\Delta t +2L_{\lambda}\Delta t |Y_n^*|^2\\ 
-    & \leq 2L_{\lambda}\Delta t +2L_{\lambda}\Delta t(\beta|Y_n|^2+\alpha)\\ 
-    & = 2L_{\lambda}\Delta t+2L_{\lambda}\Delta t\beta|Y_n|^2+2L_{\lambda}\Delta t \alpha\\ 
-    & = 2\beta L_{\lambda}\Delta t|Y_n|^2+2L_{\lambda}\Delta t(\alpha +1).
+    & \leq 2L_{\lambda}\Delta t +2L_{\lambda}\Delta t(2|Y_n|^2+1)\\ 
+    & = 2L_{\lambda}\Delta t+4L_{\lambda}\Delta t|Y_n|^2+2L_{\lambda}\Delta t\\ 
+    & = 4L_{\lambda}\Delta t|Y_n|^2+4L_{\lambda}\Delta t.
   \end{aligned}
 $$
 
 Reemplazando el término $2L_{\lambda}\Delta t(1+|Y_n^*|^2)$ en @eq-6.34 por la cota anterior
 
 $$
-  \begin{aligned}
-    |Y_{n+1}|^2 & \leq |Y_n|^2+ 2\beta L_{\lambda}\Delta t|Y_n|^2+2L_{\lambda}\Delta t(\alpha +1)\\
-    & \quad +|g(Y_n^*)\Delta W_n|^2+|h(Y_n^*)\Delta \widetilde{N}_n|^2\\  
-    & \quad +2\left(1-\frac{1}{\theta}\right)Y_n\, g(Y_n^*)\Delta W_n\\ 
-    & \quad +2\left(1-\frac{1}{\theta}\right)Y_nh(Y_n^*)\Delta\widetilde{N}_n\\ 
-    & \quad +\frac{2}{\theta}Y_n^*g(Y_n^*)\Delta W_n+\frac{2}{\theta}Y_n^*h(Y_n^*)\Delta\widetilde{N}_n\\
-    & \quad +2g(Y_n^*)\Delta W_n\, h(Y_n^*)\Delta\widetilde{N}_n. 
-  \end{aligned}
-$$ {#eq-6.35}
+\begin{aligned}
+|Y_{n+1}|^2 &\leq |Y_n|^2+4L_{\lambda}\Delta t|Y_n|^2+4L_{\lambda}\Delta t\\
+&\quad +|g(Y_n^*)\Delta W_n|^2+|h(Y_n^*)\Delta \widetilde{N}_n|^2\\
+&\quad +2\left(1-\frac{1}{\theta}\right)Y_n\,g(Y_n^*)\Delta W_n\\
+&\quad +2\left(1-\frac{1}{\theta}\right)Y_nh(Y_n^*)\Delta\widetilde{N}_n\\
+&\quad +\frac{2}{\theta}Y_n^*g(Y_n^*)\Delta W_n
++\frac{2}{\theta}Y_n^*h(Y_n^*)\Delta\widetilde{N}_n\\
+&\quad +2g(Y_n^*)\Delta W_n\,h(Y_n^*)\Delta\widetilde{N}_n.
+\end{aligned}
+$${#eq-6.35}
 
 Esta desigualdad se cumple para cada índice $j=0,1,2\ldots, n-1$. Definimos, para simplificar, la siguiente notación
 
 $$
-  B_j:= 2\beta L_{\lambda}\Delta t|Y_j|^2+2(\alpha+1)L_{\lambda}\Delta t. 
+  B_j:= 4L_{\lambda}\Delta t|Y_j|^2+4L_{\lambda}\Delta t. 
 $$
 
 y
@@ -796,13 +797,13 @@ $$
   |Y_{n}|^2\leq |Y_0|^2+\sum\limits_{j=0}^{n-1}B_j+\sum\limits_{j=0}^{n-1} C_j.
 $$ {#eq-6.37}
 
-Recordemos que por hipótesis de la malla $t_n=n\Delta t\leq T$, esto implica que para el término $B_j$ se tiene
+Recordemos que por construcción de la malla $t_n=n\Delta t\leq T$, esto implica que para el término $B_j$ se tiene
 
 $$
   \begin{aligned}
-    \sum\limits_{j=0}^{n-1}B_j & = \sum\limits_{j=0}^{n-1} 2\beta L_{\lambda}\Delta t|Y_j|^2+\sum\limits_{j=0}^{n-1}2(\alpha+1)L_{\lambda}\Delta t\\ 
-    & = 2\beta L_{\lambda}\Delta t\sum\limits_{j=0}^{n-1} |Y_j|^2+2(\alpha+1)L_{\lambda}\Delta t\cdot n\\ 
-    & \leq 2\beta L_{\lambda}\Delta t\sum\limits_{j=0}^{n-1} |Y_j|^2+2(\alpha+1)L_{\lambda}T.
+    \sum\limits_{j=0}^{n-1}B_j & = \sum\limits_{j=0}^{n-1} 4 L_{\lambda}\Delta t|Y_j|^2+\sum\limits_{j=0}^{n-1}4L_{\lambda}\Delta t\\ 
+    & = 4 L_{\lambda}\Delta t\sum\limits_{j=0}^{n-1} |Y_j|^2+4L_{\lambda}\Delta t\cdot n\\ 
+    & \leq 4 L_{\lambda}\Delta t\sum\limits_{j=0}^{n-1} |Y_j|^2+4L_{\lambda}T.
   \end{aligned}
 $$
 
@@ -811,7 +812,7 @@ Expandiendo @eq-6.37 queda de la forma
 $$
   \begin{aligned}
     |Y_{n}|^2 & \leq |Y_0|^2+\sum\limits_{j=0}^{n-1}B_j+\sum\limits_{j=0}^{n-1} C_j\\ 
-    & \leq |Y_0|^2+ 2\beta L_{\lambda}\Delta t\sum\limits_{j=0}^{n-1} |Y_j|^2+2(\alpha+1)L_{\lambda}T\\ 
+    & \leq |Y_0|^2+ 4 L_{\lambda}\Delta t\sum\limits_{j=0}^{n-1} |Y_j|^2+4 L_{\lambda}T\\ 
     & \quad +\sum\limits_{j=0}^{n-1}|g(Y_j^*)\Delta W_j|^2+\sum\limits_{j=0}^{n-1}|h(Y_j^*)\Delta \widetilde{N}_j|^2\\  
     & \quad +2\left(1-\frac{1}{\theta}\right)\sum\limits_{j=0}^{n-1}(Y_j\, g(Y_j^*)\Delta W_j)\\ 
     & \quad +2\left(1-\frac{1}{\theta}\right)\sum\limits_{j=0}^{n-1}(Y_j\,h(Y_j^*)\Delta\widetilde{N}_j)\\ 
@@ -824,8 +825,8 @@ $$ {#eq-6.38}
 Nuevamente, para simplificar, nos apoyaremos de la siguiente notación
 
 - $T_0:= |Y_0|^2,$
-- $T_1:=2\beta L_{\lambda}\Delta t\sum\limits_{j=0}^{n-1} |Y_j|^2,$
-- $T_2:=2(\alpha+1)L_{\lambda}T,$
+- $T_1:= 4 L_{\lambda}\Delta t\sum\limits_{j=0}^{n-1} |Y_j|^2,$
+- $T_2:= 4 L_{\lambda}T,$
 - $T_3:=\sum\limits_{j=0}^{n-1}|g(Y_j^*)\Delta W_j|^2,$
 - $T_4:=\sum\limits_{j=0}^{n-1}|h(Y_j^*)\Delta \widetilde{N}_j|^2,$
 - $T_5:=2\left(1-\frac{1}{\theta}\right)\sum\limits_{j=0}^{n-1}(Y_j\, g(Y_j^*)\Delta W_j),$
@@ -861,7 +862,7 @@ $$
 Para $|T_0|^p$ no es posible encontrar una cota. Luego para $T_1$, notemos primero
 
 $$
-  T_1^p=(2\beta L_{\lambda}\Delta t)^p\left(\sum\limits_{j=0}^{n-1}|Y_j|^2\right)^p.
+  T_1^p=(4 L_{\lambda}\Delta t)^p\left(\sum\limits_{j=0}^{n-1}|Y_j|^2\right)^p.
 $$
 
 Para acotar este término podemos haceer uso nuevamente del @lem-desgsumas, el cuál indica
@@ -879,22 +880,19 @@ $$
 Por lo tanto
 
 $$
-  T_1^p \leq n^{p-1}(2\beta L_{\lambda}\Delta t)^p\sum\limits_{j=0}^{n-1}|Y_j|^{2p}.
+  T_1^p \leq n^{p-1}(4 L_{\lambda}\Delta t)^p\sum\limits_{j=0}^{n-1}|Y_j|^{2p}.
 $$
 
-Para $T_2$, al ser una constante, tenemos que $|T_2|^p=(2(\alpha+1)L_{\lambda}T)^p$. Para $T_3$ y $T_4$ aplicamos la misma desigualdad que se usa para $T_1$, de aquí para $T_3$
+Para $T_2$, al ser una constante, tenemos que $|T_2|^p=(4 L_{\lambda}T)^p$. Para $T_3$ y $T_4$ conservaremos el exponente $p$. Con esto 
 
 $$
-  T_3^p\leq n^{p-1}\sum\limits_{j=0}^{n-1}|g(Y_j^*)\Delta W_j|^{2p}.
+\begin{aligned}
+  |T_3|^p & = \Bigg|\sum\limits_{j=0}^{n-1}|g(Y_j^*)\Delta W_j|^2\Bigg|^p\\ 
+  |T_4|^p & = \Bigg|\sum\limits_{j=0}^{n-1}|h(Y_j^*)\Delta \widetilde{N}_j|^2\Bigg|^p\\
+\end{aligned}
 $$
 
-Análogamente para $T_4$,
-
-$$
-  T_4^p\leq n^{p-1}\sum\limits_{j=0}^{n-1}|h(Y_j^*)\Delta \widetilde{N}_j|^{2p}.
-$$
-
-Para los términos restantes, dado que son sumas de martingalas, estás pueden tomar valores tanto negativos como positivos. Por tanto, para poder obtener una cota superior, vamos a utilizar valores absolutos, además notemos que para $\theta\in (0,1]$ se cumple $\displaystyle\left|1-\frac{1}{\theta}\right|=\frac{1}{\theta}-1$. Por tanto
+Para los términos restantes, dado que son sumas de martingalas, estás pueden tomar valores tanto negativos como positivos. Por tanto, para poder obtener una cota superior, vamos a utilizar valores absolutos, además notemos que para $\theta\in [1/2,1]$ se cumple $\displaystyle\left|1-\frac{1}{\theta}\right|=\frac{1}{\theta}-1$. Por tanto
 
 $$
   |T_5|^p=2^p\left(\frac{1}{\theta}-1\right)^p\left|\sum\limits_{j=0}^{n-1}Y_j\,g(Y_j^*)\Delta W_j\right|^p.
@@ -928,9 +926,9 @@ Sustituyendo todas las expresiones obtenidas en cada paso anterior, se obtiene
 
 $$
   \begin{aligned}
-    |Y_n|^{2p} & \leq 10^{p-1}\Bigg\{|Y_0|^{2p}+ n^{p-1}(2\beta L_{\lambda}\Delta t)^p\sum\limits_{j=0}^{n-1}|Y_j|^{2p}\\ 
-    & \quad +(2(\alpha+1)L_{\lambda}T)^p + n^{p-1}\sum\limits_{j=0}^{n-1}|g(Y_j^*)\Delta W_j|^{2p}\\ 
-    & \quad + n^{p-1}\sum\limits_{j=0}^{n-1}|h(Y_j^*)\Delta \widetilde{N}_j|^{2p}\\ 
+    |Y_n|^{2p} & \leq 10^{p-1}\Bigg\{|Y_0|^{2p}+ n^{p-1}(4 L_{\lambda}\Delta t)^p\sum\limits_{j=0}^{n-1}|Y_j|^{2p}\\ 
+    & \quad +(4 L_{\lambda}T)^p + \Bigg|\sum\limits_{j=0}^{n-1}|g(Y_j^*)\Delta W_j|^2\Bigg|^p\\ 
+    & \quad + \Bigg|\sum\limits_{j=0}^{n-1}|h(Y_j^*)\Delta \widetilde{N}_j|^2\Bigg|^{p}\\ 
     & \quad + 2^p\left(\frac{1}{\theta}-1\right)^p\left|\sum\limits_{j=0}^{n-1}Y_j\,g(Y_j^*)\Delta W_j\right|^p\\ 
     & \quad + 2^p\left(\frac{1}{\theta}-1\right)^p\left|\sum\limits_{j=0}^{n-1}Y_j\,h(Y_j^*)\Delta\widetilde{N}_j\right|^p\\ 
     & \quad + \left(\frac{2}{\theta}\right)^p\left|\sum\limits_{j=0}^{n-1}Y_j^*\,g(Y_j^*)\Delta W_j\right|^p\\ 
@@ -956,10 +954,10 @@ Entonces, para $0\leq M \leq N_T$, aplicando supremo y sacando valor esperado a 
 $$
   \begin{aligned}
     \mathbb{E} \Bigg[\sup\limits_{0\leq n\leq M}&(|Y_n|^{2p})\Bigg]\\ 
-    & \leq 10^{p-1}\Bigg\{|Y_0|^{2p}+(2(\alpha+1)L_{\lambda}T)^p \\ 
-    &\quad + n^{p-1}(2\beta L_{\lambda}\Delta t)^p\mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}\sum\limits_{j=0}^{n-1}(|Y_j|^{2p})\Bigg]\\ 
-    & \quad + n^{p-1}\sum\limits_{j=0}^{n-1}\mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}(|g(Y_j^*)\Delta W_j|^{2p})\Bigg]\\ 
-    & \quad + n^{p-1}\sum\limits_{j=0}^{n-1}\mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}(|h(Y_j^*)\Delta \widetilde{N}_j|^{2p})\Bigg]\\ 
+    & \leq 10^{p-1}\Bigg\{\mathbb{E}\Big[|Y_0|^{2p}\Big]+(4L_{\lambda}T)^p \\ 
+    &\quad + n^{p-1}(4 L_{\lambda}\Delta t)^p\mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}\sum\limits_{j=0}^{n-1}(|Y_j|^{2p})\Bigg]\\ 
+    & \quad + \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}\Bigg|\sum\limits_{j=0}^{n-1}|g(Y_j^*)\Delta W_j|^2\Bigg|^p\Bigg]\\ 
+    & \quad + \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}\Bigg|\sum\limits_{j=0}^{n-1}|h(Y_j^*)\Delta \widetilde{N}_j|^2\Bigg|^{p}\Bigg]\\ 
     & \quad + 2^p r^p\mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}\left|\sum\limits_{j=0}^{n-1}Y_j\,g(Y_j^*)\Delta W_j\right|^p\Bigg]\\ 
     & \quad + 2^p r^p\mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}\left|\sum\limits_{j=0}^{n-1}Y_j\,h(Y_j^*)\Delta\widetilde{N}_j\right|^p\Bigg]\\ 
     & \quad + \left(\frac{2}{\theta}\right)^p\mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}\left|\sum\limits_{j=0}^{n-1}Y_j^*\,g(Y_j^*)\Delta W_j\right|^p\Bigg]\\ 
@@ -968,7 +966,7 @@ $$
   \end{aligned}
 $$ {#eq-6.42}
 
-Para el tercer término de la @eq-6.42, aplicando la @eq-6.41 se tiene que
+Para el tercer término de la @eq-6.42, aplicamos la @eq-6.41 obteniendo 
 
 $$
   \mathbb{E} \Bigg[\sup\limits_{0\leq n\leq M}\sum\limits_{j=0}^{n-1}(|Y_j|^{2p})\Bigg]= \sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}].
@@ -978,75 +976,18 @@ Por construcción tenemos que $n\Delta t\leq T$, entonces
 
 $$
 \begin{aligned}
-  n^{p-1}(2\beta L_{\lambda}\Delta t)^p & = n^{p-1}\Delta t^{p-1}\Delta t(2\beta L_{\lambda})^p\\ 
-  & \leq T^{p-1}(2\beta L_{\lambda})^p\Delta t\\ 
-  & = T^{p-1}(2L_{\lambda})^p\beta^p\Delta t.
+  n^{p-1}(4 L_{\lambda}\Delta t)^p & = n^{p-1}\Delta t^{p-1}\Delta t(4 L_{\lambda})^p\\ 
+  & \leq T^{p-1}(4 L_{\lambda})^p\Delta t\\ 
+  & = T^{p-1}(4L_{\lambda})^p\Delta t.
 \end{aligned}
 $$
 
-Recordemos que $\alpha$ y $\beta$ están definidos por
-
-$$
-\alpha=\frac{2\theta\Delta tL_{\lambda}}{1-2\theta\Delta tL_{\lambda}},\quad \beta=1+\alpha.
-$$
-
-Por hipótesis, sabemos que $\Delta tM\leq T$, esto implica $\Delta t\leq T/M\leq T$. Podemos definir
-
-$$
-  \widetilde{\alpha}:=\frac{2\theta TL_{\lambda}}{1-2\theta TL_{\lambda}},\quad \widetilde{\beta}=1+\widetilde{\alpha}.
-$$
-
-Veamos que se cumple $\alpha\leq\widetilde{\alpha}$ y $\beta\leq\widetilde{\beta}$. Tenemos que $\Delta t\leq T$, entonces
-
-$$
-  2\theta\Delta tL_{\lambda}\leq 2\theta TL_{\lambda}. 
-$$
-
-Note que
-
-$$
-1-2\theta TL_{\lambda}\leq 1-2\theta\Delta tL_{\lambda},
-$$
-
-multiplicando por $\Delta t\leq T$ se tiene
-
-$$
-  \Delta t(1-2\theta TL_{\lambda})\leq T(1-2\theta\Delta t L_{\lambda}),
-$$
-
-por definición de $L_{\lambda}$ tenemos $2\theta L_{\lambda}>0$, multiplicando la desigualdad anterior y reordenando se tiene
-
-$$
-  2\theta\Delta tL_{\lambda}(1-2\theta TL_{\lambda})\leq 2\theta TL_{\lambda}(1-2\theta\Delta t L_{\lambda}).
-$$
-
-De aquí
-
-$$
-\alpha=\frac{2\theta\Delta tL_{\lambda}}{1-2\theta\Delta t L_{\lambda}}\leq \frac{2\theta TL_{\lambda}}{1-2\theta TL_{\lambda}}=\widetilde{\alpha}.
-$$
-
-Considerando la definición de $\beta$ y $\widetilde{\beta}$ concluimos que
-
-$$
-\alpha\leq\widetilde{\alpha},\qquad \beta\leq\widetilde{\beta}, 
-$$ {#eq-6.43}
-
-donde $\widetilde{\alpha}$ y $\widetilde{\beta}$ dependen únicamente de $\theta$, $L_{\lambda}$ y $T$. Con esto se tiene
-
-$$
-\begin{aligned}
-  |Y_0|^{2p}+(2(\alpha+1)L_{\lambda}T)^p & \leq |Y_0|^{2p}+(2(\widetilde{\alpha}+1)L_{\lambda}T)^p,\\ 
-  T^{p-1}(2\beta L_{\lambda})^p & \leq T^{p-1}(2\widetilde{\beta} L_{\lambda})^p.
-\end{aligned}
-$$
-
-Definimos a las constantes
+Definimos a las siguientes constantes
 
 $$
   \begin{aligned}
-    c_1 & := |Y_0|^{2p}+(2(\widetilde{\alpha}+1)L_{\lambda}T)^p,\\ 
-    c_2 & := T^{p-1}(2\widetilde{\beta} L_{\lambda})^p.
+    c_1 & := \mathbb{E}\Big[|Y_0|^{2p}\Big]+(4L_{\lambda}T)^p,\\ 
+    c_2 & := T^{p-1}(4 L_{\lambda})^p.
   \end{aligned}
 $$
 
@@ -1054,8 +995,8 @@ Tomamos a $C:=\max\{c_1,c_2\}$. De esta forma, los primeros tres términos de la
 
 $$
 \begin{aligned}
-  |Y_0|^{2p} & + (2(\alpha+1)L_{\lambda}T)^p\\ 
-   & \qquad+ n^{p-1}(2\beta L_{\lambda}\Delta t)^p\mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}\sum\limits_{j=0}^{n-1}(|Y_j|^{2p})\Bigg]\\ 
+  \mathbb{E}\Big[|Y_0|^{2p}\Big] & + (4L_{\lambda}T)^p\\ 
+   & \qquad+ n^{p-1}(4 L_{\lambda}\Delta t)^p\mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}\sum\limits_{j=0}^{n-1}(|Y_j|^{2p})\Bigg]\\ 
   & \qquad\qquad\leq C+C\Delta t \sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}].
 \end{aligned} 
 $$ {#eq-6.44}
@@ -1263,7 +1204,7 @@ $$
 Recordando que tenemos la cota @eq-6.25, elevando al la potencia $p$ el término de la suma de @eq-6.51, tenemos
 
 $$
-  \mathbb{E}[1+|Y_j^*|^2]^p\leq\mathbb{E}[1+\beta|Y_j|^2+\alpha]^p.
+  \mathbb{E}[1+|Y_j^*|^2]^p\leq\mathbb{E}[1+2|Y_j|^2+1]^p.
 $$
 
 Por tanto, de @eq-6.51,
@@ -1272,7 +1213,7 @@ $$
   \begin{aligned}
     n^{p-1}\sum\limits_{j=0}^{M-1} & \mathbb{E}[|g(Y_j^*)|^{2p}] \mathbb{E}[|\Delta W_j|^{2p}]\\ 
     & \leq n^{p-1}L_{\lambda}^pc_p\Delta t^p\sum\limits_{j=0}^{M-1}\mathbb{E}[(1+|Y_j^*|)]^p\\ 
-    & \leq T^{p-1}c_p\Delta tL_{\lambda}^p\sum\limits_{j=0}^{M-1}\mathbb{E}[1+\beta|Y_j|^2+\alpha]^p.
+    & \leq T^{p-1}c_p\Delta tL_{\lambda}^p\sum\limits_{j=0}^{M-1}\mathbb{E}[2+2|Y_j|^2]^p.
   \end{aligned}
 $$ {#eq-6.52}
 
@@ -1353,7 +1294,7 @@ $$
   \end{aligned}
 $$
 
-Ahora bien, por la @eq-6.43 tenemos que
+Ahora bien, por la eq-6.43 tenemos que
 
 $$
   \begin{aligned}
@@ -1738,7 +1679,7 @@ $$
   \end{aligned}
 $$ {#eq-6.69}
 
-Definimos de manera similar a $c_5=C_p\frac{T^{p/2-1}}{2}L_{\lambda}^{p/2}(1+2^{2(p-1)})$, ademas, considerando las cotas dadas por la @eq-6.43 se tiene
+Definimos de manera similar a $c_5=C_p\frac{T^{p/2-1}}{2}L_{\lambda}^{p/2}(1+2^{2(p-1)})$, ademas, considerando las cotas dadas por la eq-6.43 se tiene
 
 $$
 C_p\frac{T^{p/2}}{2}L_{\lambda}^{p/2}2^{2(p-1)}(1+\alpha^p)\leq C_p\frac{T^{p/2}}{2}L_{\lambda}^{p/2}2^{2(p-1)}(1+\widetilde{\alpha}^p)
@@ -2155,7 +2096,7 @@ $$
   \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}|Y_n^*|^{2p}\Bigg]\leq 2^{p-1}\beta^pCe^{CT}+2^{p-1}\alpha^p.
 $$
 
-Por la @eq-6.43 es posible tener la siguiente cota
+Por la eq-6.43 es posible tener la siguiente cota
 
 $$
 \begin{aligned}
@@ -2297,7 +2238,7 @@ $$
 \end{aligned}
 $$ {#eq-6.94}
 
-Recordando la cota para el término $|Y_n^*|^2$ dada por la @eq-6.25 y sustituyendo por los términos de la @eq-6.43 tenemos que
+Recordando la cota para el término $|Y_n^*|^2$ dada por la @eq-6.25 y sustituyendo por los términos de la eq-6.43 tenemos que
 
 $$
   |Y_n^*|^2\leq \beta|Y_n|^2+\alpha\leq \widetilde{\beta}|Y_n|^2+\widetilde{\alpha}^2.
