@@ -824,12 +824,24 @@ Y(t) = \sum_{n=0}^{N_T-1} Y_n^{*}1_{[t_n,t_{n+1})}(t),\qquad t\in [0,T],
 \]</span></p>
 <p>Por hipótesis, establecimos que</p>
 <p><span class="math display">\[
-  0&lt;\Delta t&lt; \min\left\{1,\frac{1}{2\theta L_{\lambda}}\right\}.
+  0&lt;\Delta t&lt; \min\left\{1,(4L_{\lambda})^{-1}\right\}.
 \]</span></p>
-<p>En particular <span class="math inline">\(\Delta t&lt;\frac{1}{2\theta L_{\lambda}}\)</span>, esto implica que <span class="math inline">\(2\theta\Delta tL_{\lambda}&lt;1\)</span>, por lo tanto <span class="math inline">\(1-2\theta\Delta tL_{\lambda}&gt;0\)</span>. Por tanto, es posible dividir y conservar la desigualdad, es decir</p>
+<p>En particular <span class="math inline">\(\Delta t&lt;(4L_{\lambda})^{-1}\)</span>, esto implica que</p>
+<p><span class="math display">\[
+1-2\theta\Delta tL_{\lambda}\leq 1-2\theta (4L_{\lambda})^{-1}L_{\lambda}=\frac{2-\theta}{2},
+\]</span></p>
+<p>Dado que <span class="math inline">\(\theta\in[1/2,1]\)</span>, se tiene <span class="math inline">\(2-\theta&gt;0\)</span>, por lo tanto <span class="math inline">\(1-2\theta\Delta tL_{\lambda}&gt;0\)</span>. Por tanto, es posible dividir y conservar la desigualdad, obteniendo</p>
 <p><span id="eq-6.24"><span class="math display">\[
   |Y_n^*|^2\leq \frac{1}{1-2\theta\Delta t L_{\lambda}} |Y_n|^2+\frac{2\theta\Delta tL_{\lambda}}{1-2\theta\Delta t L_{\lambda}}.
 \tag{6.24}\]</span></span></p>
+<p>Dado que <span class="math inline">\(\Delta t\leq (4L_{\lambda})^{-1}\)</span>, se tiene</p>
+<p><span class="math display">\[
+\begin{aligned}
+  \frac{2\theta\Delta tL_{\lambda}}{1-2\theta\Delta t L_{\lambda}} &amp; \leq \frac{2\theta(4L_{\lambda})^{-1}L_{\lambda}}{1-2\theta(4L_{\lambda})^{-1}L_{\lambda}}\\
+  &amp; = \frac{\theta/2}{1-\theta/2}\\
+  &amp; = \frac{\theta}{2-\theta}\leq 1.
+\end{aligned}
+\]</span></p>
 <p>Para facilitar la notación, definimos las siguientes constantes</p>
 <p><span class="math display">\[
   \alpha:=\frac{2\theta\Delta tL_{\lambda}}{1-2\theta\Delta t L_{\lambda}},\qquad \beta:=1+\alpha=\frac{1}{1-2\theta\Delta t L_{\lambda}}.
