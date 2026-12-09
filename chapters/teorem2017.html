@@ -1149,25 +1149,18 @@ Y(t) = \sum_{n=0}^{N_T-1} Y_n^{*}1_{[t_n,t_{n+1})}(t),\qquad t\in [0,T],
   &amp; = T^{p-1}(4L_{\lambda})^p\Delta t.
 \end{aligned}
 \]</span></p>
-<p>Con esto se tiene</p>
-<p><span class="math display">\[
-\begin{aligned}
-  |Y_0|^{2p}+(2(\alpha+1)L_{\lambda}T)^p &amp; \leq |Y_0|^{2p}+(2(\widetilde{\alpha}+1)L_{\lambda}T)^p,\\
-  T^{p-1}(2\beta L_{\lambda})^p &amp; \leq T^{p-1}(2\widetilde{\beta} L_{\lambda})^p.
-\end{aligned}
-\]</span></p>
-<p>Definimos a las constantes</p>
+<p>Definimos a las siguientes constantes</p>
 <p><span class="math display">\[
   \begin{aligned}
-    c_1 &amp; := |Y_0|^{2p}+(2(\widetilde{\alpha}+1)L_{\lambda}T)^p,\\
-    c_2 &amp; := T^{p-1}(2\widetilde{\beta} L_{\lambda})^p.
+    c_1 &amp; := \mathbb{E}\Big[|Y_0|^{2p}\Big]+(4L_{\lambda}T)^p,\\
+    c_2 &amp; := T^{p-1}(4 L_{\lambda})^p.
   \end{aligned}
 \]</span></p>
 <p>Tomamos a <span class="math inline">\(C:=\max\{c_1,c_2\}\)</span>. De esta forma, los primeros tres términos de la <a href="#eq-6.42" class="quarto-xref">Ecuación&nbsp;<span>6.42</span></a> quedan de la forma</p>
 <p><span id="eq-6.44"><span class="math display">\[
 \begin{aligned}
-  |Y_0|^{2p} &amp; + (2(\alpha+1)L_{\lambda}T)^p\\
-   &amp; \qquad+ n^{p-1}(2\beta L_{\lambda}\Delta t)^p\mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}\sum\limits_{j=0}^{n-1}(|Y_j|^{2p})\Bigg]\\
+  |Y_0|^{2p} &amp; + (4L_{\lambda}T)^p\\
+   &amp; \qquad+ n^{p-1}(4 L_{\lambda}\Delta t)^p\mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}\sum\limits_{j=0}^{n-1}(|Y_j|^{2p})\Bigg]\\
   &amp; \qquad\qquad\leq C+C\Delta t \sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}].
 \end{aligned}
 \tag{6.43}\]</span></span></p>
