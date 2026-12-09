@@ -830,7 +830,7 @@ Y(t) = \sum_{n=0}^{N_T-1} Y_n^{*}1_{[t_n,t_{n+1})}(t),\qquad t\in [0,T],
 <p><span class="math display">\[
 1-2\theta\Delta tL_{\lambda}\leq 1-2\theta (4L_{\lambda})^{-1}L_{\lambda}=\frac{2-\theta}{2},
 \]</span></p>
-<p>Dado que <span class="math inline">\(\theta\in[1/2,1]\)</span>, se tiene <span class="math inline">\(2-\theta&gt;0\)</span>, por lo tanto <span class="math inline">\(1-2\theta\Delta tL_{\lambda}&gt;0\)</span>. Por tanto, es posible dividir y conservar la desigualdad, obteniendo</p>
+<p>Dado que <span class="math inline">\(\theta\in[1/2,1]\)</span>, se tiene <span class="math inline">\(2-\theta&gt;0\)</span>, por lo tanto <span class="math inline">\(1-2\theta\Delta tL_{\lambda}&gt;0\)</span>, con esto es posible dividir y conservar la desigualdad, obteniendo</p>
 <p><span id="eq-6.24"><span class="math display">\[
   |Y_n^*|^2\leq \frac{1}{1-2\theta\Delta t L_{\lambda}} |Y_n|^2+\frac{2\theta\Delta tL_{\lambda}}{1-2\theta\Delta t L_{\lambda}}.
 \tag{6.24}\]</span></span></p>
@@ -842,13 +842,16 @@ Y(t) = \sum_{n=0}^{N_T-1} Y_n^{*}1_{[t_n,t_{n+1})}(t),\qquad t\in [0,T],
   &amp; = \frac{\theta}{2-\theta}\leq 1.
 \end{aligned}
 \]</span></p>
-<p>Para facilitar la notación, definimos las siguientes constantes</p>
+<p>Por otro lado, tenemos que</p>
 <p><span class="math display">\[
-  \alpha:=\frac{2\theta\Delta tL_{\lambda}}{1-2\theta\Delta t L_{\lambda}},\qquad \beta:=1+\alpha=\frac{1}{1-2\theta\Delta t L_{\lambda}}.
+\begin{aligned}
+  \frac{1}{1-2\theta\Delta t L_{\lambda}} &amp; \leq \frac{1}{1-2\theta(4L_{\lambda})^{-1}L_{\lambda}}\\
+  &amp; = \frac{2}{2-\theta}\leq 2.
+\end{aligned}
 \]</span></p>
-<p>Por lo que la <a href="#eq-6.24" class="quarto-xref">Ecuación&nbsp;<span>6.24</span></a> queda de la forma</p>
+<p>Por lo tanto, la <a href="#eq-6.24" class="quarto-xref">Ecuación&nbsp;<span>6.24</span></a> puede acotarse mediante</p>
 <p><span id="eq-6.25"><span class="math display">\[
-  |Y_n^*|^2\leq \beta|Y_n|^2+\alpha.
+  |Y_n^*|^2\leq 2 |Y_n|^2+1.
 \tag{6.25}\]</span></span></p>
 <p>Utilizando la <a href="#eq-6.05" class="quarto-xref">Ecuación&nbsp;<span>6.5</span></a>, elevando al cuadrado y desarrollando tenemos</p>
 <p><span id="eq-6.26"><span class="math display">\[
