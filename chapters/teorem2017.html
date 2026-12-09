@@ -954,25 +954,26 @@ Y(t) = \sum_{n=0}^{N_T-1} Y_n^{*}1_{[t_n,t_{n+1})}(t),\qquad t\in [0,T],
 <p><span class="math display">\[
   \begin{aligned}
     2L_{\lambda}\Delta t(1+|Y_n^*|^2) &amp; = 2L_{\lambda}\Delta t +2L_{\lambda}\Delta t |Y_n^*|^2\\
-    &amp; \leq 2L_{\lambda}\Delta t +2L_{\lambda}\Delta t(|Y_n|^2+1)\\
+    &amp; \leq 2L_{\lambda}\Delta t +2L_{\lambda}\Delta t(2|Y_n|^2+1)\\
     &amp; = 2L_{\lambda}\Delta t+4L_{\lambda}\Delta t|Y_n|^2+2L_{\lambda}\Delta t\\
     &amp; = 4L_{\lambda}\Delta t|Y_n|^2+4L_{\lambda}\Delta t.
   \end{aligned}
 \]</span></p>
 <p>Reemplazando el término <span class="math inline">\(2L_{\lambda}\Delta t(1+|Y_n^*|^2)\)</span> en <a href="#eq-6.34" class="quarto-xref">Ecuación&nbsp;<span>6.34</span></a> por la cota anterior</p>
 <p><span id="eq-6.35"><span class="math display">\[
-  \begin{aligned}
-    |Y_{n+1}|^2 &amp; \leq |Y_n|^2+ 2\beta L_{\lambda}\Delta t|Y_n|^2+2L_{\lambda}\Delta t(\alpha +1)\\
-    &amp; \quad +|g(Y_n^*)\Delta W_n|^2+|h(Y_n^*)\Delta \widetilde{N}_n|^2\\  
-    &amp; \quad +2\left(1-\frac{1}{\theta}\right)Y_n\, g(Y_n^*)\Delta W_n\\
-    &amp; \quad +2\left(1-\frac{1}{\theta}\right)Y_nh(Y_n^*)\Delta\widetilde{N}_n\\
-    &amp; \quad +\frac{2}{\theta}Y_n^*g(Y_n^*)\Delta W_n+\frac{2}{\theta}Y_n^*h(Y_n^*)\Delta\widetilde{N}_n\\
-    &amp; \quad +2g(Y_n^*)\Delta W_n\, h(Y_n^*)\Delta\widetilde{N}_n.
-  \end{aligned}
+\begin{aligned}
+|Y_{n+1}|^2 &amp;\leq |Y_n|^2+4L_{\lambda}\Delta t|Y_n|^2+4L_{\lambda}\Delta t\\
+&amp;\quad +|g(Y_n^*)\Delta W_n|^2+|h(Y_n^*)\Delta \widetilde{N}_n|^2\\
+&amp;\quad +2\left(1-\frac{1}{\theta}\right)Y_n\,g(Y_n^*)\Delta W_n\\
+&amp;\quad +2\left(1-\frac{1}{\theta}\right)Y_nh(Y_n^*)\Delta\widetilde{N}_n\\
+&amp;\quad +\frac{2}{\theta}Y_n^*g(Y_n^*)\Delta W_n
++\frac{2}{\theta}Y_n^*h(Y_n^*)\Delta\widetilde{N}_n\\
+&amp;\quad +2g(Y_n^*)\Delta W_n\,h(Y_n^*)\Delta\widetilde{N}_n.
+\end{aligned}
 \tag{6.35}\]</span></span></p>
 <p>Esta desigualdad se cumple para cada índice <span class="math inline">\(j=0,1,2\ldots, n-1\)</span>. Definimos, para simplificar, la siguiente notación</p>
 <p><span class="math display">\[
-  B_j:= 2\beta L_{\lambda}\Delta t|Y_j|^2+2(\alpha+1)L_{\lambda}\Delta t.
+  B_j:= 4L_{\lambda}\Delta t|Y_j|^2+4L_{\lambda}\Delta t.
 \]</span></p>
 <p>y</p>
 <p><span class="math display">\[
