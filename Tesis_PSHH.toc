@@ -1,21 +1,34 @@
 \babel@toc {spanish}{}\relax 
-\contentsline {chapter}{Resumen}{3}{chapter*.2}%
-\contentsline {chapter}{\numberline {1}Introducción}{4}{chapter.1}%
-\contentsline {section}{\numberline {1.1}Introducción del modelo de Langevin y su aplicación a terremotos}{4}{section.1.1}%
-\contentsline {chapter}{\numberline {2}Objetivos}{6}{chapter.2}%
-\contentsline {section}{\numberline {2.1}Los objetivos de este proyecto se estarán afinando dentro de las proximas semanas.}{6}{section.2.1}%
-\contentsline {chapter}{\numberline {3}Preliminares}{7}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Análisis Real y Funcional (Base Analítica).}{7}{section.3.1}%
-\contentsline {section}{\numberline {3.2}Espacios \(L^2\) y convergencia.}{8}{section.3.2}%
-\contentsline {section}{\numberline {3.3}Espacios de Banach}{8}{section.3.3}%
-\contentsline {section}{\numberline {3.4}Desigualdades}{9}{section.3.4}%
-\contentsline {chapter}{\numberline {4}Existencia y unicidad fuerte}{10}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Hipótesis}{11}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Existencia y unicidad fuerte}{11}{section.4.2}%
-\contentsline {chapter}{\numberline {5}Estabilidad media cuadrática}{38}{chapter.5}%
-\contentsline {chapter}{\numberline {6}Convergencia del método \(\text {CSS}\theta \) para ecuaciones diferenciales estocásticas con saltos}{48}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Método \(\text {CSS}\theta \)}{48}{section.6.1}%
-\contentsline {section}{\numberline {6.2}Hipótesis}{51}{section.6.2}%
-\contentsline {section}{\numberline {6.3}Resultados Previos}{52}{section.6.3}%
-\contentsline {chapter}{\numberline {7}Referencias}{176}{chapter.7}%
+\contentsline {chapter}{Resumen}{4}{Doc-Start}%
+\contentsline {section}{Abstract}{4}{section*.1}%
+\contentsline {chapter}{\numberline {1}Introducción}{6}{chapter.1}%
+\contentsline {chapter}{\numberline {2}Objetivos}{8}{chapter.2}%
+\contentsline {section}{\numberline {2.1}\textbf {Objetivo general}}{8}{section.2.1}%
+\contentsline {section}{\numberline {2.2}\textbf {Objetivos específicos}}{8}{section.2.2}%
+\contentsline {chapter}{\numberline {3}Preliminares}{9}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Elementos de Análisis Real y Topología}{9}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Espacios de Probabilidad y Procesos Estocásticos}{11}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Herramientas Analíticas y Desigualdades}{15}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Integración Estocástica y Fórmula de Itô}{22}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Martingalas y Desigualdades Maximales}{27}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Convergencia de Procesos y Estimaciones Temporales}{30}{section.3.6}%
+\contentsline {section}{\numberline {3.7}El Método de Iteración de Picard para EDEs}{34}{section.3.7}%
+\contentsline {chapter}{\numberline {4}Existencia y Unicidad de Soluciones Fuertes para EDEs con Saltos}{36}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Marco Probabilístico y Planteamiento de la EDE}{36}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Hipótesis de Regularidad}{37}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Construcción y convergencia de la sucesión de Picard}{38}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Verificación de la Ecuación Integral}{54}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Unicidad de la Solución en \(L^2\)}{57}{section.4.5}%
+\contentsline {section}{\numberline {4.6}Síntesis del Caso con Segundo Momento Finito}{62}{section.4.6}%
+\contentsline {section}{\numberline {4.7}Extensión al caso general mediante truncamiento}{62}{section.4.7}%
+\contentsline {chapter}{\numberline {5}Estabilidad media cuadrática del Método CSTM}{67}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Solución explícita y estabilidad del sistema continuo}{67}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Estabilidad del método numérico CSTM}{72}{section.5.2}%
+\contentsline {chapter}{\numberline {6}Convergencia Fuerte del Método Compensated Split-Step \(\theta \) (\(\text {CSS}\theta \)) para EDEs con Saltos No Lineales}{80}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Definición del Método \(\text {CSS}\theta \) y Extensiones Continuas}{80}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Hipótesis de Regularidad}{83}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Resultados Preliminares y Acotamiento de Momentos}{84}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Teorema Principal de Convergencia Fuerte}{178}{section.6.4}%
+\contentsline {chapter}{\numberline {7}Conclusiones}{207}{chapter.7}%
+\contentsline {chapter}{Referencias}{209}{chapter.7}%
 \providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 

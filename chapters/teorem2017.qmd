@@ -560,7 +560,7 @@ $$
 1-2\theta\Delta tL_{\lambda}\leq 1-2\theta (4L_{\lambda})^{-1}L_{\lambda}=\frac{2-\theta}{2},
 $$
 
-Dado que $\theta\in[1/2,1]$, se tiene $2-\theta>0$, por lo tanto $1-2\theta\Delta tL_{\lambda}>0$. Por tanto, es posible dividir y conservar la desigualdad, obteniendo
+Dado que $\theta\in[1/2,1]$, se tiene $2-\theta>0$, por lo tanto $1-2\theta\Delta tL_{\lambda}>0$, con esto es posible dividir y conservar la desigualdad, obteniendo
 
 $$
   |Y_n^*|^2\leq \frac{1}{1-2\theta\Delta t L_{\lambda}} |Y_n|^2+\frac{2\theta\Delta tL_{\lambda}}{1-2\theta\Delta t L_{\lambda}}.
@@ -576,16 +576,19 @@ $$
 \end{aligned}
 $$
 
-Para facilitar la notación, definimos las siguientes constantes
+Por otro lado, tenemos que 
 
 $$
-  \alpha:=\frac{2\theta\Delta tL_{\lambda}}{1-2\theta\Delta t L_{\lambda}},\qquad \beta:=1+\alpha=\frac{1}{1-2\theta\Delta t L_{\lambda}}.
+\begin{aligned}
+  \frac{1}{1-2\theta\Delta t L_{\lambda}} & \leq \frac{1}{1-2\theta(4L_{\lambda})^{-1}L_{\lambda}}\\ 
+  & = \frac{2}{2-\theta}\leq 2.
+\end{aligned}
 $$
 
-Por lo que la @eq-6.24 queda de la forma
+Por lo tanto, la @eq-6.24 puede acotarse mediante 
 
 $$
-  |Y_n^*|^2\leq \beta|Y_n|^2+\alpha.
+  |Y_n^*|^2\leq 2 |Y_n|^2+1.
 $$ {#eq-6.25}
 
 Utilizando la @eq-6.05, elevando al cuadrado y desarrollando tenemos
