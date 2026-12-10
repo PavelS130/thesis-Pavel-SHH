@@ -1332,18 +1332,7 @@ Y(t) = \sum_{n=0}^{N_T-1} Y_n^{*}1_{[t_n,t_{n+1})}(t),\qquad t\in [0,T],
 \]</span></p>
 <p>Aplicaremos dicho resultado a la <a href="#eq-6.52" class="quarto-xref">Ecuación&nbsp;<span>6.51</span></a> de forma iterativa como se sigue</p>
 <p><span class="math display">\[
-  \begin{aligned}
-    (1+\beta|Y_j|^2+\alpha)^p &amp; \leq 2^{p-1}[1^p+(\beta|Y_j|^2+\alpha)^p]\\
-    &amp; \leq 2^{p-1}(1+2^{p-1}(\beta^p|Y_j|^{2p}+\alpha^p)).
-  \end{aligned}
-\]</span></p>
-<p>Dado que <span class="math inline">\(p\geq 1\)</span> esto implica que <span class="math inline">\(1\leq 2^{p-1}\)</span>, por tanto</p>
-<p><span class="math display">\[
-  \begin{aligned}
-    (1+\beta|Y_j|^2+\alpha)^p &amp; \leq 2^{p-1}(1+2^{p-1}(\beta^p|Y_j|^{2p}+\alpha^p))\\
-    &amp;\leq 2^{p-1}(2^{p-1}+2^{p-1}(\beta^p|Y_j|^{2p}+\alpha^p))\\
-    &amp; = 2^{2(p-1)}(1+\alpha^p+\beta^p|Y_j|^{2p}).
-  \end{aligned}
+(1+|Y_j|^2)^p \leq 2^{p-1}(1+|Y_j|^{2p})
 \]</span></p>
 <p>Retomando <a href="#eq-6.52" class="quarto-xref">Ecuación&nbsp;<span>6.51</span></a> se tiene</p>
 <p><span class="math display">\[
