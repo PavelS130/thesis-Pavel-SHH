@@ -1293,8 +1293,8 @@ Y(t) = \sum_{n=0}^{N_T-1} Y_n^{*}1_{[t_n,t_{n+1})}(t),\qquad t\in [0,T],
 <p>Ahora es posible acotar <a href="#eq-6.45" class="quarto-xref">Ecuación&nbsp;<span>6.44</span></a> de la forma</p>
 <p><span id="eq-6.50"><span class="math display">\[
   \begin{aligned}
-  n^{p-1}\sum\limits_{j=0}^{M-1}&amp;\mathbb{E}[|g(Y_j^*)|^{2p}]\mathbb{E}[|\Delta W_j|^{2p}]\\
-  &amp; = n^{p-1}\sum\limits_{j=0}^{M-1}\mathbb{E}[|g(Y_j^*)|^{2p}] c_p\Delta t^p.
+  M^{p-1}\sum\limits_{j=0}^{M-1}&amp;\mathbb{E}[|g(Y_j^*)|^{2p}]\cdot \mathbb{E}[|\Delta W_j|^{2p}]\\
+  &amp; = M^{p-1}\sum\limits_{j=0}^{M-1}\mathbb{E}[|g(Y_j^*)|^{2p}] c_p\Delta t^p.
   \end{aligned}
 \tag{6.49}\]</span></span></p>
 <p>Veamos ahora el término <span class="math inline">\(\mathbb{E}[|g(Y_j^*)|^{2p}]\)</span>, para esto, elevamos a la potencia <span class="math inline">\(p\)</span> la cota dada por <a href="#eq-6.19" class="quarto-xref">Ecuación&nbsp;<span>6.19</span></a>,</p>
@@ -1304,19 +1304,19 @@ Y(t) = \sum_{n=0}^{N_T-1} Y_n^{*}1_{[t_n,t_{n+1})}(t),\qquad t\in [0,T],
 <p>Esto implica que <span class="math inline">\(\mathbb{E}[|g(Y_j^*)|^{2p}]\leq L_{\lambda}^p\mathbb{E}[(1+|Y_j^*|)]^p\)</span>, por <a href="#eq-6.50" class="quarto-xref">Ecuación&nbsp;<span>6.49</span></a> tenemos</p>
 <p><span id="eq-6.51"><span class="math display">\[
   \begin{aligned}
-    n^{p-1}\sum\limits_{j=0}^{M-1}&amp;\mathbb{E}[|g(Y_j^*)|^{2p}]\mathbb{E}[|\Delta W_j|^{2p}]\\
-    &amp; \quad  = n^{p-1}\sum\limits_{j=0}^{M-1}\mathbb{E}[|g(Y_j^*)|^{2p}] c_p\Delta t^p\\
-    &amp; \quad\leq n^{p-1}\sum\limits_{j=0}^{M-1} L_{\lambda}^pc_p\Delta t^p\mathbb{E}[(1+|Y_j^*|)]^p\\
-    &amp; \quad= n^{p-1}L_{\lambda}^pc_p\Delta t^p\sum\limits_{j=0}^{M-1}\mathbb{E}[(1+|Y_j^*|)]^p.
+    M^{p-1}\sum\limits_{j=0}^{M-1}&amp;\mathbb{E}[|g(Y_j^*)|^{2p}]\mathbb{E}[|\Delta W_j|^{2p}]\\
+    &amp; \quad  = M^{p-1}\Delta t^{p-1}\sum\limits_{j=0}^{M-1}\mathbb{E}[|g(Y_j^*)|^{2p}] c_p\Delta t^p\\
+    &amp; \quad\leq M^{p-1}\sum\limits_{j=0}^{M-1} L_{\lambda}^pc_p\Delta t^p\mathbb{E}[(1+|Y_j^*|)]^p\\
+    &amp; \quad= M^{p-1}L_{\lambda}^pc_p\Delta t^p\sum\limits_{j=0}^{M-1}\mathbb{E}[(1+|Y_j^*|)]^p.
   \end{aligned}
 \tag{6.50}\]</span></span></p>
-<p>Sabemos que <span class="math inline">\(n\Delta t\leq T\)</span>, esto implica <span class="math inline">\(n^{p-1}\Delta t^{p-1}\leq T^{p-1}\)</span>, luego</p>
+<p>Sabemos que <span class="math inline">\(M\Delta t\leq T\)</span>, esto implica <span class="math inline">\(M^{p-1}\Delta t^{p-1}\leq T^{p-1}\)</span>, luego</p>
 <p><span class="math display">\[
   n^{p-1}L_{\lambda}^pc_p\Delta t^p \leq T^{p-1}c_p\Delta tL_{\lambda}^p.
 \]</span></p>
 <p>Recordando que tenemos la cota <a href="#eq-6.25" class="quarto-xref">Ecuación&nbsp;<span>6.25</span></a>, elevando al la potencia <span class="math inline">\(p\)</span> el término de la suma de <a href="#eq-6.51" class="quarto-xref">Ecuación&nbsp;<span>6.50</span></a>, tenemos</p>
 <p><span class="math display">\[
-  \mathbb{E}[1+|Y_j^*|^2]^p\leq\mathbb{E}[1+2|Y_j|^2+1]^p.
+  \mathbb{E}[1+|Y_j^*|^2]^p\leq\mathbb{E}[1+2|Y_j|^2+1]^p= 2\mathbb{E}[1+|Y_j|^2]^p.
 \]</span></p>
 <p>Por tanto, de <a href="#eq-6.51" class="quarto-xref">Ecuación&nbsp;<span>6.50</span></a>,</p>
 <p><span id="eq-6.52"><span class="math display">\[
