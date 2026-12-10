@@ -1335,37 +1335,28 @@ Y(t) = \sum_{n=0}^{N_T-1} Y_n^{*}1_{[t_n,t_{n+1})}(t),\qquad t\in [0,T],
 (1+|Y_j|^2)^p \leq 2^{p-1}(1+|Y_j|^{2p})
 \]</span></p>
 <p>Retomando <a href="#eq-6.52" class="quarto-xref">Ecuación&nbsp;<span>6.51</span></a> se tiene</p>
-<p><span class="math display">\[
+<p><span id="eq-6.53"><span class="math display">\[
   \begin{aligned}
     M^{p-1}\sum\limits_{j=0}^{M-1} &amp; \mathbb{E}[|g(Y_j^*)|^{2p}]\mathbb{E}[|\Delta W_j|^{2p}]\\
     &amp; \leq 2^p T^{p-1}L_{\lambda}^pc_p\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\Big[(1+|Y_j|^2)^p\Big]\\
     &amp; \leq 2^p T^{p-1}L_{\lambda}^pc_p\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[2^{p-1}(1+|Y_j|^{2p})]\\
-    &amp; \leq 2^{2p-1}T^{p-1}c_p\Delta tL_{\lambda}^p\sum\limits_{j=0}^{M-1}\mathbb{E}[1+|Y_j|^{2p}].
+    &amp; \leq 2^{2p-1}T^{p-1}L_{\lambda}^pc_p\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[1+|Y_j|^{2p}].
   \end{aligned}
-\]</span></p>
-<p>Como <span class="math inline">\(\beta=1+\alpha\geq 1\)</span> entonces, podemos afirmar que <span class="math inline">\(1+\alpha^p\leq (1+\alpha)^p=\beta^p\)</span>, de aquí</p>
-<p><span class="math display">\[
-  \begin{aligned}
-    n^{p-1}\sum\limits_{j=0}^{M-1} &amp; \mathbb{E}[|g(Y_j^*)|^{2p}]\mathbb{E}[|\Delta W_j|^{2p}]\\
-    &amp; \leq 4^{p-1}T^{p-1}c_p\Delta tL_{\lambda}^p\sum\limits_{j=0}^{M-1}\mathbb{E}[(1+\alpha^p+\beta^p|Y_j|^{2p})]\\
-    &amp; \leq (4T)^{p-1}c_p\Delta tL_{\lambda}^p\sum\limits_{j=0}^{M-1}\mathbb{E}[(\beta^p +\beta^p|Y_j|^{2p})]\\
-    &amp; \leq (4T)^{p-1}c_p\Delta tL_{\lambda}^p\beta^p\sum\limits_{j=0}^{M-1}\mathbb{E}[1+|Y_j|^{2p}].
-  \end{aligned}
-\]</span></p>
+\tag{6.52}\]</span></span></p>
 <p>Notemos que</p>
-<p><span id="eq-6.53"><span class="math display">\[
+<p><span class="math display">\[
   \begin{aligned}
     \sum\limits_{j=0}^{M-1}\mathbb{E}[1+|Y_j|^{2p}]&amp; = \sum\limits_{j=0}^{M-1} \mathbb{E}[1]+\mathbb{E}[|Y_j|^{2p}]\\
     &amp; = \sum\limits_{j=0}^{M-1} 1+\sum\limits_{j=0}^{M-1} \mathbb{E}[|Y_j|^{2p}]\\
     &amp; = M+\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}].
   \end{aligned}
-\tag{6.52}\]</span></span></p>
+\]</span></p>
 <p>De aquí, <a href="#eq-6.53" class="quarto-xref">Ecuación&nbsp;<span>6.52</span></a> queda de la forma</p>
 <p><span id="eq-6.54"><span class="math display">\[
   \begin{aligned}
-    n^{p-1}\sum\limits_{j=0}^{M-1}&amp;\mathbb{E}[|g(Y_j^*)|^{2p}] \mathbb{E}[|\Delta W_j|^{2p}]\\
-    &amp; \leq (4T)^{p-1}c_p\Delta tL_{\lambda}^p\beta^p\sum\limits_{j=0}^{M-1}\mathbb{E}[1+|Y_j|^{2p}]\\
-    &amp; =(2^2 T)^{p-1}c_p\Delta tL_{\lambda}^p\beta^p\Bigg(M+\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}]\Bigg).
+    M^{p-1}\sum\limits_{j=0}^{M-1} &amp; \mathbb{E}[|g(Y_j^*)|^{2p}]\mathbb{E}[|\Delta W_j|^{2p}]\\
+    &amp; \leq 2^{2p-1}T^{p-1}L_{\lambda}^pc_p\Delta t \sum\limits_{j=0}^{M-1}\mathbb{E}[1+|Y_j|^{2p}]\\
+    &amp; = 2^{2p-1}T^{p-1}L_{\lambda}^pc_p\Delta t \Bigg(M+\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}]\Bigg).
   \end{aligned}
 \tag{6.53}\]</span></span></p>
 <p>Por hipótesis, sabemos que <span class="math inline">\(M\)</span> es tal que <span class="math inline">\(M\Delta t\leq T\)</span>, de aquí, esto implica que <span class="math inline">\(M\Delta t\leq (M\Delta t)^{p-1}\leq T^{p-1}\)</span>, de aquí</p>
