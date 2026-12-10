@@ -1323,7 +1323,7 @@ Y(t) = \sum_{n=0}^{N_T-1} Y_n^{*}1_{[t_n,t_{n+1})}(t),\qquad t\in [0,T],
   \begin{aligned}
     M^{p-1}\sum\limits_{j=0}^{M-1} &amp; \mathbb{E}[|g(Y_j^*)|^{2p}] \mathbb{E}[|\Delta W_j|^{2p}]\\
     &amp; \leq 2^p M^{p-1}L_{\lambda}^pc_p\Delta t^p\sum\limits_{j=0}^{M-1}\mathbb{E}\Big[(1+|Y_j^*|^2)^p\Big]\\
-    &amp; \leq 2^p T^{p-1}c_p\Delta tL_{\lambda}^p\sum\limits_{j=0}^{M-1}\mathbb{E}\Big[(1+|Y_j|^2)^p\Big].
+    &amp; \leq 2^p T^{p-1}L_{\lambda}^pc_p\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\Big[(1+|Y_j|^2)^p\Big].
   \end{aligned}
 \tag{6.51}\]</span></span></p>
 <p>Considerando la siguiente desigualdad para <span class="math inline">\(p\geq 1\)</span> y <span class="math inline">\(a,b\geq 0\)</span>,</p>
@@ -1337,10 +1337,10 @@ Y(t) = \sum_{n=0}^{N_T-1} Y_n^{*}1_{[t_n,t_{n+1})}(t),\qquad t\in [0,T],
 <p>Retomando <a href="#eq-6.52" class="quarto-xref">Ecuación&nbsp;<span>6.51</span></a> se tiene</p>
 <p><span class="math display">\[
   \begin{aligned}
-    n^{p-1}\sum\limits_{j=0}^{M-1} &amp; \mathbb{E}[|g(Y_j^*)|^{2p}]\mathbb{E}[|\Delta W_j|^{2p}]\\
-    &amp; \leq T^{p-1}c_p\Delta tL_{\lambda}^p\sum\limits_{j=0}^{M-1}\mathbb{E}[1+\beta|Y_j|^2+\alpha]^p\\
-    &amp; \leq T^{p-1}c_p\Delta tL_{\lambda}^p\sum\limits_{j=0}^{M-1}\mathbb{E}[2^{2(p-1)}(1+\alpha^p+\beta^p|Y_j|^{2p})]\\
-    &amp; \leq 4^{(p-1)}T^{p-1}c_p\Delta tL_{\lambda}^p\sum\limits_{j=0}^{M-1}\mathbb{E}[(1+\alpha^p+\beta^p|Y_j|^{2p})].
+    M^{p-1}\sum\limits_{j=0}^{M-1} &amp; \mathbb{E}[|g(Y_j^*)|^{2p}]\mathbb{E}[|\Delta W_j|^{2p}]\\
+    &amp; \leq 2^p T^{p-1}L_{\lambda}^pc_p\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\Big[(1+|Y_j|^2)^p\Big]\\
+    &amp; \leq 2^p T^{p-1}L_{\lambda}^pc_p\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[2^{p-1}(1+|Y_j|^{2p})]\\
+    &amp; \leq 2^{2p-1}T^{p-1}c_p\Delta tL_{\lambda}^p\sum\limits_{j=0}^{M-1}\mathbb{E}[1+|Y_j|^{2p}].
   \end{aligned}
 \]</span></p>
 <p>Como <span class="math inline">\(\beta=1+\alpha\geq 1\)</span> entonces, podemos afirmar que <span class="math inline">\(1+\alpha^p\leq (1+\alpha)^p=\beta^p\)</span>, de aquí</p>
