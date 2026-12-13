@@ -1777,14 +1777,30 @@ a_j &amp; :=y_j+\Delta tf_{\lambda}(Y_j^*)\\
   c_8 &amp; = 2^{p/2}2^{2p-1}L_{\lambda}^{p/2}C_p''c_p T^{p/2-1}.
   \end{aligned}
 \]</span></p>
-<p>Reconstruyendo nuevamente la constante <span class="math inline">\(C\)</span> mediante <span class="math inline">\(C:=\max\{c_1,c_2,c_3,c_4,c_5,c_5,c_7,c_8\}.\)</span> Entonces la <a href="#eq-6.76" class="quarto-xref">Ecuación&nbsp;<span>6.73</span></a> queda acotada</p>
+<p>Reconstruyendo nuevamente la constante <span class="math inline">\(C:=\max\{c_1,c_2,c_3,c_4,c_5,c_5,c_7,c_8\}.\)</span> Entonces la <a href="#eq-6.76" class="quarto-xref">Ecuación&nbsp;<span>6.73</span></a> queda acotada</p>
 <p><span id="eq-6.82"><span class="math display">\[
   \begin{aligned}
     \mathbb{E} &amp; \Bigg[\sup\limits_{0\leq n\leq M}\Bigg|\sum\limits_{j=0}^{n-1}Y_j^*g(Y_j^*)\Delta W_j\Bigg|^p\Bigg]\\  
     &amp; \leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}].
   \end{aligned}
 \tag{6.74}\]</span></span></p>
-<p>Para el noveno término de la <a href="#eq-6.42" class="quarto-xref">Ecuación&nbsp;<span>6.42</span></a> basta notar que la función <span class="math inline">\(h\)</span> posse las mismas propiedades que la función <span class="math inline">\(g\)</span> y considerar que <span class="math inline">\(\mathbb{E}[|\Delta\widetilde{N}_j|^2]=\lambda\Delta t\)</span>. Por ende es posible realizar un proceso similar y obtener la siguiente cota</p>
+<p>Para el noveno término de la <a href="#eq-6.42" class="quarto-xref">Ecuación&nbsp;<span>6.42</span></a></p>
+<p><span class="math display">\[
+\mathbb{E}\Bigg[\sup_{0\leq n\leq M}\Bigg|\sum_{j=0}^{n-1}Y_j^*h(Y_j^*)\Delta\widetilde{N}_j\Bigg|^p\Bigg],
+\]</span></p>
+<p>de igual forma se asume que es una martingala discreta con respecto a <span class="math inline">\(\mathcal{F}_{t_n}\)</span>. Para ello, hacermos uso de la desigualdad de Burkholder-Rosenthal (agregar aquí). Noatemos que la variación cuadrática predecible viene dada por</p>
+<p><span class="math display">\[
+\begin{aligned}
+\langle S\rangle _n &amp; =\sum_{j=0}^{n-1}\mathbb{E}\big[|Y_j^*h(Y_j^*)\Delta\widetilde{N}_j|^2|\mathcal{F}_{t_j}\big]\\
+&amp; = \sum_{j=0}^{n-1}\mathbb{E}\big[|\Delta \widetilde{N}_j|^2|\mathcal{F}_{t_j}\big]|Y_j^*|^2|h(Y_j^*)|^2\\
+&amp; \leq \lambda\Delta t\sum_{j=0}^{n-1}|Y_j^*|^2|h(Y_j^*)|^2,
+\end{aligned}
+\]</span></p>
+<p>donde</p>
+<p><span class="math display">\[
+S_n:=\sum_{j=0}^{n-1}Y_j^*h(Y_j^*)\Delta\widetilde{N}_j.
+\]</span></p>
+<p>basta notar que la función <span class="math inline">\(h\)</span> posse las mismas propiedades que la función <span class="math inline">\(g\)</span> y considerar que <span class="math inline">\(\mathbb{E}[|\Delta\widetilde{N}_j|^2]=\lambda\Delta t\)</span>. Por ende es posible realizar un proceso similar y obtener la siguiente cota</p>
 <p><span id="eq-6.83"><span class="math display">\[
   \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}\Bigg|\sum\limits_{j=0}^{n-1}Y_j^*h(Y_j^*)\Delta\widetilde{N}_j\Bigg|^p\Bigg]\leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}].
 \tag{6.75}\]</span></span></p>
