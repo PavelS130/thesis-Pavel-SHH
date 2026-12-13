@@ -1001,7 +1001,7 @@ $$
 \end{aligned} 
 $$ {#eq-6.44}
 
-Es necesario mencionar que dicha constante $C$ solo depende de los parámetros constantes $p$, $T$, $L_{\lambda}$ y $\theta$, su valor cambiará dependiendo del proceso.
+Es necesario mencionar que dicha constante $C$ solo depende de los parámetros constantes $p$, $T$, $L_{\lambda}$ y $\theta$, su valor cambiará conforme se avance con cada proceso.
 
 Procediendo con el cuarto término de la @eq-6.42, considerando la @eq-6.41, con esto, tenemos
 
@@ -1280,13 +1280,140 @@ $$
   \end{aligned}
 $$ {#eq-6.55}
 
-Siguiendo un proceso similar, para el quinto término de @eq-6.42, se puede afirmar que existe una constante $c_p$, de tal forma que $\mathbb{E}[\Delta \widetilde{N}_j]^{2p}\leq c_p\Delta t^p$, tal que nos permite acotar de la forma
 
-$$ 
+Para acotar el quinto término de @eq-6.42, correspondiente a 
+
+$$
+\mathbb{E}\Bigg[\sup_{0\leq n\leq M}\Bigg|\sum_{j=0}^{n-1}|h(Y_j^*)\Delta \widetilde{N}_j|^2\Bigg|^p\Bigg],
+$$
+
+notemos que los sumandos son no negativos, por lo que la suma parcial es una sucesión creciente en $n$. Por tanto, el supremo sobre $0\leq n\leq M$ se alcanza en $M$. Con esto 
+
+$$
+\mathbb{E} \Bigg[\sup_{0\leq n\leq M}\Bigg|\sum_{j=0}^{n-1}|h(Y_j^*)\Delta \widetilde{N}_j|^2\Bigg|^p\Bigg] = \mathbb{E}\Bigg[\Bigg|\sum_{j=0}^{M-1}|h(Y_j^*)\Delta \widetilde{N}_j|^2\Bigg|^p\Bigg]. 
+$$ {#eq-auxiliar001}
+
+Por la desigualdad de Burkholder Rosental (agregar aquí) se define la variable aleatoria 
+
+$$
+\xi_j:=|\Delta\widetilde{N}_j|^2-\lambda\Delta t.
+$$
+
+Por construcción, la variable $\xi_j$ es $\mathcal{F}_{t_{j+1}}$-medible y satisface $\mathbb{E}[\xi_j | \mathcal{F}]=0$. Despejando se tiene 
+
+$$
+|\Delta \widetilde{N}_j|^2=\lambda\Delta t+\xi_j. 
+$$
+
+Sustituyendo en @eq-auxiliar001 y aplicando Young (agregar aquí) obtenemos 
+
+$$
 \begin{aligned}
-n^{p-1}\sum\limits_{j=0}^{n-1}\mathbb{E} & \Bigg[\sup\limits_{0\leq n\leq M}(|h(Y_j^*)\Delta\widetilde{N}_j|^{2p})\Bigg]\\ 
-& \leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}].
+\mathbb{E} & \Bigg[\sup_{0\leq n\leq M}\Bigg|\sum_{j=0}^{n-1}|h(Y_j^*)\Delta \widetilde{N}_j|^2\Bigg|^p\Bigg]\\ 
+& = \mathbb{E}\Bigg[\Bigg|\sum_{j=0}^{M-1}\lambda\Delta t|h(Y_j^*)|^2+\sum_{j=0}^{M-1}|h(Y_j^*)|^2\xi_j\Bigg|^p\Bigg]\\ 
+& \leq 2^{p-1}\Bigg[\mathbb{E}\Bigg[\Bigg|\lambda\Delta t\sum_{j=0}^{M-1}|h(Y_j^*)|^2\Bigg|^p\Bigg]+\mathbb{E}\Bigg[\Bigg|\sum_{j=0}^{M-1}|h(Y_j^*)|^2\xi_j\Bigg|^p\Bigg]\Bigg]\\ 
+& = 2^{p-1}\Bigg[\lambda^p\Delta t^p\mathbb{E}\Bigg[\Bigg|\sum_{j=0}^{M-1}|h(Y_j^*)|^2\Bigg|^p\Bigg]+\mathbb{E}\Bigg[\Bigg|\sum_{j=0}^{M-1}|h(Y_j^*)|^2\xi_j\Bigg|^p\Bigg]\Bigg]
 \end{aligned}
+$$ {#eq-auxiliar002}
+
+Para acotar el primer término de @eq-auxiliar002, recordemos que $M$ es tal que $\Delta t M\leq T$, usando @lem-desgsumas se puede llegar a que 
+
+$$
+\begin{aligned}
+\lambda^p\Delta t^p\mathbb{E}\Bigg[\Bigg|\sum_{j=0}^{M-1}|h(Y_j^*)|^2\Bigg|^p\Bigg] & \leq \lambda^p\Delta t^p M^{p-1}\mathbb{E}\Bigg[\sum_{j=0}^{M-1}|h(Y_j^*)|^{2p}\Bigg]\\ 
+& \leq \lambda^p T^{p-1}\Delta t \sum_{j=0}^{M-1}\mathbb{E}[|h(Y_j^*)|^{2p}]
+\end{aligned}
+$$ {#eq-auxiliar003}
+
+Para el segundo término de @eq-auxiliar002 haremos uso de Burkholder-Rosenthal (agregar aquí), la cual afirma la existencia de una constante $C_p>0$ tal que 
+
+$$
+\begin{aligned}
+\mathbb{E} & \Bigg[\Bigg|\sum_{j=0}^{M-1}|h(Y_j^*)|^2\xi_j\Bigg|^p\Bigg]\\ 
+& \leq C_p\Bigg[\mathbb{E}\Bigg[\Bigg(\sum_{j=0}^{M-1}\mathbb{E\Big[||h(Y_j^*)|^2\xi_j|^2|\mathcal{F}_{t_j}\Big]}\Bigg)^{p/2}\Bigg]\\ 
+& \qquad\qquad + \sum_{j=0}^{M-1}\mathbb{E}\Big[||h(Y_j^*)|^2\xi_j|^p\Big]\Bigg].
+\end{aligned}
+$$ {#eq-auxiliar004}
+
+Para el primer término de @eq-auxiliar004 notemos que $|h(Y_j^*)|^2$ es $\mathcal{F}_{t_j}$-medible, lo que permite factorizarlo fuera de la espranza condicional. Además por la desigualdad de Burkholder-Rosenthal (agregar aquí), sabemoos que $\mathbb{E}[|\xi_j|^2]\leq c_{\lambda}\Delta t$, sustituyendo esto, obtenemos 
+
+$$
+\begin{aligned}
+\mathbb{E} & \Bigg[\Bigg(\sum_{j=0}^{M-1}\mathbb{E\Big[||h(Y_j^*)|^2\xi_j|^2|\mathcal{F}_{t_j}\Big]}\Bigg)^{p/2}\Bigg]\\ 
+& = \mathbb{E}\Bigg[\Bigg(\sum_{j=0}^{M-1}|h(Y_j^*)|^4\mathbb{E}[|\xi_j|^2]\Bigg)^{p/2}\Bigg]\\
+& \leq \mathbb{E}\Bigg[\Bigg(c_{\lambda}\Delta t\sum_{j=0}^{M-1}|h(Y_j^*)|^4\Bigg)^{p/2}\Bigg]\\ 
+& = c_{\lambda}^{p/2}\Delta t^{p/2}\mathbb{E}\Bigg[\Bigg(\sum_{j=0}^{M-1}|h(Y_j^*)|^4\Bigg)^{p/2}\Bigg].
+\end{aligned}
+$$
+
+Al usar @lem-desgsumas y usar la linealidad del valor esperado 
+
+$$
+\begin{aligned}
+\mathbb{E} & \Bigg[\Bigg(\sum_{j=0}^{M-1}\mathbb{E}\Big[||h(Y_j^*)|^2\xi_j|^2|\mathcal{F}_{t_j}\Big]\Bigg)^{p/2}\Bigg]\\ 
+& \leq c_{\lambda}^{p/2}\Delta t^{p/2}\mathbb{E}\Bigg[\Bigg(\sum_{j=0}^{M-1}|h(Y_j^*)|^4\Bigg)^{p/2}\Bigg]\\ 
+& \leq c_{\lambda}^{p/2}\Delta t^{p/2} M^{p/2-1}\mathbb{E}\Bigg[\sum_{j=0}^{M-1}|h(Y_j^*)|^{2p}\Bigg]\\
+& \leq c_{\lambda}^{p/2}T^{p/2-1}\Delta t\sum_{j=0}^{M-1}\mathbb{E}[|h(Y_j^*)|^{2p}].
+\end{aligned}
+$$ {#eq-auxiliar005}
+
+Para el segundo término de @eq-auxiliar004, usaremos la medibilidad de $|h(Y_j^*)|^2$ para factorizarlo de la esperando 
+
+$$
+\begin{aligned}
+\sum_{j=0}^{M-1} \mathbb{E}[||h(Y_j^*)|^2\xi_j|^p] & = \sum_{j=0}^{M-1}\mathbb{E}[|h(Y_j^*)|^{2p}]\cdot \mathbb{E}[|\xi_j|^p]\\ 
+& \leq c_{p,\lambda} \Delta t\sum_{j=0}^{M-1}\mathbb{E}[|h(Y_j^*)|^{2p}].  
+\end{aligned}
+$$ {#eq-auxiliar006}
+
+Sustituyendo la @eq-auxiliar003, @eq-auxiliar004, @eq-auxiliar005 y @eq-auxiliar006 en @eq-auxiliar002 se obtiene 
+
+$$
+\begin{aligned}
+\mathbb{E} & \Bigg[\sup_{0\leq n\leq M}\Bigg|\sum_{j=0}^{n-1}|h(Y_j^*)\Delta \widetilde{N}_j|^2\Bigg|^p\Bigg]\\ 
+& \leq  2^{p-1}\Bigg[\lambda^p\Delta t^p\mathbb{E}\Bigg[\Bigg|\sum_{j=0}^{M-1}|h(Y_j^*)|^2\Bigg|^p\Bigg]+\mathbb{E}\Bigg[\Bigg|\sum_{j=0}^{M-1}|h(Y_j^*)|^2\xi_j\Bigg|^p\Bigg]\Bigg]\\ 
+& \leq 2^{p-1}\Bigg[T^{p-1}\lambda^p\Delta t\sum_{j=0}^{M-1}\mathbb{E}[|h(Y_j^*)|^{2p}]\\
+& \qquad\qquad + C_p\Bigg[\mathbb{E}\Bigg[\Bigg(\sum_{j=0}^{M-1}\mathbb{E}\Big[||h(Y_j^*)|^2\xi_j|^2|\mathcal{F}_{t_j}\Big]\Bigg)^{p/2}\Bigg]\\ 
+& \qquad\qquad\qquad\qquad + \sum_{j=0}^{M-1}\mathbb{E}\Big[||h(Y_j^*)|^2\xi_j|^p\Big]\Bigg]\Bigg]\\ 
+& \leq 2^{p-1}\Bigg[T^{p-1}\lambda^p\Delta t\sum_{j=0}^{M-1}\mathbb{E}[|h(Y_j^*)|^{2p}]\\
+& \qquad\qquad + C_p\Bigg[c_{\lambda}^{p/2}T^{p/2-1}\Delta t\sum_{j=0}^{M-1}\mathbb{E}[|h(Y_j^*)|^{2p}]\\ 
+& \qquad\qquad\qquad\qquad + c_{p,\lambda} \Delta t\sum_{j=0}^{M-1}\mathbb{E}\big[|h(Y_j^*)|^{2p}\big]\Bigg]\Bigg]\\ 
+& \leq \mathcal{A}_1\Delta t\sum_{j=0}^{M-1}\mathbb{E}\big[|h(Y_j^*)|^{2p}\big],
+\end{aligned}
+$$ {#eq-auxiliar007}
+
+donde $\mathcal{A}_1:=2^{p-1}(T^{p-1}\lambda^p+C_p(c_{\lambda}^{p/2}T^{p/2-1}+c_{p,\lambda}))$.
+
+Será necesario mencionar que en los próximos términos correspondientes al incremento de Poisson compensado, para no introducir nomenclatura de más, se estarán usando las mismas constantes $C_p$, $c_{\lambda}$, $c_{p,\lambda}$, sin embargo dichas constantes no representarán el mismo valor e iran cambiando dependiendo el contexto de cada cota optenida. 
+
+Para acotar $\mathbb{E}\big[|h(Y_j^*)|^{2p}\big]$ usaremos las mismas tecnicas que para el cuarto término de @eq-6.42. Realizando manipulación algebraica, propiedades del valor esperado y combinando la @eq-6.19 junto con la @eq-6.25 se tiene lo siguiente
+
+$$
+\begin{aligned}
+ \mathbb{E}\big[|h(Y_j^*)|^{2p}\big] & \leq L_{\lambda}^p\mathbb{E}\big[(1+|Y_j^*|^2)^p\big]\\ 
+ & \leq L_{\lambda}^p\mathbb{E}\big[(1+(2|Y_j|^2+1))^p\big]\\ 
+ & \leq 2^pL_{\lambda}^p\mathbb{E}\big[(1+|Y_j|^2)^p\big]\\ 
+ & \leq 2^{2p-1}L_{\lambda}^p\mathbb{E}\big[1+|Y_j|^{2p}\big]\\
+ & = 2^{2p-1}L_{\lambda}^p+2^{2p-1}L_{\lambda}^p\mathbb{E}\big[|Y_j|^{2p}\big].
+\end{aligned}
+$$
+
+Sustituyendo en @eq-auxiliar007
+
+$$
+\begin{aligned}
+\mathbb{E} & \Bigg[\sup_{0\leq n\leq M}\Bigg|\sum_{j=0}^{n-1}|h(Y_j^*)\Delta \widetilde{N}_j|^2\Bigg|^p\Bigg]\\ 
+& \leq  \mathcal{A}_1\Delta t\sum_{j=0}^{M-1}\mathbb{E}\big[|h(Y_j^*)|^{2p}\big]\\ 
+& \leq \mathcal{A}_1\Delta t\sum_{j=0}^{M-1}\big(2^{2p-1}L_{\lambda}^p+2^{2p-1}L_{\lambda}^p\mathbb{E}\big[|Y_j|^{2p}\big]\big)\\ 
+& = 2^{2p-1}L_{\lambda}^p\mathcal{A}_1\Delta t M+ \mathcal{A}_1\Delta t2^{2p-1}L_{\lambda}^p\sum_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]\\ 
+& \leq 2^{2p-1}L_{\lambda}^p T \mathcal{A}_1+ 2^{2p-1}\mathcal{A}_1L_{\lambda}^p\Delta t\sum_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]
+\end{aligned}
+$$
+
+Las constantes $2^{2p-1}L_{\lambda}^p T \mathcal{A}_1$ y $2^{2p-1}\mathcal{A}_1L_{\lambda}^p$ son absorbidas por la constante $C$ definida anteriormente de tal forma que se obtiene la siguiente cota
+
+$$
+\mathbb{E} \Bigg[\sup_{0\leq n\leq M}\Bigg|\sum_{j=0}^{n-1}|h(Y_j^*)\Delta \widetilde{N}_j|^2\Bigg|^p\Bigg]\leq C+ C\Delta t\sum_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]
 $$ {#eq-6.56}
 
 Retomando la @eq-6.42, estudiaremos el sexto término
@@ -1321,198 +1448,92 @@ $$
 
 Por hipótesis inductiva $Y_j$ es $\mathcal{F}_{t_j}$-medible. Recordemos que por definición del movimiento browniano y del proceso de Poisson se afirma que $\Delta W_j$ y $\Delta\widetilde{N}_j$ son $\mathcal{F}_{t_j}$-medibles. además las funciónes $f_{\lambda},g,h\in C^1$ por lo que la composición de una función continua y $Y_j^*$, el cuál es $\mathcal{F}_{t_j}$-medible, entonces $f_{\lambda}(Y_j^*),\ g(Y_j^*)$ y $h(Y_j^*)$ son $\mathcal{F}_{t_j}$. Entonces, $Y_{j+1}$ es composición de variables $\mathcal{F}_{t_{j}}$-medibles. Por ser $\mathcal{F}_{t_j}$ una filtración discreta, esto implica que $\mathcal{F}_{t_j}\subset \mathcal{F}_{t_{j+1}}$. Por lo tanto $Y_{j+1}$ es $\mathcal{F}_{t_{j+1}}$-medible.
 
-Por lo tanto se afirmar que para todo $j\geq 0$ el término $Y_j$ es $\mathcal{F}_{t_j}$-medible. Bajo argumentos y procedimientos similares, es posible concluir que $Y_j^*$ y $g(Y_j^*)$ tambien son $\mathcal{F}_{t_j}$-medibles para todo $j\geq 0$.
+Por lo tanto se puede afirmar que para todo $j\geq 0$ el término $Y_j$ es $\mathcal{F}_{t_j}$-medible. Bajo argumentos y procedimientos similares, es posible concluir que $Y_j^*$ y $g(Y_j^*)$ tambien son $\mathcal{F}_{t_j}$-medibles para todo $j\geq 0$.
 
 De aquí que, el proceso $M_n$ al ser una composición lineal finita de elemento $\mathcal{F}_{t_n}$-medibles, se afirma entonces que $M_n$ es adaptado.
 
-Necesitamos ver si el proceso $M_n$ es integrable, es decir, demostraremos que $\mathbb{E}[|M_n|]<\infty$. Aplicando la desigualdad triangular y la linealidad de la esperanza, tenemos
+Para demostrar que el proceso $M_n$ es integrable, es decir, $\mathbb{E}[|M_n|]<\infty$, basta garantizar que los momentos de las sucesiones $Y_j$ y $Y_j^*$ son finitos. Para una malla fija, $\Delta t$ fijo, demostraremos esto por inducción matemática. De @eq-6.04 despejamos $\Delta tf_{\lambda}(Y_j^*)$
 
 $$
-  \begin{aligned}
-    \mathbb{E}[|M_n|] & \leq \sum\limits_{j=0}^{n-1}\mathbb{E}[|Y_jg(Y_j^*)\Delta W_j|]\\ 
-    & = \sum\limits_{j=0}^{n-1}\mathbb{E}[|Y_jg(Y_j^*)|]\mathbb{E}[|\Delta W_j|].
-  \end{aligned}
+\Delta tf_{\lambda}(Y_j^*)=\frac{Y_j^*-Y_j}{\theta}. 
 $$
 
-Usando la cota conocida
+Definiendo la parte determinista de @eq-6.05 mediante 
 
 $$
-  \mathbb{E}[|\Delta W_j|]=\sqrt{\frac{2\Delta t}{\pi}}<\infty.
+\begin{aligned}
+a_j & :=y_j+\Delta tf_{\lambda}(Y_j^*)\\ 
+& = Y_j+\frac{Y_j^*-Y_j}{\theta}\\ 
+& = \left(1-\frac{1}{\theta}\right)Y_j+\frac{1}{\theta}Y_j^*.
+\end{aligned}
 $$
 
-Por lo que la integrabilidad de $M_n$ se reduce a demostrar que $\mathbb{E}[|Y_jg(Y_j^*)|]<\infty$, para todo $j=1,2,\ldots,n-1$. Aplicando el @thm-cauchyschwarz a la esperanza del producto, se tiene
+Bajo la cota @eq-6.25 se tiene que $|Y_j^*|\leq \sqrt{2|Y_j|^2+1}\leq \sqrt{2}|Y_j|+1$. De la definición de $a_j$, tomando valor absoluto y aplciando la desigualdad triangular obtenemos 
 
 $$
-  \mathbb{E}[|Y_jg(Y_j^*)|]\leq (\mathbb{E}[|Y_j|^2])^{1/2}(\mathbb{E}[|g(Y_j^*)|^2])^{1/2}.
-$$ {#eq-6.58}
-
-Por la @eq-6.19, podemos acotar el término $\mathbb{E}[|g(Y_j^*)|^2]$ de la forma
-
-$$
-  \mathbb{E}[|g(Y_j^*)|^2]\leq L_{\lambda}(1+\mathbb{E}[|Y_j^*|^2]). 
+\begin{aligned}
+|a_j| & \leq \left|1-\frac{1}{\theta}\right|\cdot |Y_j|+\frac{1}{\theta}|Y_j^*|\\ 
+& \leq \left|1-\frac{1}{\theta}\right|\cdot |Y_j|+\frac{1}{\theta}(\sqrt{2}|Y_j|+1)\\ 
+& = \left(\left|1-\frac{1}{\theta}\right|+\frac{\sqrt{2}}{\theta}\right)|Y_j|+ \frac{1}{\theta}.
+\end{aligned}
 $$
 
-Sustituyendo esto en la @eq-6.58 se tiene
+Dado que $\theta\in[1/2,1]$. Al definir la constante auxiliar $\mathcal{C}_1:=1+2\sqrt{2}$, entonces se cumple $|a_j|\leq \mathcal{C}_1(1+|Y_j|)$. Para los coeficientes de difusión y saltos de @eq-6.05 usamos la combinación entre la @eq-6.19 y la @eq-6.25 para obtener 
 
 $$
-  \mathbb{E}[|Y_jg(Y_j^*)|]\leq \sqrt{\mathbb{E}[|Y_j|^2]}\cdot \sqrt{L_{\lambda}(1+\mathbb{E}[|Y_j^*|])}.
-$$ {#eq-6.59}
-
-Por lo tanto, para garantizar que $\mathbb{E}[|M_n|]<\infty$, basta demostrar que para cada $j=0,1,\ldots,n$ se cumple
-
-$$
-  \mathbb{E}[|Y_j|^2]< \infty \quad \text{y}\quad \mathbb{E}[|Y_j^*|^2]<\infty.
-$$ {#eq-6.60}
-
-Vamos a proceder por inducción sobre $j$ que @eq-6.60 se cumple para todo $j\leq n$, donde $n$ lo tomaremos como fijo. Así para $j=0$, por la @eq-6.12 que $\mathbb{E}[|X_0|^p]<\infty$, además, por la construcción del método $\text{CSS}\theta$ se tiene que $Y_0=X_0$, por lo tanto, para $p=2$ se cumple
-
-$$
-  \mathbb{E}[|X_0|^2]=\mathbb{E}[|Y_0|^2]<\infty.
+\begin{aligned}
+|g(Y_j^*)| & \leq \sqrt{L_{\lambda}(1+|Y_j^*|^2)}\leq \sqrt{2L_{\lambda}}(1+|Y_j|)\\ 
+|h(Y_j^*)| & \leq \sqrt{2L_{\lambda}}(1+|Y_j|).\\ 
+\end{aligned}
 $$
 
-Aplicando esperanza a la @eq-6.25 se tiene
+De aquí, la actualización del método, @eq-6.05, se puede reescribir mediante 
 
 $$
-  \mathbb{E}[|Y_0^*|^2]\leq \beta \mathbb{E}[|Y_0|^2]+\alpha<\infty.
+  Y_{j+1}=a_j+g(Y_j^*)\Delta W_j+h(Y_j^*)\Delta\widetilde{N}_j.
 $$
 
-Suponemos que para algún $j<n$ se cumple la @eq-6.60. Veamos que se cumple $\mathbb{E}[|Y_{j+1}|^2]<\infty$ y $\mathbb{E}[|Y_{j+1}^*|^2]<\infty$. De la @eq-6.05, elevando al cuadrado y aplicando la siguiente desigualdad
+Al tomar valor absoluto, elevar a la potencia $r\geq 1$ y usando el @lem-desgsumas obtenemos 
 
 $$
-  (a+b+c+d)^2\leq 4(a^2+b^2+c^2+d^2),
+|Y_{j+1}|^r\leq 3^{r-1}\big(|a_j|^r+|g(Y_j^*)|^r|\Delta W_j|^r+|h(Y_j^*)|^r|\Delta\widetilde{N}_j|^r\big).
 $$
 
-tenemos
+Tomando esperanza condicional respecto a $\mathcal{F}_{t_j}$ y usando la independencia de los incrementos de los procesos se tiene 
 
 $$
-  \begin{aligned}
-    |Y_{j+1}|^2 \leq 4& \Bigg(|Y_j|^2+|f_{\lambda}(Y_j^*)|^2\Delta t^2\\ 
-    & \quad +|g(Y_j^*)|^2|\Delta W_j|^2+|h(Y_j^*)|^2|\Delta\widetilde{N}_j|^2\Bigg).
-  \end{aligned}
+\mathbb{E}\big[|Y_{j+1}|^r|\mathcal{F}_{t_j}\big]\leq 3^{r-1}(|a_j|^r+|g(Y_j^*)|^r\mathbb{E}[|\Delta W_j|^r]+|h(Y_j^*)|^r\mathbb{E}[|\Delta\widetilde{N}_j|^r]).
 $$
 
-Aplicando esperanza se tiene
+Por la finitud de la malla, sabemos que $\mathbb{E}[|\Delta W_j|^r]\leq c_r\Delta t^{r/2}<\infty$ y $\mathbb{E}[|\Delta\widetilde{N}_j|^r]\leq c_{r,\lambda}\Delta t<\infty$. Usando las constantes anteriores es posible obtener
 
 $$
-  \begin{aligned}
-    \mathbb{E}[|Y_{j+1}|^2] \leq 4& \Bigg(\mathbb{E}[|Y_j|^2]+\mathbb{E}[|f_{\lambda}(Y_j^*)|^2]\mathbb{E}[\Delta t^2]\\ 
-    & \quad +\mathbb{E}[|g(Y_j^*)|^2]\mathbb{E}[|\Delta W_j|^2]\\
-    & \quad +\mathbb{E}[|h(Y_j^*)|^2|]\mathbb{E}[\Delta\widetilde{N}_j|^2]\Bigg)\\
-    = 4 & \Bigg(\mathbb{E}[|Y_j|^2]+\Delta t^2\mathbb{E}[|f_{\lambda}(Y_j^*)|^2]\\ 
-    & \quad +\mathbb{E}[|g(Y_j^*)|^2]\mathbb{E}[|\Delta W_j|^2]\\ 
-    & \quad +\mathbb{E}[|h(Y_j^*)|^2|]\mathbb{E}[\Delta\widetilde{N}_j|^2]\Bigg).
-  \end{aligned}
-$$ {#eq-6.61}
-
-Por la @eq-6.19 se tiene que
-
-$$
-  |g(Y_j^*)|^2\leq L_{\lambda}(1+|Y_j^*|^2)\quad \text{y}\quad |h(Y_j^*)|^2\leq L_{\lambda}(1+|Y_j^*|^2).
-$$ {#eq-6.62}
-
-Por hipótesis inductiva, sabemos que $\mathbb{E}[|Y_j^*|^2]<\infty$. Aplicando valor esperado a la @eq-6.62, se tiene
-
-$$
-  \begin{aligned}
-    \mathbb{E}[|g(Y_j^*)|^2] & \leq L_{\lambda}(1+\mathbb{E}[|Y_j^*|^2])<\infty,\\
-    \mathbb{E}[|h(Y_j^*)|^2] & \leq L_{\lambda}(1+\mathbb{E}[|Y_j^*|^2])<\infty.
-  \end{aligned}
+\begin{aligned}
+\mathbb{E}\big[|Y_{j+1}|^r\big] & \leq 3^{r-1}(|a_j|^r+|g(Y_j^*)|^r\mathbb{E}[|\Delta W_j|^r]+|h(Y_j^*)|^r\mathbb{E}[|\Delta\widetilde{N}_j|^r])\\ 
+& \leq 3^{r-1}\big(\mathcal{C}_1^r(1+|Y_j|)^r+(\sqrt{2L_{\lambda}})^r(1+|Y_j|)^r c_r\Delta t^{r/2}+(\sqrt{2L_{\lambda}})^r(1+|Y_j|)^rc_{r,\lambda}\Delta t\big)\\ 
+& = \underbrace{3^{r-1}2^{r-1}(\mathcal{C}_1^r+2(\sqrt{2L_{\lambda}})^r(c_r\Delta^{r/2}+c_{r,\lambda}))}_{<\infty}(1+|Y_j|^r). 
+\end{aligned}
 $$
 
-Además, $\mathbb{E}[|\Delta W_j|^2]=\Delta t<\infty$ y $\mathbb{E}[|\Delta\widetilde{N}_j|^2]=\lambda\Delta t<\infty$. La @eq-6.61 queda de la forma
+Al tomar esperanza no condicional obtenemos que 
 
 $$
-  \begin{aligned}
-    \mathbb{E}[|Y_{j+1}|^2] \leq 4 & \Bigg(\mathbb{E}[|Y_j|^2]+\Delta t^2\mathbb{E}[|f_{\lambda}(Y_j^*)|^2]\\ 
-    & \quad +L_{\lambda}(1+\mathbb{E}[|Y_j^*|^2])\Delta t\\ 
-    & \quad +L_{\lambda}(1+\mathbb{E}[|Y_j^*|^2])\lambda\Delta t\Bigg).
-  \end{aligned}
-$$ {#eq-6.63}
-
-Por lo que ahora, solo basta demostrar que $\mathbb{E}[|f_{\lambda}(Y_j^*)|^2]<\infty$. Para esto, vamos a considerar la hipótesis @eq-6.13, tomando a $a=Y_j^*$ y $b=0$ se tiene
-
-$$
-  \begin{aligned}
-    |f_{\lambda}(Y_j^*)-f_{\lambda}(0)|^2 & \leq D(1+|Y_j^*|^q+|0|^q)|Y_j^*-0|^2\\ 
-    & = D|Y_j^*|^2+D|Y_j^*|^{q+2}. 
-  \end{aligned}
-$$ {#eq-6.64}
-
-Usando la desigualdad triangular para $|f_{\lambda}(Y_j^*)-f_{\lambda}(0)+f_{\lambda}(0)|$,
-
-$$
-    \begin{aligned}
-    |f(Y_j^*)| & = |f_{\lambda}(Y_j^*)-f_{\lambda}(0)+f_{\lambda}(0)|\\ 
-    & \leq |f_{\lambda}(Y_j^*)-f_{\lambda}(0)|+|f_{\lambda}(0)|.
-    \end{aligned}
+\mathbb{E}\big[|Y_{j+1}|^r\big] \leq \epsilon(1+\mathbb{E}\big[|Y_j|^r\big]),
 $$
 
-Elevando al cuadrado y aplicando la desigualdad $(a+b)^2\leq 2a^2+2b^2$, entonces
+donde 
 
 $$
-  \begin{aligned}
-    |f(Y_j^*)|^2 & \leq (|f_{\lambda}(Y_j^*)-f_{\lambda}(0)|+|f_{\lambda}(0)|)^2\\ 
-    & \leq 2|f_{\lambda}(Y_j^*)-f_{\lambda}(0)|+2|f_{\lambda}(0)|^2.
-    \end{aligned}
+\epsilon:= 3^{r-1}2^{r-1}(\mathcal{C}_1^r+2(\sqrt{2L_{\lambda}})^r(c_r\Delta^{r/2}+c_{r,\lambda}))<\infty
 $$
 
-Usando la @eq-6.64 en esta cota
+Por hipótesis se tiene $Y_0=X_0$, por $(\textbf{H4})$ dada por la @eq-6.12, implica que $\mathbb{E}[|Y_0|^r]<\infty$ para todo $r\geq 0$. Con esto, suponemos que se cumple para algún $j\geq 1$, es decir, $\mathbb{E}\big[|Y_j|^r\big]<\infty$. De lo anterior se tiene que 
 
 $$
-  \begin{aligned}
-    |f_{\lambda}(Y_j^*)|^2 & \leq 2|f_{\lambda}(Y_j^*)-f_{\lambda}(0)|+2|f_{\lambda}(0)|^2\\ 
-    & \leq 2(D|Y_j^*|^2+|Y_j^*|^{q+2})+2|f_{\lambda}(0)|^2.
-  \end{aligned}
-$$ {#eq-6.65}
-
-Dado que $q\in \mathbb{Z}^{+}$, esto implica que $q+2\geq 3$, así $|Y_j^*|^2\leq 1+|Y_j^*|^{q+2}$ y $1\leq 1+|Y_j^*|^{q+2}$, por tanto de @eq-6.65 tenemos
-
-$$
-  \begin{aligned}
-    |f_{\lambda}(Y_j^*)|^2 &\leq 2D|Y_j^*|^2+2D|Y_j^*|^{q+2}+2|f_{\lambda}(0)|^2\\ 
-    & \leq 2D(1+|Y_j^*|^{q+2})+2D(1+|Y_j^*|^{q+2})+2|f_{\lambda}(0)|^2(1+|Y_j^*|^{q+2})\\ 
-    & = (4D+2|f_{\lambda}(0)|^2)(1+|Y_j^*|^{q+2}).
-  \end{aligned}
+\mathbb{E}\big[|Y_{j+1}|^r\big] \leq \epsilon(1+\mathbb{E}\big[|Y_j|^r\big])<\infty.
 $$
 
-Al aplicar valor esperado tenemos que
-
-$$
-\mathbb{E}[|f_{\lambda}(Y_j^*)|^2]\leq (4D+2|f_{\lambda}(0)|^2)(1+\mathbb{E}[|Y_j^*|^{q+2}]). 
-$$
-
-Dado que por hipótesis inductiva $\mathbb{E}[|Y_j^*|]<\infty$ y al ser $q$ fijo, entonces $\mathbb{E}[|Y_j^*|^{q+2}]<\infty$. Por lo tanto, se afirma que
-
-$$
-   \mathbb{E}[|f_{\lambda}(Y_j^*)|^2]\leq (4D+2|f_{\lambda}(0)|^2)(1+\mathbb{E}[|Y_j^*|^{q+2}])<\infty.
-$$
-
-Retomando la @eq-6.63, el término $\mathbb{E}[|Y_{j+1}|^2]$ al estar acotado por términos finitos, se afirma que $\mathbb{E}[|Y_{j+1}|^2]<\infty$. Finalmente, por la @eq-6.25, aplicado al paso $j+1$ es posible afirmar que
-
-$$
-  \mathbb{E}[|Y_j^*|^2]\leq \beta\mathbb{E}[|Y_{j+1}|^2]+\alpha<\infty. 
-$$
-
-Por el principio de inducción matemática finita, concluimos que
-
-$$
-  \mathbb{E}[|Y_j|^2]<\infty\quad\text{y}\quad\mathbb{E}[|Y_j^*|^2]<\infty. 
-$$
-
-Para $j=0,1,\ldots,n$. Retomando @eq-6.59, notamos que para todo $j<n$
-
-$$
-  \mathbb{E}[|Y_jg(Y_j^*)|]\leq \sqrt{\mathbb{E}[|Y_j|^2]}\cdot \sqrt{L_{\lambda}(1+\mathbb{E}[|Y_j^*|^2])}<\infty.
-$$
-
-Esto implica que
-
-$$
-  \begin{aligned}
-    \mathbb{E}[|M_n|]&\leq \sum\limits_{j=0}^{n-1}\mathbb{E}[|Y_jg(Y_j^*)|]\mathbb{E}[|\Delta W_j|]\\ 
-    & \leq \sqrt{\frac{2\Delta t}{\pi}}\sum\limits_{j=0}^{n-1}\mathbb{E}[|Y_jg(Y_j^*)|]<\infty.
-  \end{aligned}
-$$
+Esto garantiza la finitud de todos los momentos para la sucesión $Y_j$ para cada malla fija. Luego para la sucesión $Y_j^*$ basta usar la @eq-6.25 para concluir el mismo resultado. 
 
 Por último, es necesario ver que $M_n$ cumple con la propiedad de martingala, es decir, queremos ver que
 
