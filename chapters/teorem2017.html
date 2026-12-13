@@ -1662,9 +1662,41 @@ a_j &amp; :=y_j+\Delta tf_{\lambda}(Y_j^*)\\
 \mathbb{E} &amp; \Bigg[\sup_{0\leq n\leq M}\Bigg|\sum_{j=0}^{n-1}Y_jh(Y_j^*)\Delta\widetilde{N}_j\Bigg|^p\Bigg]\\
 &amp; \leq C_p'\Bigg(\mathbb{E}\Bigg[\left(\langle S \rangle _ M\right)^{p/2}\Bigg]+\sum_{j=0}^{M-1}\Bigg[|Y_jh(Y_j^*)\Delta\widetilde{N}_j|^p\Bigg]\Bigg)\\
 &amp; = C_p'\Bigg(\lambda^{p/2}\Delta t^{p/2}\mathbb{E}\Bigg[\left(\sum_{j=0}^{M-1}|Y_jh(Y_j^*)|^2\right)^{p/2}\Bigg]\\
-&amp; \qquad\quad+\sum_{j=0}^{M-1}\Bigg[|Y_jh(Y_j^*)\Delta\widetilde{N}_j|^p\Bigg]\Bigg)
+&amp; \qquad\quad+\sum_{j=0}^{M-1}\mathbb{E}\Big[|Y_jh(Y_j^*)\Delta\widetilde{N}_j|^p\Big]\Bigg).
 \end{aligned}
 \tag{6.68}\]</span></span></p>
+<p>Para el primer término resultante de la variación cuadrática, es pposible usar el <a href="preliminares.html#lem-desgsumas" class="quarto-xref">Lema&nbsp;<span>3.2</span></a> mediante</p>
+<p><span class="math display">\[
+\begin{aligned}
+\lambda^{p/2}\Delta t^{p/2}\mathbb{E} &amp; \Bigg[\left(\sum_{j=0}^{M-1}|Y_jh(Y_j^*)|^2\right)^{p/2}\Bigg]\\
+&amp; \leq \lambda^{p/2}\Delta t^{p/2} M^{p/2-1}\mathbb{E}\Bigg[\sum_{j=0}^{M-1}|Y_jh(Y_j^*)|^p\Bigg]\\
+&amp; \leq \lambda^{p/2}T^{p/2-1}\Delta t\sum_{j=0}^{M-1}\mathbb{E}\Big[|Y_jh(Y_j^*)|^p\Big].
+\end{aligned}
+\]</span></p>
+<p>Para el segundo término, ya que <span class="math inline">\(|Y_jh(Y_j^*)|\)</span> es <span class="math inline">\(\mathcal{F}_{t_j}\)</span>-medible, entonces es posible factorizarlo de la esperanza, obteniendo</p>
+<p><span class="math display">\[
+\begin{aligned}
+\sum_{j=0}^{M-1}\mathbb{E}\Big[|Y_jh(Y_j^*)\Delta\widetilde{N}_j|^p\Big]=\sum_{j=0}^{M-1}\mathbb{E}\big[|Y_jh(Y_j^*)|^p\big]\mathbb{E}\Big[|\Delta\widetilde{N}_j|^p\Big].
+\end{aligned}
+\]</span></p>
+<p>Por la proposición de Momentos centrales (agregar aquí), tenemos que existe una constante <span class="math inline">\(c_{p,\lambda}'\)</span>&gt;0 tal que <span class="math inline">\(\mathbb{E}\big[|\Delta\widetilde{N}_j|^p\big]\leq c_{p,\lambda}'\Delta t\)</span>. Por tanto</p>
+<p><span class="math display">\[
+\begin{aligned}
+\sum_{j=0}^{M-1}\mathbb{E}\Big[|Y_jh(Y_j^*)\Delta\widetilde{N}_j|^p\Big] &amp; =\sum_{j=0}^{M-1}\mathbb{E}\big[|Y_jh(Y_j^*)|^p\big]\mathbb{E}\Big[|\Delta\widetilde{N}_j|^p\Big]\\
+&amp; \leq c_{p,\lambda}'\Delta t\sum_{j=0}^{M-1}\mathbb{E}\big[|Y_jh(Y_j^*)|^p\big].
+\end{aligned}
+\]</span></p>
+<p>Por lo tanto, la <a href="#eq-6.71" class="quarto-xref">Ecuación&nbsp;<span>6.68</span></a> queda de la forma</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbb{E} &amp; \Bigg[\sup_{0\leq n\leq M}\Bigg|\sum_{j=0}^{n-1}Y_jh(Y_j^*)\Delta\widetilde{N}_j\Bigg|^p\Bigg]\\
+&amp; \leq C_p'\Bigg(\lambda^{p/2}\Delta t^{p/2}\mathbb{E}\Bigg[\left(\sum_{j=0}^{M-1}|Y_jh(Y_j^*)|^2\right)^{p/2}\Bigg]\\
+&amp; \qquad\quad+\sum_{j=0}^{M-1}\mathbb{E}\Big[|Y_jh(Y_j^*)\Delta\widetilde{N}_j|^p\Big]\Bigg)\\
+&amp; \leq C_p'\Bigg[\lambda^{p/2}T^{p/2-1}\Delta t\sum_{j=0}^{M-1}\mathbb{E}\big[|Y_jh(Y_j^*)|^p\big]\\
+&amp; \qquad\qquad + c_{p,\lambda}'\Delta t\sum_{j=0}^{M-1}\mathbb{E}\big[|Y_jh(Y_j^*)|^p\big]\Bigg]\\
+&amp; = \left(C_p'\lambda^{p/2}T^{p/2-1}+C_p'c_{p,\lambda}'\right)\Delta t\sum_{j=0}^{M-1}\mathbb{E}\big[|Y_jh(Y_j^*)|^p\big].
+\end{aligned}
+\]</span></p>
 <p>Dado que la función <span class="math inline">\(h\)</span> posee las mismas propiedades que la función <span class="math inline">\(g\)</span>, siguiendo el mismo procedimiento que se realizó con la <a href="#eq-6.57" class="quarto-xref">Ecuación&nbsp;<span>6.63</span></a> es posible afirmar que <span class="math inline">\(S_n\)</span> es una martingala discreta. Usando el <a href="preliminares.html#thm-BDG" class="quarto-xref">Teorema&nbsp;<span>3.16</span></a> para acotar el término</p>
 <p><span class="math display">\[
   \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}\Bigg|\sum\limits_{j=0}^{n-1}Y_jh(Y_j^*)\Delta\widetilde{N}_j\Bigg|^p\Bigg],
