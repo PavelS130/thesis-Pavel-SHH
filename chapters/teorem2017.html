@@ -1645,16 +1645,26 @@ a_j &amp; :=y_j+\Delta tf_{\lambda}(Y_j^*)\\
   \end{aligned}
 \tag{6.67}\]</span></span></p>
 <p>Para el séptimo término de la <a href="#eq-6.42" class="quarto-xref">Ecuación&nbsp;<span>6.42</span></a>, se utilizan argumentos similares para afirmar que el proceso</p>
-<p><span id="eq-6.71"><span class="math display">\[
+<p><span class="math display">\[
   S_n:=\sum\limits_{j=0}^{n-1}Y_jh(Y_j^*)\Delta \widetilde{N}_j,
-\tag{6.68}\]</span></span></p>
+\]</span></p>
 <p>es una martingala discreta con respecto a <span class="math inline">\(\mathcal{F}_{t_n}\)</span>. Lo que nos permite hacer uso de la desigualdad maximal de Burkholder-Rosenthal (agregar aquí). Para ello, calculamos la variación cuadrática predecible, mediante</p>
 <p><span class="math display">\[
 \begin{aligned}
 \langle S \rangle _M &amp; = \sum_{j = 0}^{M-1}\mathbb{E}\big[|Y_jh(Y_j^*)\Delta\widetilde{N}_j|^2|\mathcal{F}_{t_j}\big]\\
-&amp; =
+&amp; = \sum_{j=0}^{M-1}|Y_jh(Y_j^*)|\mathbb{E}\big[|\Delta\widetilde{N}_j|^2|\mathcal{F}_{t_j}\big]\\
+&amp; = \lambda\Delta t\sum_{j=0}^{M-1}|Y_jh(Y_j^*)|^2.
 \end{aligned}
 \]</span></p>
+<p>Recordemos que el proceso de Poisson compensado es independiente de <span class="math inline">\(\mathcal{F}_{t_j}\)</span>, por lo que se sigue el resultado anterior. Así, por la Burkholder-Rossenthal (agregar aquí), existe una constante <span class="math inline">\(C_p'&gt;0\)</span> tal que</p>
+<p><span id="eq-6.71"><span class="math display">\[
+\begin{aligned}
+\mathbb{E} &amp; \Bigg[\sup_{0\leq n\leq M}\Bigg|\sum_{j=0}^{n-1}Y_jh(Y_j^*)\Delta\widetilde{N}_j\Bigg|^p\Bigg]\\
+&amp; \leq C_p'\Bigg(\mathbb{E}\Bigg[\left(\langle S \rangle _ M\right)^{p/2}\Bigg]+\sum_{j=0}^{M-1}\Bigg[|Y_jh(Y_j^*)\Delta\widetilde{N}_j|^p\Bigg]\Bigg)\\
+&amp; = C_p'\Bigg(\lambda^{p/2}\Delta t^{p/2}\mathbb{E}\Bigg[\left(\sum_{j=0}^{M-1}|Y_jh(Y_j^*)|^2\right)^{p/2}\Bigg]\\
+&amp; \qquad\quad+\sum_{j=0}^{M-1}\Bigg[|Y_jh(Y_j^*)\Delta\widetilde{N}_j|^p\Bigg]\Bigg)
+\end{aligned}
+\tag{6.68}\]</span></span></p>
 <p>Dado que la función <span class="math inline">\(h\)</span> posee las mismas propiedades que la función <span class="math inline">\(g\)</span>, siguiendo el mismo procedimiento que se realizó con la <a href="#eq-6.57" class="quarto-xref">Ecuación&nbsp;<span>6.63</span></a> es posible afirmar que <span class="math inline">\(S_n\)</span> es una martingala discreta. Usando el <a href="preliminares.html#thm-BDG" class="quarto-xref">Teorema&nbsp;<span>3.16</span></a> para acotar el término</p>
 <p><span class="math display">\[
   \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}\Bigg|\sum\limits_{j=0}^{n-1}Y_jh(Y_j^*)\Delta\widetilde{N}_j\Bigg|^p\Bigg],
