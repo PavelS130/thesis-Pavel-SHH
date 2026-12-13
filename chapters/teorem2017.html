@@ -1115,7 +1115,7 @@ Y(t) = \sum_{n=0}^{N_T-1} Y_n^{*}1_{[t_n,t_{n+1})}(t),\qquad t\in [0,T],
 \tag{6.40}\]</span></span></p>
 <p>Considerando la propiedad</p>
 <p><span id="eq-6.41"><span class="math display">\[
-  \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}\Bigg(\sum\limits_{j=0}^{n-1}|Y_j|^{2p}\Bigg)\Bigg]=\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}].
+  \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}\Bigg(\sum\limits_{j=0}^{n-1}|Y_j|^{2p}\Bigg)\Bigg]=\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big].
 \tag{6.41}\]</span></span></p>
 <p>Definimos la notación</p>
 <p><span class="math display">\[
@@ -1138,7 +1138,7 @@ Y(t) = \sum_{n=0}^{N_T-1} Y_n^{*}1_{[t_n,t_{n+1})}(t),\qquad t\in [0,T],
 \tag{6.42}\]</span></span></p>
 <p>Para el tercer término de la <a href="#eq-6.42" class="quarto-xref">Ecuación&nbsp;<span>6.42</span></a>, aplicamos la <a href="#eq-6.41" class="quarto-xref">Ecuación&nbsp;<span>6.41</span></a> obteniendo</p>
 <p><span class="math display">\[
-  \mathbb{E} \Bigg[\sup\limits_{0\leq n\leq M}\sum\limits_{j=0}^{n-1}(|Y_j|^{2p})\Bigg]= \sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}].
+  \mathbb{E} \Bigg[\sup\limits_{0\leq n\leq M}\sum\limits_{j=0}^{n-1}(|Y_j|^{2p})\Bigg]= \sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big].
 \]</span></p>
 <p>Por construcción tenemos que <span class="math inline">\(n\Delta t\leq T\)</span>, entonces</p>
 <p><span class="math display">\[
@@ -1160,7 +1160,7 @@ Y(t) = \sum_{n=0}^{N_T-1} Y_n^{*}1_{[t_n,t_{n+1})}(t),\qquad t\in [0,T],
 \begin{aligned}
   \mathbb{E}\Big[|Y_0|^{2p}\Big] &amp; + (4L_{\lambda}T)^p\\
    &amp; \qquad+ n^{p-1}(4 L_{\lambda}\Delta t)^p\mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}\sum\limits_{j=0}^{n-1}(|Y_j|^{2p})\Bigg]\\
-  &amp; \qquad\qquad\leq C+C\Delta t \sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}].
+  &amp; \qquad\qquad\leq C+C\Delta t \sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big].
 \end{aligned}
 \tag{6.43}\]</span></span></p>
 <p>Es necesario mencionar que dicha constante <span class="math inline">\(C\)</span> solo depende de los parámetros constantes <span class="math inline">\(p\)</span>, <span class="math inline">\(T\)</span>, <span class="math inline">\(L_{\lambda}\)</span> y <span class="math inline">\(\theta\)</span>, su valor cambiará conforme se avance con cada proceso.</p>
@@ -1351,9 +1351,9 @@ Y(t) = \sum_{n=0}^{N_T-1} Y_n^{*}1_{[t_n,t_{n+1})}(t),\qquad t\in [0,T],
 <p>Notemos que</p>
 <p><span class="math display">\[
   \begin{aligned}
-    \sum\limits_{j=0}^{M-1}\mathbb{E}[1+|Y_j|^{2p}]&amp; = \sum\limits_{j=0}^{M-1} \mathbb{E}[1]+\mathbb{E}[|Y_j|^{2p}]\\
-    &amp; = \sum\limits_{j=0}^{M-1} 1+\sum\limits_{j=0}^{M-1} \mathbb{E}[|Y_j|^{2p}]\\
-    &amp; = M+\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}].
+    \sum\limits_{j=0}^{M-1}\mathbb{E}[1+|Y_j|^{2p}]&amp; = \sum\limits_{j=0}^{M-1} \mathbb{E}[1]+\mathbb{E}\big[|Y_j|^{2p}\big]\\
+    &amp; = \sum\limits_{j=0}^{M-1} 1+\sum\limits_{j=0}^{M-1} \mathbb{E}\big[|Y_j|^{2p}\big]\\
+    &amp; = M+\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big].
   \end{aligned}
 \]</span></p>
 <p>De aquí, <a href="#eq-6.53" class="quarto-xref">Ecuación&nbsp;<span>6.52</span></a> queda de la forma</p>
@@ -1362,7 +1362,7 @@ Y(t) = \sum_{n=0}^{N_T-1} Y_n^{*}1_{[t_n,t_{n+1})}(t),\qquad t\in [0,T],
   \mathbb{E} &amp; \Bigg[\sup\limits_{0\leq n\leq M}\Bigg|\sum\limits_{j=0}^{n-1}|g(Y_j^*)\Delta W_j|^2\Bigg|^p\Bigg]\\
     &amp; \leq M^{p-1}\sum\limits_{j=0}^{M-1} \mathbb{E}[|g(Y_j^*)|^{2p}]\mathbb{E}[|\Delta W_j|^{2p}]\\
     &amp; \leq 2^{2p-1}T^{p-1}L_{\lambda}^pc_p\Delta t \sum\limits_{j=0}^{M-1}\mathbb{E}[1+|Y_j|^{2p}]\\
-    &amp; = 2^{2p-1}T^{p-1}L_{\lambda}^pc_p\Delta t \Bigg(M+\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}]\Bigg).
+    &amp; = 2^{2p-1}T^{p-1}L_{\lambda}^pc_p\Delta t \Bigg(M+\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]\Bigg).
   \end{aligned}
 \tag{6.53}\]</span></span></p>
 <p>Por hipótesis, sabemos que <span class="math inline">\(M\)</span> es tal que <span class="math inline">\(M\Delta t\leq T\)</span>, de aquí se obtiene</p>
@@ -1374,8 +1374,8 @@ Y(t) = \sum_{n=0}^{N_T-1} Y_n^{*}1_{[t_n,t_{n+1})}(t),\qquad t\in [0,T],
   \begin{aligned}
   \mathbb{E} &amp; \Bigg[\sup\limits_{0\leq n\leq M}\Bigg|\sum\limits_{j=0}^{n-1}|g(Y_j^*)\Delta W_j|^2\Bigg|^p\Bigg]\\
     &amp; \leq M^{p-1}\sum\limits_{j=0}^{n-1}\mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}(|g(Y_j^*)\Delta W_j|^{2p})\Bigg]\\
-    &amp; \leq 2^{2p-1}T^{p-1}L_{\lambda}^pc_p\Delta t \Bigg(M+\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}]\Bigg)\\
-    &amp; \leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}].
+    &amp; \leq 2^{2p-1}T^{p-1}L_{\lambda}^pc_p\Delta t \Bigg(M+\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]\Bigg)\\
+    &amp; \leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big].
   \end{aligned}
 \tag{6.54}\]</span></span></p>
 <p>Para acotar el quinto término de <a href="#eq-6.42" class="quarto-xref">Ecuación&nbsp;<span>6.42</span></a>, correspondiente a</p>
@@ -1639,7 +1639,7 @@ a_j &amp; :=y_j+\Delta tf_{\lambda}(Y_j^*)\\
     &amp; \leq C_pc_pT^{p/2-1}\Delta t\sum\limits_{j=0}^{M-1}2^{p-1}L_{\lambda}^{p/2}\mathbb{E}\Big[(|Y_j|^p+|Y_j|^{2p})\Big]\\
     &amp; \leq 2^{p}C_pc_pT^{p/2-1}L_{\lambda}^{p/2}\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\Big[1+|Y_j|^{2p}\Big]\\
     &amp; \leq 2^{p}C_pc_pT^{p/2}L_{\lambda}^{p/2}\\
-    &amp; \qquad\quad\quad + 2^{p}C_pc_pT^{p/2-1}L_{\lambda}^{p/2}\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}]
+    &amp; \qquad\quad\quad + 2^{p}C_pc_pT^{p/2-1}L_{\lambda}^{p/2}\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]
   \end{aligned}
 \tag{6.66}\]</span></span></p>
 <p>Definiendo a <span class="math inline">\(c_5:=2^{p}C_pc_pT^{p/2}L_{\lambda}^{p/2}\)</span> y <span class="math inline">\(c_6:=2^{p}C_pc_pT^{p/2-1}L_{\lambda}^{p/2}\)</span>, tomando a <span class="math inline">\(C=\max\{c_1,c_2,c_3,c_4,c_5,c_6\}\)</span>, entonces es posible acotar la ecuación anterior, la <a href="#eq-6.68" class="quarto-xref">Ecuación&nbsp;<span>6.66</span></a> de la forma</p>
@@ -1647,8 +1647,8 @@ a_j &amp; :=y_j+\Delta tf_{\lambda}(Y_j^*)\\
   \begin{aligned}
     \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M} &amp; \Bigg|\sum\limits_{j=0}^{n-1}Y_jg(Y_j^*)\Delta W_j\Bigg|^p\Bigg]\\
     &amp; \leq  2^{p}C_pc_pT^{p/2}L_{\lambda}^{p/2}\\
-    &amp; \qquad\quad\quad + 2^{p}C_pc_pT^{p/2-1}L_{\lambda}^{p/2}\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}]\\
-    &amp; \leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}]
+    &amp; \qquad\quad\quad + 2^{p}C_pc_pT^{p/2-1}L_{\lambda}^{p/2}\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]\\
+    &amp; \leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]
   \end{aligned}
 \tag{6.67}\]</span></span></p>
 <p>Para el séptimo término de la <a href="#eq-6.42" class="quarto-xref">Ecuación&nbsp;<span>6.42</span></a>, se utilizan argumentos similares para afirmar que el proceso</p>
@@ -1723,7 +1723,7 @@ a_j &amp; :=y_j+\Delta tf_{\lambda}(Y_j^*)\\
 &amp; \qquad +\left(2^pC_p'\lambda^{p/2}T^{p/2-1}L_{\lambda}^{p/2}+2^{p}C_p'c_{p,\lambda}'L_{\lambda}^{p/2}\right)\Delta t\sum_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]\\
 &amp; \leq \left(2^pC_p'\lambda^{p/2}T^{p/2}L_{\lambda}^{p/2}+2^{p}C_p'c_{p,\lambda}' T L_{\lambda}^{p/2}\right) \\
 &amp; \qquad +\left(2^pC_p'\lambda^{p/2}T^{p/2-1}L_{\lambda}^{p/2}+2^{p}C_p'c_{p,\lambda}'L_{\lambda}^{p/2}\right)\Delta t\sum_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]\\
-&amp; \leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}]
+&amp; \leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]
 \end{aligned}
 \tag{6.69}\]</span></span></p>
 <p>Donde la constante <span class="math inline">\(C\)</span> depende de los términos <span class="math inline">\((p,T,L_{\lambda},\theta)\)</span>.</p>
@@ -1788,7 +1788,7 @@ a_j &amp; :=y_j+\Delta tf_{\lambda}(Y_j^*)\\
 <p><span id="eq-6.82"><span class="math display">\[
   \begin{aligned}
     \mathbb{E} &amp; \Bigg[\sup\limits_{0\leq n\leq M}\Bigg|\sum\limits_{j=0}^{n-1}Y_j^*g(Y_j^*)\Delta W_j\Bigg|^p\Bigg]\\  
-    &amp; \leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}].
+    &amp; \leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big].
   \end{aligned}
 \tag{6.75}\]</span></span></p>
 <p>Para el noveno término de la <a href="#eq-6.42" class="quarto-xref">Ecuación&nbsp;<span>6.42</span></a></p>
@@ -1846,7 +1846,7 @@ S_n:=\sum_{j=0}^{n-1}Y_j^*h(Y_j^*)\Delta\widetilde{N}_j.
 \]</span></p>
 <p>Dado que las funciones <span class="math inline">\(g\)</span> y <span class="math inline">\(h\)</span> comparten la misma hipótesis dada por la <a href="#eq-6.19" class="quarto-xref">Ecuación&nbsp;<span>6.19</span></a> entonces el proceso para acotar el término <span class="math inline">\(\mathbb{E}\Big[|Y_j^*|^p\Big]\mathbb{E}\Big[|h(Y_j^*)|^p\Big]\)</span> es análogo al término <span class="math inline">\(\mathbb{E}\Big[|Y_j^*|^p\Big]\mathbb{E}\Big[|g(Y_j^*)|^p\Big]\)</span> abordado en la <a href="#eq-6.76" class="quarto-xref">Ecuación&nbsp;<span>6.73</span></a>. Con ello se asume la siguiente cota</p>
 <p><span id="eq-6.83"><span class="math display">\[
-  \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}\Bigg|\sum\limits_{j=0}^{n-1}Y_j^*h(Y_j^*)\Delta\widetilde{N}_j\Bigg|^p\Bigg]\leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}].
+  \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}\Bigg|\sum\limits_{j=0}^{n-1}Y_j^*h(Y_j^*)\Delta\widetilde{N}_j\Bigg|^p\Bigg]\leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big].
 \tag{6.77}\]</span></span></p>
 <p>Finalmente para el décimo término dado por</p>
 <p><span id="eq-6.84"><span class="math display">\[
@@ -1868,19 +1868,19 @@ S_n:=\sum_{j=0}^{n-1}Y_j^*h(Y_j^*)\Delta\widetilde{N}_j.
 <p>Notemos que por la construcción de las cotas para el cuarto y quinto término de la <a href="#eq-6.42" class="quarto-xref">Ecuación&nbsp;<span>6.42</span></a>, la cuales están dadas por la <a href="#eq-6.55" class="quarto-xref">Ecuación&nbsp;<span>6.54</span></a> y <a href="#eq-6.56" class="quarto-xref">Ecuación&nbsp;<span>6.62</span></a> respectivamente, tenemos que</p>
 <p><span class="math display">\[
   \begin{aligned}
-    M^{p-1}\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1}|g(Y_j^*)\Delta W_j|^{2p}\Bigg] &amp; \leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}],\\
-    M^{p-1}\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1}|h(Y_j^*)\Delta\widetilde{N}_j|^{2p}\Bigg]&amp; \leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}].
+    \mathbb{E} \Bigg[\Bigg|\sum_{j=0}^{M-1}|g(Y_j^*)\Delta W_j|^2\Bigg|^p\Bigg] &amp; \leq \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}\Bigg|\sum\limits_{j=0}^{n-1}|g(Y_j^*)\Delta W_j|^2\Bigg|^p\Bigg]\\
+     &amp; \leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big],\\
+    \mathbb{E} \Bigg[\Bigg|\sum_{j=0}^{M-1}|h(Y_j^*)\Delta\widetilde{N}_j|^2\Bigg|^p\Bigg] &amp; \leq \mathbb{E} \Bigg[\sup_{0\leq n\leq M}\Bigg|\sum_{j=0}^{n-1}|h(Y_j^*)\Delta \widetilde{N}_j|^2\Bigg|^p\Bigg]\\
+    &amp; \leq C+ C\Delta t\sum_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]
   \end{aligned}
 \]</span></p>
-<p>Sustituyendo esto en la <a href="#eq-6.86" class="quarto-xref">Ecuación&nbsp;<span>6.79</span></a></p>
+<p>Sustituyendo esto en la <a href="#eq-6.86" class="quarto-xref">Ecuación&nbsp;<span>6.79</span></a> y realizando los ajustes de tal forma que la constante <span class="math inline">\(C\)</span> se absorba las demás constantes</p>
 <p><span id="eq-6.87"><span class="math display">\[
 \begin{aligned}
-  \mathbb{E}&amp;\Bigg[\sup\limits_{0\leq n\leq M}\Bigg|\sum\limits_{j=0}^{n-1}g(Y_j^*)\Delta W_jh(Y_j^*)\Delta\widetilde{N}_j\Bigg|^p\Bigg]\\
-  &amp; \leq \frac{1}{2}M^{p-1}\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1}|g(Y_j^*)\Delta W_j|^{2p}\Bigg]\\
-  &amp;\qquad +\frac{1}{2}M^{p-1}\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1}|h(Y_j^*)\Delta\widetilde{N}_j|^{2p}\Bigg]\\
-  &amp; \leq \frac{1}{2}\Bigg(C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}]\Bigg)\\
-  &amp; \qquad + \frac{1}{2}\Bigg(C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}]\Bigg)\\
-  &amp; = C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}].
+\mathbb{E} &amp; \Bigg[\sup_{0\leq n\leq M}\Bigg|\sum_{j=0}^{n-1}g(Y_j^*)\Delta W_jh(Y_j^*)\Delta\widetilde{N}_j\Bigg|^p\Bigg]\\
+&amp; \leq \frac{1}{2}\Bigg(\mathbb{E} \Bigg[\Bigg|\sum_{j=0}^{M-1}|g(Y_j^*)\Delta W_j|^2\Bigg|^p\Bigg]+\mathbb{E} \Bigg[\Bigg|\sum_{j=0}^{M-1}|h(Y_j^*)\Delta\widetilde{N}_j|^2\Bigg|^p\Bigg]\Bigg)\\
+&amp; \leq \frac{1}{2}\Bigg(C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]+ C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]\Bigg)\\
+&amp; \leq C+C\Delta t \sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]
 \end{aligned}
 \tag{6.80}\]</span></span></p>
 <p>Usando siguientes ecuaciones</p>
@@ -1898,15 +1898,15 @@ S_n:=\sum_{j=0}^{n-1}Y_j^*h(Y_j^*)\Delta\widetilde{N}_j.
 <p><span class="math display">\[
   \begin{aligned}
     \mathbb{E} &amp; \Bigg[\sup\limits_{0\leq n\leq M}(|Y_n|^{2p})\Bigg]\\
-    &amp; \leq 10^{p-1}\Bigg\{C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}] \\  
-    &amp; \quad + C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}]\\
-    &amp; \quad + C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}]\\
-    &amp; \quad + 2^p r^p\Bigg(C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}]\Bigg)\\
-    &amp; \quad + 2^p r^p\Bigg(C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}]\Bigg)\\
-    &amp; \quad + \left(\frac{2}{\theta}\right)^p\Bigg(C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}]\Bigg)\\
-    &amp; \quad + \left(\frac{2}{\theta}\right)^p\Bigg(C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}]\Bigg)\\
-    &amp; \quad + 2^p \Bigg(C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}]\Bigg)\Bigg\}\\
-    &amp; =lC+lC\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}],
+    &amp; \leq 10^{p-1}\Bigg\{C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big] \\  
+    &amp; \quad + C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]\\
+    &amp; \quad + C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]\\
+    &amp; \quad + 2^p r^p\Bigg(C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]\Bigg)\\
+    &amp; \quad + 2^p r^p\Bigg(C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]\Bigg)\\
+    &amp; \quad + \left(\frac{2}{\theta}\right)^p\Bigg(C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]\Bigg)\\
+    &amp; \quad + \left(\frac{2}{\theta}\right)^p\Bigg(C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]\Bigg)\\
+    &amp; \quad + 2^p \Bigg(C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]\Bigg)\Bigg\}\\
+    &amp; =lC+lC\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big],
   \end{aligned}
 \]</span></p>
 <p>donde <span class="math inline">\(l\)</span> es la constante auxiliar definida mediante:</p>
@@ -1915,17 +1915,17 @@ S_n:=\sum_{j=0}^{n-1}Y_j^*h(Y_j^*)\Delta\widetilde{N}_j.
 \]</span></p>
 <p>Por la forma en la que se ha estado construyendo la constante <span class="math inline">\(C\)</span>, es posible realizar los ajustes necesarios tal que <span class="math inline">\(C\)</span> absorba la constante <span class="math inline">\(l\)</span>, obteniendo</p>
 <p><span id="eq-6.88"><span class="math display">\[
-  \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}(|Y_n|^{2p})\Bigg]\leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}].
+  \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}|Y_n|^{2p}\Bigg]\leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big].
 \tag{6.81}\]</span></span></p>
 <p>Es claro que para cada <span class="math inline">\(j=0,1,\ldots,M-1\)</span> se cumple</p>
 <p><span class="math display">\[
-|Y_j|^{2p}\leq \sup\limits_{0\leq n\leq j} |Y_n|^{2p}.
+|Y_j|^{2p}\leq \sup\limits_{0\leq k\leq j} |Y_k|^{2p}.
 \]</span></p>
 <p>Aplicando la esperanza y sustituyendo en la <a href="#eq-6.88" class="quarto-xref">Ecuación&nbsp;<span>6.81</span></a> tenemos</p>
 <p><span class="math display">\[
 \begin{aligned}
-  \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}(|Y_n|^{2p})\Bigg] &amp; \leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}]\\
-  &amp; \leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\left(\sup\limits_{0\leq k\leq j}|Y_n|^{2p}\right).
+  \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}|Y_n|^{2p}\Bigg] &amp; \leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]\\
+  &amp; \leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\left[\sup\limits_{0\leq k\leq j}|Y_k|^{2p}\right].
 \end{aligned}
 \]</span></p>
 <p>Considerando el <a href="preliminares.html#lem-gronwalldiscreto" class="quarto-xref">Lema&nbsp;<span>3.6</span></a>, tomaremos a</p>
@@ -1938,7 +1938,7 @@ S_n:=\sum_{j=0}^{n-1}Y_j^*h(Y_j^*)\Delta\widetilde{N}_j.
 \tag{6.82}\]</span></span></p>
 <p>Por último, recordando la cota para <span class="math inline">\(|Y_n^*|^2\)</span> dada por la <a href="#eq-6.25" class="quarto-xref">Ecuación&nbsp;<span>6.25</span></a>, tenemos que</p>
 <p><span class="math display">\[
-  |Y_n^*|^2\leq \beta|Y_n|^2+\alpha
+  |Y_n^*|^2\leq 2|Y_n|^2+1
 \]</span></p>
 <p>Elevando a la potencia <span class="math inline">\(p\)</span> y aplicando nuevamente la desigualdad <span class="math inline">\((a+b)^p\leq 2^{p-1}(a^p+b^p)\)</span>, tenemos</p>
 <p><span class="math display">\[
