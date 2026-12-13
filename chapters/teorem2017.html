@@ -2013,31 +2013,22 @@ S_n:=\sum_{j=0}^{n-1}Y_j^*h(Y_j^*)\Delta\widetilde{N}_j.
 <p><span id="eq-6.92"><span class="math display">\[
   f_{\lambda}(Y_n^*)=\frac{Y_n^*-Y_n}{\theta\Delta t}.
 \tag{6.85}\]</span></span></p>
-<p>Definimos <span class="math inline">\(a:=s/\Delta t\)</span>, de esta forma <span class="math inline">\(a\in[0,1)\)</span>, de aquí, sustituyendo la <a href="#eq-6.92" class="quarto-xref">Ecuación&nbsp;<span>6.85</span></a> en la <a href="#eq-6.91" class="quarto-xref">Ecuación&nbsp;<span>6.84</span></a>, y usando la definición de la variable auxiliar <span class="math inline">\(a\)</span> tenemos</p>
+<p>Definimos <span class="math inline">\(a:=s/\Delta t\)</span>, de esta forma <span class="math inline">\(a\in[0,1)\)</span>. Sustituyendo la <a href="#eq-6.92" class="quarto-xref">Ecuación&nbsp;<span>6.85</span></a> en la <a href="#eq-6.91" class="quarto-xref">Ecuación&nbsp;<span>6.84</span></a>, y usando la definición de la variable auxiliar <span class="math inline">\(a\)</span>, obtenemos</p>
 <p><span id="eq-6.93"><span class="math display">\[
-  \begin{aligned}
-    \overline{Y}(t_n+s) &amp; = Y_n+\frac{Y_n^*-Y_n}{\theta\Delta t}s\\
-    &amp; \qquad\quad +g(Y_n^*)\Delta W_n(s)+h(Y_n^*)\Delta\widetilde{N}_n(s)\\
-    &amp; = Y_n+\frac{a}{\theta}(Y_n^*-Y_n)\\
-    &amp; \qquad\quad +g(Y_n^*)\Delta W_n(s)+h(Y_n^*)\Delta\widetilde{N}_n(s)\\
-    &amp; = \frac{a}{\theta}Y_n^*+(1-\frac{a}{\theta})Y_n\\
-    &amp; \qquad\quad +g(Y_n^*)\Delta W_n(s)+h(Y_n^*)\Delta\widetilde{N}_n(s).
+\begin{aligned}
+    \overline{Y}(t_n+s) &amp; = Y_n+\frac{Y_n^*-Y_n}{\theta\Delta t}\,s +g(Y_n^*)\Delta W_n(s)+h(Y_n^*)\Delta\widetilde{N}_n(s)\\
+    &amp; = Y_n+\frac{a}{\theta}(Y_n^*-Y_n)+g(Y_n^*)\Delta W_n(s)+h(Y_n^*)\Delta\widetilde{N}_n(s)\\
+    &amp; = \left(1-\frac{a}{\theta}\right)Y_n+\frac{a}{\theta}Y_n^*+g(Y_n^*)\Delta W_n(s)+h(Y_n^*)\Delta\widetilde{N}_n(s).
   \end{aligned}
 \tag{6.86}\]</span></span></p>
-<p>Considerando la siguiente desigualdad</p>
-<p><span class="math display">\[
-  |x_1+x_2+x_3+x_4|^2\leq 4(|x_1|^2+|x_2|^2+|x_3|^2+|x_4|^2),
-\]</span></p>
-<p>tomando valor absoluto y elevando al cuadrado la <a href="#eq-6.93" class="quarto-xref">Ecuación&nbsp;<span>6.86</span></a> se genera la siguiente cota</p>
+<p>Dado que <span class="math inline">\(a\in [0,1)\)</span> y <span class="math inline">\(\theta\in[1/2,1]\)</span>, se cumple que <span class="math inline">\(a/\theta\leq 1\theta\leq 2\)</span>, esto implica directamente <span class="math inline">\(|1-a/\theta|\leq 1\)</span>. Aplicando la desigualdad <span class="math inline">\(|x_1+x_2+x_3+x_4|^2\leq 4(|x_1|^2+|x_2|^2+|x_3|^2+|x_4|^2)\)</span>, y elevando al cuadrado la <a href="#eq-6.93" class="quarto-xref">Ecuación&nbsp;<span>6.86</span></a> obtenemos</p>
 <p><span class="math display">\[
 \begin{aligned}
-  |\overline{Y}(t_n+s)|^2 &amp; = \Bigg|\frac{a}{\theta}Y_n^*+\left(1-\frac{a}{\theta}\right)Y_n\\
-    &amp; \qquad\quad +g(Y_n^*)\Delta W_n(s)+h(Y_n^*)\Delta\widetilde{N}_n(s)\Bigg|^2\\
-    &amp; \leq 4\Bigg(\Bigg|\frac{a}{\theta}Y_n^*\Bigg|^2+\Bigg|\left(1-\frac{a}{\theta}\right)Y_n\Bigg|^2\\
+  |\overline{Y}(t_n+s)|^2 &amp; \leq 4\Bigg(\left(1-\frac{a}{\theta}\right)^2|Y_n|^2+\left(\frac{a}{\theta}\right)^2|Y_n^*|^2\\
     &amp; \qquad\quad + |g(Y_n^*)\Delta W_n(s)|^2+|h(Y_n^*)\Delta\widetilde{N}_n(s)|^2\Bigg).
 \end{aligned}
 \]</span></p>
-<p>Dado que <span class="math inline">\(a\in [0,1)\)</span> y <span class="math inline">\(\theta\in(0,1]\)</span>, esto implica que <span class="math inline">\(\displaystyle \frac{a}{\theta}\leq \frac{1}{\theta}\)</span>, más aún, se cumple <span class="math inline">\(\displaystyle \left|1-\frac{a}{\theta}\right|\leq 1+ \frac{1}{\theta}\)</span>. De aquí</p>
+<p>Dado que, esto implica que <span class="math inline">\(\displaystyle \frac{a}{\theta}\leq \frac{1}{\theta}\)</span>, más aún, se cumple <span class="math inline">\(\displaystyle \left|1-\frac{a}{\theta}\right|\leq 1+ \frac{1}{\theta}\)</span>. De aquí</p>
 <p><span id="eq-6.94"><span class="math display">\[
 \begin{aligned}
   |\overline{Y}(t_n+s)|^2 &amp; \leq 4\Bigg(\Bigg|\frac{a}{\theta}Y_n^*\Bigg|^2+\Bigg|\left(1-\frac{a}{\theta}\right)Y_n\Bigg|^2\\
