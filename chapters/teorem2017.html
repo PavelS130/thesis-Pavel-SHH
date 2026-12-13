@@ -1958,16 +1958,12 @@ S_n:=\sum_{j=0}^{n-1}Y_j^*h(Y_j^*)\Delta\widetilde{N}_j.
 <p>Dado que <span class="math inline">\(C&gt;0\)</span> y <span class="math inline">\(T\geq 0\)</span>, se puede afirmar que <span class="math inline">\(e^{CT}\geq e^0 = 1\)</span>, por lo tanto, de la <a href="#eq-6.90" class="quarto-xref">Ecuación&nbsp;<span>6.83</span></a> se tiene</p>
 <p><span class="math display">\[
   \begin{aligned}
-    \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}|Y_n^*|^{2p}\Bigg] &amp; \leq 2^{p-1}\widetilde{\beta}^pCe^{CT}+2^{p-1}\widetilde{\alpha}^p\\
-    &amp;\leq 2^{p-1}\widetilde{\beta}^pCe^{CT}+2^{p-1}\widetilde{\alpha}^pe^{CT}\\
-    &amp;= (2^{p-1}\widetilde{\beta}^pC+2^{p-1}\widetilde{\alpha}^p)e^{CT}\\
-    &amp; = (C'+C'')e^{CT}.
+    \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}|Y_n^*|^{2p}\Bigg] &amp; \leq 2^{2p-1}Ce^{CT}+2^{p-1}\\
+    &amp; \leq C'e^{CT}+C''\\
+    &amp; \leq \widetilde{C}e^{CT},
   \end{aligned}
 \]</span></p>
-<p>Tomando a <span class="math inline">\(\widetilde{C}:=\max\{C',C''\}\)</span> tenemos la cota</p>
-<p><span class="math display">\[
-\mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}|Y_n^*|^{2p}\Bigg]\leq (C'+C'')e^{CT}\leq \widetilde{C}e^{CT}.
-\]</span></p>
+<p>donde <span class="math inline">\(\widetilde{C}:=\max\{C',C''\}\)</span>.</p>
 <p>Notemos que las constantes <span class="math inline">\(C\)</span> y <span class="math inline">\(\widetilde{C}\)</span> son positivas y dependen únicamente de <span class="math inline">\((p,T,\lambda,\theta,L_{\lambda},K_{\lambda},f_{\lambda}(0),g(0),h(0))\)</span> e independiente de <span class="math inline">\(\Delta t\)</span> y <span class="math inline">\(N_T\)</span>. Con esto, hemos logrado obtener las siguientes cotas</p>
 <p><span class="math display">\[
 \begin{aligned}
