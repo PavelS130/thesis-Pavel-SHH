@@ -1521,8 +1521,8 @@ a_j &amp; :=y_j+\Delta tf_{\lambda}(Y_j^*)\\
 <p>Dado que <span class="math inline">\(\theta\in[1/2,1]\)</span>. Al definir la constante auxiliar <span class="math inline">\(\mathcal{C}_1:=1+2\sqrt{2}\)</span>, entonces se cumple <span class="math inline">\(|a_j|\leq \mathcal{C}_1(1+|Y_j|)\)</span>. Para los coeficientes de difusión y saltos de <a href="#eq-6.05" class="quarto-xref">Ecuación&nbsp;<span>6.5</span></a> usamos la combinación entre la <a href="#eq-6.19" class="quarto-xref">Ecuación&nbsp;<span>6.19</span></a> y la <a href="#eq-6.25" class="quarto-xref">Ecuación&nbsp;<span>6.25</span></a> para obtener</p>
 <p><span class="math display">\[
 \begin{aligned}
-|g(Y_j^*)| &amp; \leq \sqrt{L_{\lambda}(1+|Y_j^*|^2)}\leq \sqrt{2L_{\lambda}}(1+|Y_j|^2)\\
-|h(Y_j^*)| &amp; \leq \sqrt{2L_{\lambda}}(1+|Y_j|^2).\\
+|g(Y_j^*)| &amp; \leq \sqrt{L_{\lambda}(1+|Y_j^*|^2)}\leq \sqrt{2L_{\lambda}}(1+|Y_j|)\\
+|h(Y_j^*)| &amp; \leq \sqrt{2L_{\lambda}}(1+|Y_j|).\\
 \end{aligned}
 \]</span></p>
 <p>De aquí, la actualización del método, <a href="#eq-6.05" class="quarto-xref">Ecuación&nbsp;<span>6.5</span></a>, se puede reescribir mediante</p>
@@ -1535,8 +1535,29 @@ a_j &amp; :=y_j+\Delta tf_{\lambda}(Y_j^*)\\
 \]</span></p>
 <p>Tomando esperanza condicional respecto a <span class="math inline">\(\mathcal{F}_{t_j}\)</span> y usando la independencia de los incrementos de los procesos se tiene</p>
 <p><span class="math display">\[
-\mathbb{E}\big[|Y_{j+1}|^r\big]\leq 3^{r-1}
+\mathbb{E}\big[|Y_{j+1}|^r|\mathcal{F}_{t_j}\big]\leq 3^{r-1}(|a_j|^r+|g(Y_j^*)|^r\mathbb{E}[|\Delta W_j|^r]+|h(Y_j^*)|^r\mathbb{E}[|\Delta\widetilde{N}_j|^r]).
 \]</span></p>
+<p>Por la finitud de la malla, sabemos que <span class="math inline">\(\mathbb{E}[|\Delta W_j|^r]\leq c_r\Delta t^{r/2}&lt;\infty\)</span> y <span class="math inline">\(\mathbb{E}[|\Delta\widetilde{N}_j|^r]\leq c_{r,\lambda}\Delta t&lt;\infty\)</span>. Usando las constantes anteriores es posible obtener</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbb{E}\big[|Y_{j+1}|^r\big] &amp; \leq 3^{r-1}(|a_j|^r+|g(Y_j^*)|^r\mathbb{E}[|\Delta W_j|^r]+|h(Y_j^*)|^r\mathbb{E}[|\Delta\widetilde{N}_j|^r])\\
+&amp; \leq 3^{r-1}\big(\mathcal{C}_1^r(1+|Y_j|)^r+(\sqrt{2L_{\lambda}})^r(1+|Y_j|)^r c_r\Delta t^{r/2}+(\sqrt{2L_{\lambda}})^r(1+|Y_j|)^rc_{r,\lambda}\Delta t\big)\\
+&amp; = \underbrace{3^{r-1}2^{r-1}(\mathcal{C}_1^r+2(\sqrt{2L_{\lambda}})^r(c_r\Delta^{r/2}+c_{r,\lambda}))}_{&lt;\infty}(1+|Y_j|^r).
+\end{aligned}
+\]</span></p>
+<p>Al tomar esperanza no condicional obtenemos que</p>
+<p><span class="math display">\[
+\mathbb{E}\big[|Y_{j+1}|^r\big] \leq \epsilon(1+\mathbb{E}\big[|Y_j|^r\big]),
+\]</span></p>
+<p>donde</p>
+<p><span class="math display">\[
+\epsilon:= 3^{r-1}2^{r-1}(\mathcal{C}_1^r+2(\sqrt{2L_{\lambda}})^r(c_r\Delta^{r/2}+c_{r,\lambda}))&lt;\infty
+\]</span></p>
+<p>Por hipótesis se tiene <span class="math inline">\(Y_0=X_0\)</span>, por <span class="math inline">\((\textbf{H4})\)</span> dada por la <a href="#eq-6.12" class="quarto-xref">Ecuación&nbsp;<span>6.12</span></a>, implica que <span class="math inline">\(\mathbb{E}[|Y_0|^r]&lt;\infty\)</span> para todo <span class="math inline">\(r\geq 0\)</span>. Con esto, suponemos que se cumple para algún <span class="math inline">\(j\geq 1\)</span>, es decir, <span class="math inline">\(\mathbb{E}\big[|Y_j|^r\big]&lt;\infty\)</span>. De lo anterior se tiene que</p>
+<p><span class="math display">\[
+\mathbb{E}\big[|Y_{j+1}|^r\big] \leq \epsilon(1+\mathbb{E}\big[|Y_j|^r\big])&lt;\infty.
+\]</span></p>
+<p>Esto garantiza la finitud de todos los momentos para la sucesión <span class="math inline">\(Y_j\)</span> para cada malla fija. Luego para la sucesión <span class="math inline">\(Y_j^*\)</span> basta usar la <a href="#eq-6.25" class="quarto-xref">Ecuación&nbsp;<span>6.25</span></a> para concluir el mismo resultado.</p>
 <p>Por último, es necesario ver que <span class="math inline">\(M_n\)</span> cumple con la propiedad de martingala, es decir, queremos ver que</p>
 <p><span class="math display">\[
   \mathbb{E}[M_{n+1}|\mathcal{F}_{t_n}]=M_n.
