@@ -684,11 +684,15 @@ P_r(\mu)=\sum_{k=0}^{r}\binom{r}{k}(-\mu)^{r-k}T_k(\mu),
 <p><span class="proof-title"><em>Demostración</em>. </span>La estructura combinatoria de <span class="math inline">\(P_r(\mu)\)</span> y la <a href="#eq-3.01" class="quarto-xref">Ecuación&nbsp;<span>3.1</span></a> se establecen en Privault2011 (agregar aquí), donde se demuestra que la función generadora <span class="math inline">\(\exp(\mu(e^u-1-u))\)</span> codifica las particiones de <span class="math inline">\(r\)</span> elementos sin bloques unitarios. La extensión a órdenes reales <span class="math inline">\(r\geq 2\)</span> se obtiene mediante la desigualdad elemental <span class="math inline">\(|x|^r\leq |x|^2+|x|^{2k}\)</span>, válida para cualquier entero <span class="math inline">\(k\)</span> con <span class="math inline">\(2k\geq r\)</span>.</p>
 </div>
 <div style="text-align: justify">
-<p>A partir de la estructura combinatoria descrita, los primeros polinomios de momento central son: <span class="math display">\[\begin{align*}
+<p>A partir de la estructura combinatoria descrita, los primeros polinomios de momento central son:</p>
+<p><span class="math display">\[
+\begin{aligned}
 P_2(\mu)&amp;=\mu,\\
 P_4(\mu)&amp;=\mu+3\mu^2,\\
 P_6(\mu)&amp;=\mu+25\mu^2+15\mu^3.
-\end{align*}\]</span> Nótese que en cada caso el término de menor grado es lineal en <span class="math inline">\(\mu\)</span>, en contraste con los polinomios de Touchard <span class="math inline">\(T_r(\mu)\)</span> donde el término de menor grado también es lineal pero los coeficientes de los términos superiores crecen de manera distinta. Esta propiedad será crucial al determinar el orden correcto de los incrementos del proceso de Poisson compensado.</p>
+\end{aligned}
+\]</span></p>
+<p>Nótese que en cada caso el término de menor grado es lineal en <span class="math inline">\(\mu\)</span>, en contraste con los polinomios de Touchard <span class="math inline">\(T_r(\mu)\)</span> donde el término de menor grado también es lineal pero los coeficientes de los términos superiores crecen de manera distinta. Esta propiedad será crucial al determinar el orden correcto de los incrementos del proceso de Poisson compensado.</p>
 <p>Para <span class="math inline">\(0\leq s\leq \Delta t\leq 1\)</span>, escribiendo <span class="math inline">\(\Delta\widetilde{N}_j(s):=\widetilde{N}(t_j+s)-\widetilde{N}(t_j)\)</span>, se cumple para <span class="math inline">\(2k\)</span> par:</p>
 <p><span id="eq-3.01"><span class="math display">\[
 \mathbb{E}|\Delta\widetilde{N}_j(s)|^{2k}=P_{2k}(\lambda s)\leq P_{2k}(\lambda)\,s.
