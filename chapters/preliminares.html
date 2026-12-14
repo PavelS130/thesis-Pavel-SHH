@@ -1097,6 +1097,26 @@ las condiciones de integrabilidad necesarias. Para <span class="math inline">\(X
 <li><p>En el <span class="math inline">\(\textbf{caso de Poisson compensado}\)</span> <span class="citation" data-cites="eq:doobN">(<a href="referencias.html#ref-eq:doobN" role="doc-biblioref"><strong>eq:doobN?</strong></a>)</span>, la tasa local es de orden <span class="math inline">\(\Delta t\)</span> (independientemente de <span class="math inline">\(r\)</span>), lo cual es consecuencia directa de que el polinomio de momento central <span class="math inline">\(P_r(\lambda\,\Delta t)\)</span> tiene término dominante lineal en <span class="math inline">\(\Delta t\)</span> (<a href="#prp-momentoscentrales" class="quarto-xref">Proposición&nbsp;<span>3.2</span></a>).</p></li>
 </ul>
 </div>
+<div id="prp-BR" class="theorem proposition" style="text-align: justify">
+<p><span class="theorem-title"><strong>Proposición 3.7 (Momentos de incrementos cuadráticos y desigualdad de Burkholder-Rosenthal discreta)</strong></span> Sea <span class="math inline">\(\xi_j:=|\Delta\widetilde{N}_j|^2-\lambda\,\Delta t\)</span>, donde <span class="math inline">\(\Delta\widetilde{N}_j=\widetilde{N}(t_{j+1})-\widetilde{N}(t_j)\)</span> es el incremento del proceso de Poisson compensado sobre el intervalo <span class="math inline">\([t_j,t_{j+1}]\)</span>. Entonces <span class="math inline">\(\xi_j\)</span> es <span class="math inline">\(\mathcal{F}_{t_{j+1}}\)</span>-medible, satisface <span class="math inline">\(\mathbb{E}[\xi_j\mid\mathcal{F}_{t_j}]=0\)</span>, y sus momentos cumplen</p>
+<p><span class="math display">\[
+\mathbb{E}|\xi_j|^2=\lambda\,\Delta t+2\lambda^2\,\Delta t^2,\qquad \mathbb{E}|\xi_j|^p\leq C_{p,\lambda}\,\Delta t\quad(p\geq 2),
+\]</span></p>
+<p>donde <span class="math inline">\(C_{p,\lambda}&gt;0\)</span> es una constante que depende únicamente de <span class="math inline">\(p\)</span> y <span class="math inline">\(\lambda\)</span>.</p>
+<p>Para diferencias de martingala <span class="math inline">\(D_j\)</span> con <span class="math inline">\(\mathbb{E}[D_j\mid\mathcal{F}_{t_j}]=0\)</span> y <span class="math inline">\(D_j\)</span> medible respecto de <span class="math inline">\(\mathcal{F}_{t_{j+1}}\)</span>, la desigualdad maximal discreta de Burkholder–Rosenthal establece que, para <span class="math inline">\(p\geq 2\)</span>:</p>
+<p><span id="eq-BR"><span class="math display">\[
+\mathbb{E}\max_{k\leq M}\left|\sum_{j&lt;k}D_j\right|^p\leq C_p\left[\mathbb{E}\left(\sum_{j&lt;M}\mathbb{E}(|D_j|^2\mid\mathcal{F}_{t_j})\right)^{p/2}+\sum_{j&lt;M}\mathbb{E}|D_j|^p\right],
+\tag{3.6}\]</span></span></p>
+<p>donde <span class="math inline">\(C_p&gt;0\)</span> es una constante universal que depende únicamente de <span class="math inline">\(p\)</span>.</p>
+<p>Si además existen constantes <span class="math inline">\(C&gt;0\)</span> y un proceso previsible no negativo <span class="math inline">\(B_j\)</span> tales que <span class="math inline">\(\mathbb{E}(|D_j|^2\mid\mathcal{F}_{t_j})\leq C\,\Delta t\,|B_j|^2\)</span> y <span class="math inline">\(\mathbb{E}(|D_j|^p\mid\mathcal{F}_{t_j})\leq C\,\Delta t\,|B_j|^p\)</span>, entonces la desigualdad de Hölder ponderada temporal implica la forma localizada:</p>
+<p><span id="eq-BRlocal"><span class="math display">\[
+\mathbb{E}\max_{k\leq M}\left|\sum_{j&lt;k}D_j\right|^p\leq C\,\Delta t\sum_{j&lt;M}\mathbb{E}|B_j|^p.
+\tag{3.7}\]</span></span></p>
+<p>Finalmente, aplicando <a href="#eq-BRlocal" class="quarto-xref">Ecuación&nbsp;<span>3.7</span></a> con <span class="math inline">\(D_j=B_j\xi_j\)</span> y <span class="math inline">\(B_j\)</span> previsible no negativo, y escribiendo <span class="math inline">\(Q_M=\sum_{j&lt;M}B_j|\Delta\widetilde{N}_j|^2=\lambda\,\Delta t\sum_{j&lt;M}B_j+\sum_{j&lt;M}B_j\xi_j\)</span>, la desigualdad de Hölder ponderado en la primera parte y <a href="#eq-BRlocal" class="quarto-xref">Ecuación&nbsp;<span>3.7</span></a> en la segunda implican</p>
+<p><span id="eq-Q"><span class="math display">\[
+\mathbb{E}\,Q_M^p\leq C\,\Delta t\sum_{j&lt;M}\mathbb{E}|B_j|^p.
+\tag{3.8}\]</span></span></p>
+</div>
 <div id="thm-BDG" class="theorem" style="text-align: justify">
 <p><span class="theorem-title"><strong>Teorema 3.16 (Desigualdad de Burkholder-Davis-Gundy)</strong></span> Sea <span class="math inline">\(M=(M_t)_{t\geq 0}\)</span> una martingala local càdlàg con <span class="math inline">\(M_0=0\)</span>, y sea <span class="math inline">\([M]_t\)</span> su variación cuadrática, es decir, el proceso creciente asociado a las fluctuaciones cuadráticas de <span class="math inline">\(M\)</span>, que incluye las contribuciones de sus saltos.</p>
 <p>Para todo <span class="math inline">\(p&gt;0\)</span> existen constantes <span class="math inline">\(c_p,C_p&gt;0\)</span>, que dependen únicamente de <span class="math inline">\(p\)</span>, tales que, en el sentido de las esperanzas extendidas,</p>
