@@ -975,13 +975,13 @@ Sean $W(t)$ un movimiento browniano estándar y $\widetilde{N}(t) = N(t) - \lamb
 
 5.  **Propiedad de los saltos del Poisson:** Dado que el proceso de Poisson estándar presenta saltos de magnitud unitaria (es decir, $\Delta N(t) \in \{0, 1\}$) y la medida de integración $dN(t)$ está concentrada exclusivamente en los instantes de salto, se cumple la identidad $\Delta N(t) dN(t) = dN(t)$.
 
-Estas reglas son el mecanismo algebraico que permite simplificar los términos de segundo orden al aplicar la Fórmula de Itô a funciones de semimartingalas con saltos [@protter2005stochastic].
+Estas reglas serán herramientas que nos permitiran simplificar los términos de segundo orden al aplicar la Fórmula de Itô a funciones de semimartingalas con saltos.
 
 :::
 
 ::: {.proof style="text-align: justify"}
 
-Véase el capítulo 2, Basic Topology, de [@rudin1976principles]. 
+Véase [@protter2005stochastic]. 
 
 :::
 
@@ -1109,6 +1109,103 @@ Este resultado muestra cómo transformar una estimación de la integral del cuad
 
 :::
 
+:::{#prp-dooblocal style="text-align: justify"}
+
+## Esperanza condicional y desigualdad maximal de Doob local
+
+Sea $B_j$ una variable aleatoria $\mathcal{F}_{t_j}$-medible tal que $\mathbb{E}[|B_j|^r]<\infty$ para algún $r\geq 2$. Dado que los incrementos futuros del movimiento browniano $W(t_{j+1})-W(t_j)$ y del proceso de Poisson compensado $\widetilde{N}(t_{j+1})-\widetilde{N}(t_j)$ son independientes de $\mathcal{F}_{t_j}$, si los momentos de orden $r$ de dichos incrementos son finitos, se cumple la factorización de la esperanza condicional:
+
+$$
+\mathbb{E}\big[|B_j\,\Delta\widetilde{N}_j|^r\mid\mathcal{F}_{t_j}\big]=|B_j|^r\,\mathbb{E}\big[|\Delta\widetilde{N}_j|^r\big],
+$$
+
+y análogamente para el incremento browniano $\Delta W_j$. Para los procesos locales $s\mapsto B_j\,\Delta\widetilde{N}_j(s)$ y $s\mapsto B_j\,\Delta W_j(s)$ definidos en $[0,\Delta t]$, la desigualdad maximal de Doob proporciona cotas explícitas para el supremo local.
+
+:::
+
+::: {.proof style="text-align: justify"}
+
+La factorización de la esperanza condicional se sigue directamente de la independencia de los incrementos $\Delta\widetilde{N}_j$ y $\Delta W_j$ respecto de $\mathcal{F}_{t_j}$, combinada con la $\mathcal{F}_{t_j}$-medibilidad de $B_j$. Las cotas maximales locales son aplicaciones directas del @thm-maximaldoob a las martingalas locales $s\mapsto B_j\,\Delta\widetilde{N}_j(s)$ y $s\mapsto B_j\,\Delta W_j(s)$ definidas en $[0,\Delta t]$, las cuales son càdlàg y cuadrado-integrables bajo las hipótesis de finitud de momentos. [@applebaum2009levy]
+
+:::
+
+:::{style="text-align: justify"}
+
+A partir de la desigualdad maximal de Doob aplicada a las martingalas locales, y utilizando los momentos de los incrementos establecidos en la @prp-momentoscentrales para el caso de Poisson y la fórmula clásica para el movimiento browniano, se obtienen las siguientes cotas explícitas para $r\geq 2$:
+
+$$
+\mathbb{E}\left[\sup_{0\leq s\leq \Delta t}|B_j\,\Delta\widetilde{N}_j(s)|^r\right]\leq \left(\frac{r}{r-1}\right)^r C_{r,\lambda}\,\Delta t\;\mathbb{E}\big[|B_j|^r\big],
+$$ {#eq-doobN}
+
+$$
+\mathbb{E}\left[\sup_{0\leq s\leq \Delta t}|B_j\,\Delta W_j(s)|^r\right]\leq \left(\frac{r}{r-1}\right)^r \mathbb{E}\big[|W(1)|^r\big]\,\Delta t^{r/2}\;\mathbb{E}\big[|B_j|^r\big],
+$$ {#eq-doobW}
+
+donde $C_{r,\lambda}>0$ es la constante de la @prp-momentoscentrales que satisface $\mathbb{E}[|\Delta\widetilde{N}_j|^r]\leq C_{r,\lambda}\,\Delta t$, y $\mathbb{E}[|W(1)|^r]=(r-1)!!$ para $r$ par.
+
+Es fundamental observar la diferencia estructural entre ambas cotas:
+
+- En el $\textbf{caso browniano}$ @eq-doobW, la tasa local es de orden $(\Delta t)^{r/2}$, lo cual refleja la naturaleza gaussiana de los incrementos y la regularidad de las trayectorias continuas.
+
+- En el $\textbf{caso de Poisson compensado}$ @eq-doobN, la tasa local es de orden $\Delta t$ (independientemente de $r$), lo cual es consecuencia directa de que el polinomio de momento central $P_r(\lambda\,\Delta t)$ tiene término dominante lineal en $\Delta t$ (@prp-momentoscentrales).
+
+:::
+
+:::{#prp-BR style="text-align: justify"}
+
+## Momentos de incrementos cuadráticos y desigualdad de Burkholder-Rosenthal discreta
+
+Sea $\xi_j:=|\Delta\widetilde{N}_j|^2-\lambda\,\Delta t$, donde $\Delta\widetilde{N}_j=\widetilde{N}(t_{j+1})-\widetilde{N}(t_j)$ es el incremento del proceso de Poisson compensado sobre el intervalo $[t_j,t_{j+1}]$. Entonces $\xi_j$ es $\mathcal{F}_{t_{j+1}}$-medible, satisface $\mathbb{E}[\xi_j\mid\mathcal{F}_{t_j}]=0$, y sus momentos cumplen
+
+$$
+\mathbb{E}|\xi_j|^2=\lambda\,\Delta t+2\lambda^2\,\Delta t^2,\qquad \mathbb{E}|\xi_j|^p\leq C_{p,\lambda}\,\Delta t\quad(p\geq 2),
+$$
+
+donde $C_{p,\lambda}>0$ es una constante que depende únicamente de $p$ y $\lambda$.
+
+Para diferencias de martingala $D_j$ con $\mathbb{E}[D_j\mid\mathcal{F}_{t_j}]=0$ y $D_j$ medible respecto de $\mathcal{F}_{t_{j+1}}$, la desigualdad maximal discreta de Burkholder--Rosenthal establece que, para $p\geq 2$:
+
+$$ 
+\mathbb{E}\max_{k\leq M}\left|\sum_{j<k}D_j\right|^p\leq C_p\left[\mathbb{E}\left(\sum_{j<M}\mathbb{E}(|D_j|^2\mid\mathcal{F}_{t_j})\right)^{p/2}+\sum_{j<M}\mathbb{E}|D_j|^p\right],
+$$ {#eq-BR}
+
+donde $C_p>0$ es una constante universal que depende únicamente de $p$.
+
+Si además existen constantes $C>0$ y un proceso previsible no negativo $B_j$ tales que $\mathbb{E}(|D_j|^2\mid\mathcal{F}_{t_j})\leq C\,\Delta t\,|B_j|^2$ y $\mathbb{E}(|D_j|^p\mid\mathcal{F}_{t_j})\leq C\,\Delta t\,|B_j|^p$, entonces la desigualdad de Hölder ponderada temporal implica la forma localizada:
+
+$$
+\mathbb{E}\max_{k\leq M}\left|\sum_{j<k}D_j\right|^p\leq C\,\Delta t\sum_{j<M}\mathbb{E}|B_j|^p.
+$${#eq-BRlocal}
+
+
+Finalmente, aplicando @eq-BRlocal con $D_j=B_j\xi_j$ y $B_j$ previsible no negativo, y escribiendo $Q_M=\sum_{j<M}B_j|\Delta\widetilde{N}_j|^2=\lambda\,\Delta t\sum_{j<M}B_j+\sum_{j<M}B_j\xi_j$, la desigualdad de Hölder ponderado en la primera parte y @eq-BRlocal en la segunda implican
+
+$$
+\mathbb{E}\,Q_M^p\leq C\,\Delta t\sum_{j<M}\mathbb{E}|B_j|^p.
+$$ {#eq-Q}
+
+:::
+
+:::{#prp-variacioncuadraticaintegral style="text-align: justify"}
+
+## Variación cuadrática y desigualdad para integrales estocásticas con saltos
+
+Sea $M_t=\int_0^t H_s\,d\widetilde{N}(s)$, donde $H=(H_s)_{s\geq 0}$ es un proceso predecible tal que las integrales estocásticas correspondientes están bien definidas. Entonces la variación cuadrática opcional $[M]_t$ y la variación cuadrática predecible $\langle M\rangle_t$ satisfacen las identidades
+
+$$
+[M]_t=\int_0^t |H_s|^2\,dN(s),\qquad \langle M\rangle_t=\lambda\int_0^t|H_s|^2\,ds,
+$$
+
+donde $N$ es el proceso de Poisson subyacente de intensidad $\lambda>0$ y $\widetilde{N}(t)=N(t)-\lambda t$ es su versión compensada.
+
+Para todo $r\geq 2$, la estimación de tipo Kunita/Bichteler--Jacod establece la existencia de una constante $C_r>0$ que depende únicamente de $r$, tal que
+
+$$
+\mathbb{E}\left[\sup_{s\leq t}|M_s|^r\right]\leq C_r\left[\mathbb{E}\left(\lambda\int_0^t |H_u|^2\,du\right)^{r/2}+\lambda\,\mathbb{E}\int_0^t|H_u|^r\,du\right].
+$${#eq-kunita}
+
+:::
+
 :::{#thm-BDG style="text-align: justify"}
 
 ### Desigualdad de Burkholder-Davis-Gundy
@@ -1136,7 +1233,7 @@ Véase el capítulo 2, de [@applebaum2009levy], para las propiedades de martinga
 
 :::{style="text-align: justify"}
 
-En el caso de una martingala continua, la variación cuadrática $[M]_t$ coincide con su variación cuadrática predecible $\langle M\rangle_t$. Por tanto, en ese caso la desigualdad anterior puede escribirse como 
+En el caso de una martingala continua, la variación cuadrática $[M]_t$ coincide con su variación cuadrática predecible $\langle M\rangle _t$. Por tanto, en ese caso la desigualdad anterior puede escribirse como 
 
 $$
 \begin{aligned}

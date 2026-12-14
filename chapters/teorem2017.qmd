@@ -1346,7 +1346,7 @@ Para el primer término de @eq-auxiliar004 notemos que $|h(Y_j^*)|^2$ es $\mathc
 
 $$
 \begin{aligned}
-\mathbb{E} & \Bigg[\Bigg(\sum_{j=0}^{M-1}\mathbb{E\Big[||h(Y_j^*)|^2\xi_j|^2|\mathcal{F}_{t_j}\Big]}\Bigg)^{p/2}\Bigg]\\ 
+\mathbb{E} & \Bigg[\Bigg(\sum_{j=0}^{M-1}\mathbb{E}\Big[||h(Y_j^*)|^2\xi_j|^2|\mathcal{F}_{t_j}\Big]\Bigg)^{p/2}\Bigg]\\ 
 & = \mathbb{E}\Bigg[\Bigg(\sum_{j=0}^{M-1}|h(Y_j^*)|^4\mathbb{E}[|\xi_j|^2]\Bigg)^{p/2}\Bigg]\\
 & \leq \mathbb{E}\Bigg[\Bigg(c_{\lambda}\Delta t\sum_{j=0}^{M-1}|h(Y_j^*)|^4\Bigg)^{p/2}\Bigg]\\ 
 & = c_{\lambda}^{p/2}\Delta t^{p/2}\mathbb{E}\Bigg[\Bigg(\sum_{j=0}^{M-1}|h(Y_j^*)|^4\Bigg)^{p/2}\Bigg].
@@ -1391,7 +1391,7 @@ $$ {#eq-auxiliar007}
 
 donde $\mathcal{A}_1:=2^{p-1}(T^{p-1}\lambda^p+C_p(c_{\lambda}^{p/2}T^{p/2-1}+c_{p,\lambda}))$.
 
-Será necesario mencionar que en los próximos términos correspondientes al incremento de Poisson compensado, para no introducir nomenclatura de más, se estarán usando las mismas constantes $C_p$, $c_{\lambda}$, $c_{p,\lambda}$, sin embargo dichas constantes no representarán el mismo valor e iran cambiando dependiendo el contexto de cada cota optenida. 
+Será necesario mencionar que en los próximos términos correspondientes al incremento de Poisson compensado, para no introducir nomenclatura de más, se estarán usando las mismas constantes $C_p$, $c_{\lambda}$, $c_{p,\lambda}$, sin embargo dichas constantes no representarán el mismo valor e irán cambiando dependiendo el contexto de cada cota obtenida. 
 
 Para acotar $\mathbb{E}\big[|h(Y_j^*)|^{2p}\big]$ usaremos las mismas tecnicas que para el cuarto término de @eq-6.42. Realizando manipulación algebraica, propiedades del valor esperado y combinando la @eq-6.19 junto con la @eq-6.25 se tiene lo siguiente
 
@@ -1798,7 +1798,7 @@ $$
 \end{aligned}
 $$ {#eq-6.76}
 
-Sustituyendo esto en @eq-6.75
+Sustituyendo esto en la @eq-6.75
 
 $$
  \begin{aligned}
@@ -2057,7 +2057,7 @@ $$
   \end{aligned}
 $$
 
-donde $\widetilde{C}:=\max\{C',C''\}$.
+donde $\widetilde{C}:=C'+C''$.
 
 Notemos que las constantes $C$ y $\widetilde{C}$ son positivas y dependen únicamente de $(p,T,\lambda,\theta,L_{\lambda},K_{\lambda},f_{\lambda}(0),g(0),h(0))$ e independiente de $\Delta t$ y $N_T$. Con esto, hemos logrado obtener las siguientes cotas
 

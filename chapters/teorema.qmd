@@ -218,7 +218,7 @@ $$ {#eq-4.010}
 Trabajaremos término por término. Primero notemos que la siguiente integral es de Lebesgue:
 
 $$
-    \int_0^s f(z_0)du = b(z_0) \int_0^s du = f(z_0)\cdot s
+    \int_0^s f(z_0)du = f(z_0) \int_0^s du = f(z_0)\cdot s
 $$
 
 Por lo tanto, tomando supremo sobre $s\in[0,t]$, obtenemos
@@ -657,7 +657,7 @@ $$
     \|Z(s)-Z_n(s)\|_2\leq \|Z(s)-Z_m(s)\|_2+\|Z_m(s)-Z_n(s)\|_2.
 $$
 
-Tomando límite cuando $m\rightarrow\infty$ en ambos lados y utilizando lla convergencia en $L^2$ dada por la @eq-4.030, el primer término del lado derecho se anula. Además, dado que ya demostramos que la serie de cotas converge, el segundo término está acotado por la cola de la serie: 
+Tomando límite cuando $m\rightarrow\infty$ en ambos lados y utilizando la convergencia en $L^2$ dada por la @eq-4.030, el primer término del lado derecho se anula. Además, dado que ya demostramos que la serie de cotas converge, el segundo término está acotado por la cola de la serie: 
 
 $$
     \lim\limits_{m\rightarrow\infty} \|Z_m(s)-Z_n(s)\|_2\leq \lim\limits_{m\rightarrow\infty}\sum\limits_{r=n+1}^m\frac{C_2(t)^{r/2}K_3^{r/2}}{(r!)^{1/2}}=\sum\limits_{r=n+1}^{\infty}\frac{C_2(t)^{r/2}K_3^{r/2}}{(r!)^{1/2}}.
@@ -808,7 +808,7 @@ Finalmente de manera análoga, para el término de saltos se aplica la isometrí
 $$
 \begin{aligned}
 \mathbb{E} & \left[\left|\int_0^t \big[h(Z(s-)) - h(Z_{n-1}(s-))\big]\,d\widetilde{N}(s)\right|^2\right]\\
-& \leq \int_0^t \mathbb{E}\left[\big|h(Z(s-)) - h(Z_{n-1}(s-))\big|^2\right]\,ds.
+& \leq \int_0^t \lambda\mathbb{E}\left[\big|h(Z(s-)) - h(Z_{n-1}(s-))\big|^2\right]\,ds.
 \end{aligned}
 $$ {#eq-4.044}
 
