@@ -940,7 +940,7 @@ $$ {#eq-6.40}
 Considerando la propiedad
 
 $$
-  \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}\Bigg(\sum\limits_{j=0}^{n-1}|Y_j|^{2p}\Bigg)\Bigg]=\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}].
+  \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}\Bigg(\sum\limits_{j=0}^{n-1}|Y_j|^{2p}\Bigg)\Bigg]=\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big].
 $$ {#eq-6.41}
 
 Definimos la notación
@@ -969,7 +969,7 @@ $$ {#eq-6.42}
 Para el tercer término de la @eq-6.42, aplicamos la @eq-6.41 obteniendo 
 
 $$
-  \mathbb{E} \Bigg[\sup\limits_{0\leq n\leq M}\sum\limits_{j=0}^{n-1}(|Y_j|^{2p})\Bigg]= \sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}].
+  \mathbb{E} \Bigg[\sup\limits_{0\leq n\leq M}\sum\limits_{j=0}^{n-1}(|Y_j|^{2p})\Bigg]= \sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big].
 $$
 
 Por construcción tenemos que $n\Delta t\leq T$, entonces
@@ -997,7 +997,7 @@ $$
 \begin{aligned}
   \mathbb{E}\Big[|Y_0|^{2p}\Big] & + (4L_{\lambda}T)^p\\ 
    & \qquad+ n^{p-1}(4 L_{\lambda}\Delta t)^p\mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}\sum\limits_{j=0}^{n-1}(|Y_j|^{2p})\Bigg]\\ 
-  & \qquad\qquad\leq C+C\Delta t \sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}].
+  & \qquad\qquad\leq C+C\Delta t \sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big].
 \end{aligned} 
 $$ {#eq-6.44}
 
@@ -1017,7 +1017,8 @@ Por construcción del método $\text{CSS}\theta$ se afirma que  $Y_n^*$ es $\mat
 
 $$
   \begin{aligned}
-       M^{p-1} \sum\limits_{j=0}^{M-1}\mathbb{E} & [|g(Y_j^*)|^{2p}\cdot |\Delta W_j|^{2p}] \\ 
+       \mathbb{E} & \Bigg[\sup\limits_{0\leq n\leq M}\Bigg|\sum\limits_{j=0}^{n-1}|g(Y_j^*)\Delta W_j|^2\Bigg|^p\Bigg]\\
+       & \leq M^{p-1} \sum\limits_{j=0}^{M-1}\mathbb{E} [|g(Y_j^*)|^{2p}\cdot |\Delta W_j|^{2p}] \\ 
        & = M^{p-1}\sum\limits_{j=0}^{M-1}\mathbb{E}[|g(Y_j^*)|^{2p}]\cdot\mathbb{E}[|\Delta W_j|^{2p}]
   \end{aligned}
 $$ {#eq-6.45}
@@ -1177,7 +1178,8 @@ Ahora es posible acotar @eq-6.45 de la forma
 
 $$
   \begin{aligned}
-  M^{p-1}\sum\limits_{j=0}^{M-1}&\mathbb{E}[|g(Y_j^*)|^{2p}]\cdot \mathbb{E}[|\Delta W_j|^{2p}]\\ 
+  \mathbb{E} & \Bigg[\sup\limits_{0\leq n\leq M}\Bigg|\sum\limits_{j=0}^{n-1}|g(Y_j^*)\Delta W_j|^2\Bigg|^p\Bigg]\\
+  & \leq M^{p-1}\sum\limits_{j=0}^{M-1}\mathbb{E}[|g(Y_j^*)|^{2p}]\cdot \mathbb{E}[|\Delta W_j|^{2p}]\\ 
   & = M^{p-1}\sum\limits_{j=0}^{M-1}\mathbb{E}[|g(Y_j^*)|^{2p}] c_p\Delta t^p.
   \end{aligned}
 $$ {#eq-6.50}
@@ -1192,7 +1194,8 @@ Esto implica que $\mathbb{E}[|g(Y_j^*)|^{2p}]\leq L_{\lambda}^p\mathbb{E}\Big[(1
 
 $$
   \begin{aligned}
-    M^{p-1}\sum\limits_{j=0}^{M-1}&\mathbb{E}[|g(Y_j^*)|^{2p}]\mathbb{E}[|\Delta W_j|^{2p}]\\ 
+    \mathbb{E} & \Bigg[\sup\limits_{0\leq n\leq M}\Bigg|\sum\limits_{j=0}^{n-1}|g(Y_j^*)\Delta W_j|^2\Bigg|^p\Bigg]\\ 
+    & \leq M^{p-1}\sum\limits_{j=0}^{M-1}\mathbb{E}[|g(Y_j^*)|^{2p}]\mathbb{E}[|\Delta W_j|^{2p}]\\ 
     & \quad  = M^{p-1}\Delta t^{p-1}\sum\limits_{j=0}^{M-1}\mathbb{E}[|g(Y_j^*)|^{2p}] c_p\Delta t^p\\ 
     & \quad\leq M^{p-1}\sum\limits_{j=0}^{M-1} L_{\lambda}^pc_p\Delta t^p\mathbb{E}\Big[(1+|Y_j^*|^2)^p\Big]\\ 
     & \quad= M^{p-1}L_{\lambda}^pc_p\Delta t^p\sum\limits_{j=0}^{M-1}\mathbb{E}\Big[(1+|Y_j^*|^2)^p\Big].
@@ -1215,7 +1218,8 @@ Por tanto, de la @eq-6.51,
 
 $$
   \begin{aligned}
-    M^{p-1}\sum\limits_{j=0}^{M-1} & \mathbb{E}[|g(Y_j^*)|^{2p}] \mathbb{E}[|\Delta W_j|^{2p}]\\ 
+  \mathbb{E} & \Bigg[\sup\limits_{0\leq n\leq M}\Bigg|\sum\limits_{j=0}^{n-1}|g(Y_j^*)\Delta W_j|^2\Bigg|^p\Bigg]\\
+    & \leq M^{p-1}\sum\limits_{j=0}^{M-1}\mathbb{E}[|g(Y_j^*)|^{2p}] \mathbb{E}[|\Delta W_j|^{2p}]\\ 
     & \leq 2^p M^{p-1}L_{\lambda}^pc_p\Delta t^p\sum\limits_{j=0}^{M-1}\mathbb{E}\Big[(1+|Y_j^*|^2)^p\Big]\\ 
     & \leq 2^p T^{p-1}L_{\lambda}^pc_p\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\Big[(1+|Y_j|^2)^p\Big].
   \end{aligned}
@@ -1237,7 +1241,8 @@ Retomando @eq-6.52 se tiene
 
 $$
   \begin{aligned}
-    M^{p-1}\sum\limits_{j=0}^{M-1} & \mathbb{E}[|g(Y_j^*)|^{2p}]\mathbb{E}[|\Delta W_j|^{2p}]\\ 
+  \mathbb{E} & \Bigg[\sup\limits_{0\leq n\leq M}\Bigg|\sum\limits_{j=0}^{n-1}|g(Y_j^*)\Delta W_j|^2\Bigg|^p\Bigg]\\
+    & \leq M^{p-1}\sum\limits_{j=0}^{M-1}\mathbb{E}[|g(Y_j^*)|^{2p}]\mathbb{E}[|\Delta W_j|^{2p}]\\ 
     & \leq 2^p T^{p-1}L_{\lambda}^pc_p\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\Big[(1+|Y_j|^2)^p\Big]\\ 
     & \leq 2^p T^{p-1}L_{\lambda}^pc_p\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[2^{p-1}(1+|Y_j|^{2p})]\\ 
     & \leq 2^{2p-1}T^{p-1}L_{\lambda}^pc_p\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[1+|Y_j|^{2p}].
@@ -1248,9 +1253,9 @@ Notemos que
 
 $$
   \begin{aligned}
-    \sum\limits_{j=0}^{M-1}\mathbb{E}[1+|Y_j|^{2p}]& = \sum\limits_{j=0}^{M-1} \mathbb{E}[1]+\mathbb{E}[|Y_j|^{2p}]\\ 
-    & = \sum\limits_{j=0}^{M-1} 1+\sum\limits_{j=0}^{M-1} \mathbb{E}[|Y_j|^{2p}]\\ 
-    & = M+\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}].
+    \sum\limits_{j=0}^{M-1}\mathbb{E}[1+|Y_j|^{2p}]& = \sum\limits_{j=0}^{M-1} \mathbb{E}[1]+\mathbb{E}\big[|Y_j|^{2p}\big]\\ 
+    & = \sum\limits_{j=0}^{M-1} 1+\sum\limits_{j=0}^{M-1} \mathbb{E}\big[|Y_j|^{2p}\big]\\ 
+    & = M+\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big].
   \end{aligned}
 $$ 
 
@@ -1258,9 +1263,10 @@ De aquí, @eq-6.53 queda de la forma
 
 $$
   \begin{aligned}
-    M^{p-1}\sum\limits_{j=0}^{M-1} & \mathbb{E}[|g(Y_j^*)|^{2p}]\mathbb{E}[|\Delta W_j|^{2p}]\\ 
+  \mathbb{E} & \Bigg[\sup\limits_{0\leq n\leq M}\Bigg|\sum\limits_{j=0}^{n-1}|g(Y_j^*)\Delta W_j|^2\Bigg|^p\Bigg]\\
+    & \leq M^{p-1}\sum\limits_{j=0}^{M-1} \mathbb{E}[|g(Y_j^*)|^{2p}]\mathbb{E}[|\Delta W_j|^{2p}]\\ 
     & \leq 2^{2p-1}T^{p-1}L_{\lambda}^pc_p\Delta t \sum\limits_{j=0}^{M-1}\mathbb{E}[1+|Y_j|^{2p}]\\ 
-    & = 2^{2p-1}T^{p-1}L_{\lambda}^pc_p\Delta t \Bigg(M+\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}]\Bigg). 
+    & = 2^{2p-1}T^{p-1}L_{\lambda}^pc_p\Delta t \Bigg(M+\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]\Bigg). 
   \end{aligned}
 $$ {#eq-6.54}
 
@@ -1274,9 +1280,10 @@ Definiendo a las constante $c_3:=2^{2p-1}T^p L_{\lambda}^pc_p$ y $c_4:= 2^{2p-1}
 
 $$
   \begin{aligned}
-    M^{p-1}\sum\limits_{j=0}^{n-1}\mathbb{E}&\Bigg[\sup\limits_{0\leq n\leq M}(|g(Y_j^*)\Delta W_j|^{2p})\Bigg]\\ 
-    & \leq 2^{2p-1}T^{p-1}L_{\lambda}^pc_p\Delta t \Bigg(M+\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}]\Bigg)\\ 
-    & \leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}].
+  \mathbb{E} & \Bigg[\sup\limits_{0\leq n\leq M}\Bigg|\sum\limits_{j=0}^{n-1}|g(Y_j^*)\Delta W_j|^2\Bigg|^p\Bigg]\\
+    & \leq M^{p-1}\sum\limits_{j=0}^{n-1}\mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}(|g(Y_j^*)\Delta W_j|^{2p})\Bigg]\\ 
+    & \leq 2^{2p-1}T^{p-1}L_{\lambda}^pc_p\Delta t \Bigg(M+\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]\Bigg)\\ 
+    & \leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big].
   \end{aligned}
 $$ {#eq-6.55}
 
@@ -1563,147 +1570,178 @@ $$
   \end{aligned}
 $$
 
-Por lo tanto, $M_n$ es una martingala.
+Por lo tanto, $M_n$ es una martingala respecto a $\mathcal{F}_{t_n}$.
 
-Notemos que
-
-$$
-  \Delta M_j = M_{j+1}-M_j=Y_jg(Y_j^*)\Delta W_j. 
-$$
-
-Con esto, tenemos
+Con esto demostrado, nos permite  aplicar el @thm-BDG, donde su variación cuadrática viene dada por 
 
 $$
-   \begin{aligned}
-    \mathbb{E}[|\Delta M_j|^2|\mathcal{F}_{t_j}] & = \mathbb{E}[|Y_jg(Y_j^*)|^2|\Delta W_j|^2|\mathcal{F}_{t_j}]\\ 
-    & = |Y_jg(Y_j^*)|^2\mathbb{E}[\Delta W_j^2]\\ 
-    & = |Y_j|^2|g(Y_j^*)|^2\Delta t.
-   \end{aligned}
+[M]_n=\sum_{j=0}^{n-1}|Y_j|^2|g(Y_j^*)|^2|\Delta W_j|^2.
 $$
 
-Por tanto, usando el @thm-BDG, el cual, afirma que existe una constante $C_p\geq 0$ que depende únicamente de $p$, que cumple
+El @thm-BDG afirma la existencia de una constante $C_p>0$ tal que satisface la siguiente igualdad, además se hace uso la @lem-desgsumas
 
 $$
   \begin{aligned}
     \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M} & \Bigg|\sum\limits_{j=0}^{n-1}Y_jg(Y_j^*)\Delta W_j\Bigg|^p\Bigg]\\ 
-    & \leq C_p \mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1}|Y_j|^2|g(Y_j^*)|^2\Delta t\Bigg]^{p/2}\\ 
-    & = C_p\Delta t^{p/2}\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1}|Y_j|^2|g(Y_j^*)|^2\Bigg]^{p/2}.
+    & \leq C_p \mathbb{E}\Bigg[\left(\sum\limits_{j=0}^{M-1}|Y_j|^2|g(Y_j^*)|^2|\Delta W_j|^2\right)^{p/2}\Bigg]\\ 
+    & \leq C_pM^{p/2-1}\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1}|Y_j|^p|g(Y_j^*)|^p|\Delta W_j|^p\Bigg]\\
+    & =  C_pM^{p/2-1}\sum\limits_{j=0}^{M-1}\mathbb{E}\Big[|Y_j|^p|g(Y_j^*)|^p|\Delta W_j|^p\Big].
   \end{aligned}
 $$ {#eq-6.66}
 
-Usando el @thm-holder, para nuestro caso, contemplamos a $a_j=|Y_j|^2|g(Y_j^*)|^2$ y a $k=p/2$, de aquí
+Por la independencia de $\Delta W_j$ con respecto a $\mathcal{F}_{t_j}$, entonces 
 
 $$
-  \begin{aligned}
-    \Bigg(\sum\limits_{j=0}^{M-1} & |Y_j|^2|g(Y_j^*)|^2\Bigg)^{p/2}\\ 
-    & \leq M^{p/2-1}\sum\limits_{j=0}^{M-1}(|Y_j|^2|g(Y_j^*)|^2)^{p/2}\\ 
-    & = M^{p/2-1}\sum\limits_{j=0}^{M-1} |Y_j|^p(|g(Y_j^*)|^2)^{p/2}.
-  \end{aligned} 
+\begin{aligned}
+    \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M} & \Bigg|\sum\limits_{j=0}^{n-1}Y_jg(Y_j^*)\Delta W_j\Bigg|^p\Bigg]\\ 
+    & \leq C_pM^{p/2-1}\sum\limits_{j=0}^{M-1}\mathbb{E}\Big[|Y_j|^p|g(Y_j^*)|^p\Big]\mathbb{E}\Big[|\Delta W_j|^p\Big].
+  \end{aligned}
+$$
+
+Previamente, encontramos que $\mathbb{E}\big[|\Delta W_j|^p\big]\leq c_p\Delta^{p/2}$, de aquí 
+
+$$
+\begin{aligned}
+    \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M} & \Bigg|\sum\limits_{j=0}^{n-1}Y_jg(Y_j^*)\Delta W_j\Bigg|^p\Bigg]\\ 
+    & \leq C_pc_pM^{p/2-1}\Delta t^{p/2}\sum\limits_{j=0}^{M-1}\mathbb{E}\Big[|Y_j|^p|g(Y_j^*)|^p\Big]\\
+    & \leq C_pc_pT^{p/2-1}\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\Big[|Y_j|^p|g(Y_j^*)|^p\Big].
+  \end{aligned}
 $$ {#eq-6.67}
 
-Por la @eq-6.19, tenemos que $|g(Y_j^*)|^2\leq L_{\lambda}(1+|Y_j^*|^2)$, esto implica que $(|g(Y_j^*)|^2)^{p/2}\leq L_{\lambda}^{p/2}(1+|Y_j^*|^2)^{p/2}$, de esta forma, la @eq-6.67 queda acotada mediante
+Usando la @eq-6.19 y @eq-6.25 se puede llegar a la siguiente cota  
 
 $$
-  \begin{aligned}
-    \Bigg(\sum\limits_{j=0}^{M-1} & |Y_j|^2|g(Y_j^*)|^2\Bigg)^{p/2}\\ 
-    & \leq M^{p/2-1}\sum\limits_{j=0}^{M-1} |Y_j|^p(|g(Y_j^*)|^2)^{p/2}\\ 
-    & \leq M^{p/2-1}\sum\limits_{j=0}^{M-1} |Y_j|^p(L_{\lambda}(1+|Y_j^*|^2))^{p/2}\\ 
-    & = M^{p/2-1}L_{\lambda}^{p/2}\sum\limits_{j=0}^{M-1} |Y_j|^p(1+|Y_j^*|^2)^{p/2}.
-  \end{aligned}  
+\begin{aligned}
+|g(Y_j^*)|^p & \leq L_{\lambda}^{p/2}(1+|Y_j^*|^2)^{p/2}\\ 
+& \leq 2^{p/2}L_{\lambda}^{p/2}(1+|Y_j|^2)^{p/2}\\ 
+& \leq 2^{p-1}L_{\lambda}^{p/2}(1+|Y_j|^{2p}).
+\end{aligned}
 $$
 
-Sustituyendo este resultado en @eq-6.66, además recordando que $\Delta tM\leq T$, se tiene
+Multiplicando por $|Y_j|^p$
 
 $$
-  \begin{aligned}
-    \mathbb{E} & \Bigg[\sup\limits_{0\leq n\leq M} \Bigg|\sum\limits_{j=0}^{n-1}Y_jg(Y_j^*)\Delta W_j\Bigg|^p\Bigg]\\ 
-    & \leq C_p\Delta t^{p/2}\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1}|Y_j|^2|g(Y_j^*)|^2\Bigg]^{p/2}\\ 
-    & \leq C_p\Delta t^{p/2}\mathbb{E}\Bigg[M^{p/2-1}L_{\lambda}^{p/2}\sum\limits_{j=0}^{M-1} |Y_j|^p(1+|Y_j^*|^2)^{p/2}\Bigg]\\
-    & = C_p\Delta t^{p/2}M^{p/2-1}L_{\lambda}^{p/2}\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1} |Y_j|^p(1+|Y_j^*|^2)^{p/2}\Bigg] \\ 
-    & = C_p\Delta t^{p/2-1}M^{p/2-1}\Delta tL_{\lambda}^{p/2}\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1} |Y_j|^p(1+|Y_j^*|^2)^{p/2}\Bigg]\\ 
-    & \leq C_pT^{p/2-1}\Delta tL_{\lambda}^{p/2}\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1} |Y_j|^p(1+|Y_j^*|^2)^{p/2}\Bigg].
+\begin{aligned}
+|Y_j|^p|g(Y_j^*)|^p & \leq 2^{p-1}L_{\lambda}^{p/2}|Y_j|^p(1+|Y_j|^{2p})\\
+& \leq 2^{p-1}L_{\lambda}^{p/2}(|Y_j|^p+|Y_j|^{2p}).
+\end{aligned}
+$$
+
+Sustituyendo en @eq-6.67 y usando el hecho que $|Y_j|^p\leq 1+|Y_j|^{2p}$
+
+$$
+\begin{aligned}
+    \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M} & \Bigg|\sum\limits_{j=0}^{n-1}Y_jg(Y_j^*)\Delta W_j\Bigg|^p\Bigg]\\ 
+    & \leq C_pc_pT^{p/2-1}\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\Big[|Y_j|^p|g(Y_j^*)|^p\Big]\\
+    & \leq C_pc_pT^{p/2-1}\Delta t\sum\limits_{j=0}^{M-1}2^{p-1}L_{\lambda}^{p/2}\mathbb{E}\Big[(|Y_j|^p+|Y_j|^{2p})\Big]\\ 
+    & \leq 2^{p}C_pc_pT^{p/2-1}L_{\lambda}^{p/2}\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\Big[1+|Y_j|^{2p}\Big]\\ 
+    & \leq 2^{p}C_pc_pT^{p/2}L_{\lambda}^{p/2}\\ 
+    & \qquad\quad\quad + 2^{p}C_pc_pT^{p/2-1}L_{\lambda}^{p/2}\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]
   \end{aligned}
 $$ {#eq-6.68}
 
-Vamos a trabajar con cada término $|Y_j|^p(1+|Y_j^*|^2)^{p/2}$ para $0\leq j\leq M-1$. Usando las siguientes desigualdades para $a,b\geq 0$ y $p\geq 1$
-
-$$
-  ab\leq \frac{a^2+b^2}{2} \quad \text{y}\quad (a+b)^p\leq 2^{p-1}(a^p+b^p).
-$$
-
-Tomando en cuenta la @eq-6.25, tenemos
-
-$$
-  \begin{aligned}
-    |Y_j|^p(1+|Y_j^*|^2)^{p/2} & \leq \frac{|Y_j|^{2p}+(1+|Y_j^*|^2)^p}{2}\\ 
-    & \leq\frac{|Y_j|^{2p}+2^{p-1}(1+|Y_j^*|^{2p})}{2}\\ 
-    & \leq \frac{|Y_j|^{2p}+2^{p-1}(1+(\beta|Y_n|^2+\alpha|)^p)}{2}\\ 
-    & \leq \frac{|Y_j|^{2p}+2^{p-1}(1+2^{p-1}(\beta^p|Y_n|^{2p}+\alpha^p))}{2}\\ 
-    & \leq \frac{|Y_j|^{2p}+2^{p-1}(2^{p-1}+2^{p-1}(\beta^p|Y_n|^{2p}+\alpha^p))}{2}\\ 
-    & = \frac{|Y_j|^{2p}+2^{p-1}2^{p-1}(1+\beta^p|Y_n|^{2p}+\alpha^p)}{2}\\ 
-    & = \frac{|Y_j|^{2p}+2^{2(p-1)}+2^{2(p-1)}\beta^p|Y_n|^{2p}+2^{2(p-1)}\alpha^p}{2}\\ 
-    & = \frac{|Y_j|^{2p}(1+2^{2(p-1)})+2^{2(p-1)}(1+\alpha^p)}{2}.
-  \end{aligned}
-$$
-
-Sustituyendo esto en @eq-6.68, se tiene
+Definiendo a $c_5:=2^{p}C_pc_pT^{p/2}L_{\lambda}^{p/2}$ y $c_6:=2^{p}C_pc_pT^{p/2-1}L_{\lambda}^{p/2}$, tomando a $C=\max\{c_1,c_2,c_3,c_4,c_5,c_6\}$, entonces es posible acotar la ecuación anterior, la @eq-6.68 de la forma
 
 $$
   \begin{aligned}
     \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M} & \Bigg|\sum\limits_{j=0}^{n-1}Y_jg(Y_j^*)\Delta W_j\Bigg|^p\Bigg]\\ 
-    & \leq C_pT^{p/2-1}\Delta tL_{\lambda}^{p/2}\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1} |Y_j|^p(1+|Y_j^*|^2)^{p/2}\Bigg]\\
-    & \leq C_pT^{p/2-1}\Delta tL_{\lambda}^{p/2}\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1}\frac{|Y_j|^{2p}(1+2^{2(p-1)})}{2}\\ 
-    & \qquad \qquad\qquad\qquad\qquad\quad +\frac{2^{2(p-1)}(1+\alpha^p)}{2}\Bigg]\\ 
-    & =C_p\frac{T^{p/2-1}}{2}\Delta tL_{\lambda}^{p/2}\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1}|Y_j|^{2p}(1+2^{2(p-1)})\\ 
-    & \qquad \qquad\qquad\qquad\qquad\quad+2^{2(p-1)}(1+\alpha^p)\Bigg]\\ 
-    & = C_p\frac{T^{p/2-1}}{2}\Delta tL_{\lambda}^{p/2}(1+2^{2(p-1)})\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1}|Y_j|^{2p}\Bigg]\\ 
-    & \quad + C_p\frac{T^{p/2-1}}{2}\Delta tL_{\lambda}^{p/2}\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1}2^{2(p-1)}(1+\alpha^p)\Bigg]\\
-    & = C_p\frac{T^{p/2-1}}{2}\Delta tL_{\lambda}^{p/2}(1+2^{2(p-1)})\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1}|Y_j|^{2p}\Bigg]\\ 
-    & \quad + C_p\frac{T^{p/2-1}}{2}\Delta tL_{\lambda}^{p/2}2^{2(p-1)}(1+\alpha^p)M\\ 
-    & \leq C_p\frac{T^{p/2-1}}{2}\Delta tL_{\lambda}^{p/2}(1+2^{2(p-1)})\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1}|Y_j|^{2p}\Bigg]\\ 
-    & \quad + C_p\frac{T^{p/2}}{2}L_{\lambda}^{p/2}2^{2(p-1)}(1+\alpha^p).
-  \end{aligned}
-$$ {#eq-6.69}
-
-Definimos de manera similar a $c_5=C_p\frac{T^{p/2-1}}{2}L_{\lambda}^{p/2}(1+2^{2(p-1)})$, ademas, considerando las cotas dadas por la eq-6.43 se tiene
-
-$$
-C_p\frac{T^{p/2}}{2}L_{\lambda}^{p/2}2^{2(p-1)}(1+\alpha^p)\leq C_p\frac{T^{p/2}}{2}L_{\lambda}^{p/2}2^{2(p-1)}(1+\widetilde{\alpha}^p)
-$$
-
-Se define a 
-
-$$
-c_6:= C_p\frac{T^{p/2}}{2}L_{\lambda}^{p/2}2^{2(p-1)}(1+\widetilde{\alpha}^p),
-$$
-
-de aquí tomando a $C=\max\{c_1,c_2,c_3,c_4,c_5,c_6\}$, entonces es posible acotar la ecuación anterior, la @eq-6.69 de la forma
-
-$$
-  \begin{aligned}
-    \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M} & \Bigg|\sum\limits_{j=0}^{n-1}Y_jg(Y_j^*)\Delta W_j\Bigg|^p\Bigg]\\ 
-    & \leq C_p\frac{T^{p/2-1}}{2}\Delta tL_{\lambda}^{p/2}(1+2^{2(p-1)})\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1}|Y_j|^{2p}\Bigg]\\ 
-    & \quad + C_p\frac{T^{p/2}}{2}L_{\lambda}^{p/2}2^{2(p-1)}(1+\widetilde{\alpha}^p)\\ 
-    & \leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}].
+    & \leq  2^{p}C_pc_pT^{p/2}L_{\lambda}^{p/2}\\ 
+    & \qquad\quad\quad + 2^{p}C_pc_pT^{p/2-1}L_{\lambda}^{p/2}\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]\\ 
+    & \leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]
   \end{aligned}
 $$ {#eq-6.70}
 
-Siguiendo con el séptimo término de la @eq-6.42, se utilizan las mismas técnicas para acotar. Definimos el proceso
+Para el séptimo término de la @eq-6.42, se utilizan argumentos similares para afirmar que el proceso 
 
 $$
-  S_n:=\sum\limits_{j=0}^{n-1}Y_jh(Y_j^*)\Delta \widetilde{N}_j.
+  S_n:=\sum\limits_{j=0}^{n-1}Y_jh(Y_j^*)\Delta \widetilde{N}_j,
+$$ 
+
+es una martingala discreta con respecto a $\mathcal{F}_{t_n}$. Lo que nos permite hacer uso de la desigualdad maximal de Burkholder-Rosenthal (agregar aquí). Para ello, calculamos la variación cuadrática predecible, mediante 
+
+$$
+\begin{aligned}
+\langle S \rangle _M & = \sum_{j = 0}^{M-1}\mathbb{E}\big[|Y_jh(Y_j^*)\Delta\widetilde{N}_j|^2|\mathcal{F}_{t_j}\big]\\
+& = \sum_{j=0}^{M-1}|Y_jh(Y_j^*)|\mathbb{E}\big[|\Delta\widetilde{N}_j|^2|\mathcal{F}_{t_j}\big]\\ 
+& = \lambda\Delta t\sum_{j=0}^{M-1}|Y_jh(Y_j^*)|^2.
+\end{aligned}
+$$
+
+Recordemos que el proceso de Poisson compensado es independiente de $\mathcal{F}_{t_j}$, por lo que se sigue el resultado anterior. Así, por la Burkholder-Rossenthal (agregar aquí), existe una constante $C_p'>0$ tal que 
+
+$$
+\begin{aligned}
+\mathbb{E} & \Bigg[\sup_{0\leq n\leq M}\Bigg|\sum_{j=0}^{n-1}Y_jh(Y_j^*)\Delta\widetilde{N}_j\Bigg|^p\Bigg]\\ 
+& \leq C_p'\Bigg(\mathbb{E}\Bigg[\left(\langle S \rangle _ M\right)^{p/2}\Bigg]+\sum_{j=0}^{M-1}\Bigg[|Y_jh(Y_j^*)\Delta\widetilde{N}_j|^p\Bigg]\Bigg)\\ 
+& = C_p'\Bigg(\lambda^{p/2}\Delta t^{p/2}\mathbb{E}\Bigg[\left(\sum_{j=0}^{M-1}|Y_jh(Y_j^*)|^2\right)^{p/2}\Bigg]\\ 
+& \qquad\quad+\sum_{j=0}^{M-1}\mathbb{E}\Big[|Y_jh(Y_j^*)\Delta\widetilde{N}_j|^p\Big]\Bigg).
+\end{aligned}
 $$ {#eq-6.71}
 
-Dado que la función $h$ posee las mismas propiedades que la función $g$, siguiendo el mismo procedimiento que se realizó con la @eq-6.57 es posible afirmar que $S_n$ es una martingala discreta. Usando el @thm-BDG para acotar el término
+Para el primer término resultante de la variación cuadrática, es pposible usar el @lem-desgsumas mediante 
 
 $$
-  \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}\Bigg|\sum\limits_{j=0}^{n-1}Y_jh(Y_j^*)\Delta\widetilde{N}_j\Bigg|^p\Bigg],
+\begin{aligned}
+\lambda^{p/2}\Delta t^{p/2}\mathbb{E} & \Bigg[\left(\sum_{j=0}^{M-1}|Y_jh(Y_j^*)|^2\right)^{p/2}\Bigg]\\ 
+& \leq \lambda^{p/2}\Delta t^{p/2} M^{p/2-1}\mathbb{E}\Bigg[\sum_{j=0}^{M-1}|Y_jh(Y_j^*)|^p\Bigg]\\ 
+& \leq \lambda^{p/2}T^{p/2-1}\Delta t\sum_{j=0}^{M-1}\mathbb{E}\Big[|Y_jh(Y_j^*)|^p\Big].
+\end{aligned}
 $$
 
-da la forma
+Para el segundo término, ya que $|Y_jh(Y_j^*)|$ es $\mathcal{F}_{t_j}$-medible, entonces es posible factorizarlo de la esperanza, obteniendo 
 
 $$
-  \mathbb{E} \Bigg[\sup\limits_{0\leq n\leq M}\Bigg|\sum\limits_{j=0}^{n-1}Y_jh(Y_j^*)\Delta\widetilde{N}_j\Bigg|^p\Bigg]\leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}].    
+\begin{aligned}
+\sum_{j=0}^{M-1}\mathbb{E}\Big[|Y_jh(Y_j^*)\Delta\widetilde{N}_j|^p\Big]=\sum_{j=0}^{M-1}\mathbb{E}\big[|Y_jh(Y_j^*)|^p\big]\mathbb{E}\Big[|\Delta\widetilde{N}_j|^p\Big]. 
+\end{aligned}
+$$
+
+Por la proposición de Momentos centrales (agregar aquí), tenemos que existe una constante $c_{p,\lambda}'$>0 tal que $\mathbb{E}\big[|\Delta\widetilde{N}_j|^p\big]\leq c_{p,\lambda}'\Delta t$. Por tanto 
+
+$$
+\begin{aligned}
+\sum_{j=0}^{M-1}\mathbb{E}\Big[|Y_jh(Y_j^*)\Delta\widetilde{N}_j|^p\Big] & =\sum_{j=0}^{M-1}\mathbb{E}\big[|Y_jh(Y_j^*)|^p\big]\mathbb{E}\Big[|\Delta\widetilde{N}_j|^p\Big]\\ 
+& \leq c_{p,\lambda}'\Delta t\sum_{j=0}^{M-1}\mathbb{E}\big[|Y_jh(Y_j^*)|^p\big].
+\end{aligned}
+$$
+
+Por lo tanto, la @eq-6.71 queda de la forma 
+
+$$
+\begin{aligned}
+\mathbb{E} & \Bigg[\sup_{0\leq n\leq M}\Bigg|\sum_{j=0}^{n-1}Y_jh(Y_j^*)\Delta\widetilde{N}_j\Bigg|^p\Bigg]\\ 
+& \leq C_p'\Bigg(\lambda^{p/2}\Delta t^{p/2}\mathbb{E}\Bigg[\left(\sum_{j=0}^{M-1}|Y_jh(Y_j^*)|^2\right)^{p/2}\Bigg]\\ 
+& \qquad\quad+\sum_{j=0}^{M-1}\mathbb{E}\Big[|Y_jh(Y_j^*)\Delta\widetilde{N}_j|^p\Big]\Bigg)\\
+& \leq C_p'\Bigg[\lambda^{p/2}T^{p/2-1}\Delta t\sum_{j=0}^{M-1}\mathbb{E}\big[|Y_jh(Y_j^*)|^p\big]\\ 
+& \qquad\qquad + c_{p,\lambda}'\Delta t\sum_{j=0}^{M-1}\mathbb{E}\big[|Y_jh(Y_j^*)|^p\big]\Bigg]\\ 
+& = \left(C_p'\lambda^{p/2}T^{p/2-1}+C_p'c_{p,\lambda}'\right)\Delta t\sum_{j=0}^{M-1}\mathbb{E}\big[|Y_jh(Y_j^*)|^p\big].
+\end{aligned}
+$$
+
+Usando la combinación entre la @eq-6.19 y @eq-6.25 es posible acotar el valor esperado de $|Y_jh(Y_j^*)|^p$ mediante el siguiente procedimiento 
+
+$$
+\begin{aligned}
+\mathbb{E}\big[|Y_jh(Y_j^*)|^p\big]& \leq \mathbb{E}\big[|Y_j|^pL_{\lambda}^{p/2}(1+|Y_j^*|^2)^{p/2}\big]\\ 
+& \leq L_{\lambda}^{p/2}\mathbb{E}\big[|Y_j|^p2^{p/2}(1+|Y_j|^2)^{p/2}\big]\\
+& \leq 2^{p/2}L_{\lambda}^{p/2}\mathbb{E}\big[|Y_j|^p2^{p/2-1}(1+|Y_j|^p)\big]\\
+& \leq 2^{p-1}L_{\lambda}^{p/2}\mathbb{E}\big[|Y_j|^p+|Y_j|^{2p}\big]\\ 
+& \leq 2^{p}L_{\lambda}^{p/2}\mathbb{E}\big[1+|Y_j|^{2p}\big].
+\end{aligned}
+$$
+
+Con esto 
+
+$$
+\begin{aligned}
+\mathbb{E} & \Bigg[\sup_{0\leq n\leq M}\Bigg|\sum_{j=0}^{n-1}Y_jh(Y_j^*)\Delta\widetilde{N}_j\Bigg|^p\Bigg]\\ 
+& \leq \left(2^pC_p'\lambda^{p/2}T^{p/2-1}L_{\lambda}^{p/2}+2^{p}C_p'c_{p,\lambda}'L_{\lambda}^{p/2}\right)\Delta t\sum_{j=0}^{M-1}\mathbb{E}\big[1+|Y_j|^{2p}\big]\\ 
+& = \left(2^pC_p'\lambda^{p/2}T^{p/2-1}L_{\lambda}^{p/2}+2^{p}C_p'c_{p,\lambda}'L_{\lambda}^{p/2}\right)\Delta t M \\ 
+& \qquad +\left(2^pC_p'\lambda^{p/2}T^{p/2-1}L_{\lambda}^{p/2}+2^{p}C_p'c_{p,\lambda}'L_{\lambda}^{p/2}\right)\Delta t\sum_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]\\ 
+& \leq \left(2^pC_p'\lambda^{p/2}T^{p/2}L_{\lambda}^{p/2}+2^{p}C_p'c_{p,\lambda}' T L_{\lambda}^{p/2}\right) \\ 
+& \qquad +\left(2^pC_p'\lambda^{p/2}T^{p/2-1}L_{\lambda}^{p/2}+2^{p}C_p'c_{p,\lambda}'L_{\lambda}^{p/2}\right)\Delta t\sum_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]\\ 
+& \leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]
+\end{aligned}
 $$ {#eq-6.72}
 
 Donde la constante $C$ depende de los términos $(p,T,L_{\lambda},\theta)$.
@@ -1714,247 +1752,175 @@ $$
   \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}\Bigg|\sum\limits_{j=0}^{n-1}Y_j^*g(Y_j^*)\Delta W_j\Bigg|^p\Bigg].
 $$ {#eq-6.73}
 
-Denotamos el proceso y observamos que
+Denotamos el proceso
 
 $$
-  Z_n:=\sum\limits_{j=0}^{n-1}Y_j^*g(Y_j^*)\Delta W_j
+  Z_n:=\sum\limits_{j=0}^{n-1}Y_j^*g(Y_j^*)\Delta W_j.
 $$
 
-es una martingala discreta. La prueba de medibilidad, integrabilidad y la propiedad de martingala se desglosa directamente de la misma forma en que se hizo para el término $M_n$ dado por la @eq-6.57. Por lo que se asume que $Z_n$ es una martingala.
+La prueba de medibilidad, integrabilidad y la propiedad de martingala se desglosa directamente de la misma forma en que se hizo para el término $M_n$ dado por la @eq-6.57. Por lo que se asume que $Z_n$ es una martingala discreta con respecto a $\mathcal{F}_{t_n}$.
 
-Calculamos la variación cuadrática
+Haremos uso del @thm-BDG, por lo que su variación cuadrática viene dada por 
+
+$$
+[Z]_n=\sum_{j=0}^{n-1}|Y_j^*|^2|g(Y_j^*)|^2|\Delta W_j|^2.
+$$
+
+Aplicando el @thm-BDG, podemos afirmar que existe una constante $C_p''>0$, la cual depende únicamente de $p$ de tal forma que la @eq-6.73 queda acotada mediante
 
 $$
   \begin{aligned}
-    \mathbb{E}[|Y_j^*g(Y_j^*)\Delta W_j|^2|\mathcal{F}_{t_j}] & = \mathbb{E}[|Y_j^*g(Y_j^*)|^2|\mathcal{F}_{t_j}]\mathbb{E}[|\Delta W_j|^2|\mathcal{F}_{t_j}]\\ 
-    & = |Y_j^*|^2|g(Y_j^*)|^2\mathbb{E}[\Delta W_j^2]\\ 
-    & = |Y_j^*|^2|g(Y_j^*)|^2\Delta t.
+  \mathbb{E}[\sup\limits_{0\leq n\leq M}|Z_n|^p] & \leq C_p''\mathbb{E}\Bigg[\Bigg(\sum\limits_{j=0}^{M-1}|Y_j^*|^2|g(Y_j^*)|^2|\Delta W_j|^2\Bigg)^{p/2}\Bigg]\\ 
+  & \leq C_p''M^{p/2-1}\mathbb{E}\Bigg[\sum_{j=0}^{M-1}|Y_j^*|^p|g(Y_j^*)|^p|\Delta W_j|^p\Bigg]\\ 
+  & =C_p''M^{p/2-1}\sum_{j=0}^{M-1}\mathbb{E}\big[|Y_j^*|^p|g(Y_j^*)|^p|\Delta W_j|^p\big]
   \end{aligned}
-$$
-
-Usando el @thm-BDG, podemos afirmar que existe una constante $C_p$, la cual depende únicamente de $p$ de tal forma que la @eq-6.73 queda acotada mediante
-
-$$
-  \mathbb{E}[\sup\limits_{0\leq n\leq M}|Z_n|^p]\leq C_p\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1}|Y_j^*|^2|g(Y_j^*)|^2\Delta t\Bigg]^{p/2}.
 $$ {#eq-6.74}
 
-Por la @eq-6.19 podemos afirmar que $|g(Y_j^*)|^p\leq L_{\lambda}^{p/2}(1+|Y_j^*|^2)^{p/2}$. De la ecuación @eq-6.74 al extraer $\Delta t$, aplicar el @thm-holder con $k=p/2$ y considerando la cota anterior derivada de la @eq-6.19 se tiene
+Dado que $\Delta W_j\sim\mathcal{N}(0,\Delta t)$, ya se demostró previamente que $\mathbb{E}[|\Delta W_j|^p]\leq c_p\Delta t^{p/2}$. Por lo tanto 
 
 $$
   \begin{aligned}
-    \mathbb{E} & [\sup\limits_{0\leq n\leq M}|Z_n|^p]\\ 
-    &\leq C_p\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1}|Y_j^*|^2|g(Y_j^*)|^2\Delta t\Bigg]^{p/2}\\ 
-    & = C_p\Delta t^{p/2}\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1}|Y_j^*||g(Y_j^*)|^2\Bigg]^{p/2}\\ 
-    & \leq C_p\Delta t^{p/2}\mathbb{E}\Bigg[M^{p/2-1}\sum\limits_{j=0}^{M-1}(|Y_j^*|^2|g(Y_j^*)|^2)^{p/2}\Bigg]\\ 
-    & = C_p\Delta t^{p/2}M^{p/2-1}\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1}(|Y_j^*|^2|g(Y_j^*)|^2)^{p/2}\Bigg]\\ 
-    & = C_p\Delta t^{p/2}M^{p/2-1}\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1}|Y_j^*|^p|g(Y_j^*)|^p\Bigg]\\ 
-    & \leq C_p\Delta t^{p/2}M^{p/2-1}\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1}|Y_j^*|^pL_{\lambda}^{p/2}(1+|Y_j^*|^2)^{p/2}\Bigg]\\
-    & = C_p\Delta t^{p/2}M^{p/2-1}L_{\lambda}^{p/2}\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1}|Y_j^*|^p(1+|Y_j^*|^2)^{p/2}\Bigg].\\
+  \mathbb{E}[\sup\limits_{0\leq n\leq M}|Z_n|^p] & \leq C_p''M^{p/2-1}\sum_{j=0}^{M-1}\mathbb{E}\big[|Y_j^*|^p|g(Y_j^*)|^p|\Delta W_j|^p\big]\\ 
+  & \leq C_p''c_p M^{p/2-1}\Delta t^{p/2}\sum_{j=0}^{M-1}\mathbb{E}\big[|Y_j^*|^p|g(Y_j^*)|^p\big]\\
+  & \leq C_p''c_p T^{p/2-1}\Delta t\sum_{j=0}^{M-1}\mathbb{E}\big[|Y_j^*|^p|g(Y_j^*)|^p\big].
   \end{aligned}
 $$ {#eq-6.75}
 
-Por hipótesis, tenemos que $M\in \mathbb{N}$ es tal que $M\Delta t\leq T$, de aquí,
+Bajo la misma metodología, usaremos la combinación de la @eq-6.19 y la @eq-6.25 para acotar el término del sumando como se sigue
 
 $$
-  \Delta t^{p/2}M^{p/2-1}=(\Delta tM)^{p/2-1}\Delta t\leq T^{p/2-1}\Delta t.
+\begin{aligned}
+\mathbb{E}\big[|Y_j^*|^p|g(Y_j^*)|^p\big] & \leq \mathbb{E}\big[(1+2|Y_j|^2)^{p/2}(L_{\lambda}(1+|Y_j^*|^2))^{p/2}\big]\\ 
+& \leq \mathbb{E}\big[(1+2|Y_j|^2)^{p/2}(2L_{\lambda}(1+|Y_j|^2))^{p/2}\big]\\
+& \leq 2^{p/2}L_{\lambda}^{p/2}\mathbb{E}\big[(1+2|Y_j|^2)^p\big]\\ 
+& \leq 2^{p/2}L_{\lambda}^{p/2}2^{p-1}\mathbb{E}\big[1+2^p|Y_j|^{2p}\big]\\ 
+& \leq 2^{p/2}2^{2p-1}L_{\lambda}^{p/2}\mathbb{E}\big[1+|Y_j|^{2p}\big].
+\end{aligned}
 $$ {#eq-6.76}
 
-Aplicando el @lem-young y la @eq-6.76 a la @eq-6.75 tenemos
+Sustituyendo esto en @eq-6.75
 
 $$
-  \begin{aligned}
-    \mathbb{E} & [\sup\limits_{0\leq n\leq M}|Z_n|^p]\\ 
-    & \leq C_p\Delta t^{p/2}M^{p/2-1}L_{\lambda}^{p/2}\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1}|Y_j^*|^p(1+|Y_j^*|^2)^{p/2}\Bigg]\\
-    & \leq C_p T^{p/2-1}\Delta tL_{\lambda}^{p/2}\mathbb{E}\left[\sum\limits_{j=0}^{M-1}\frac{|Y_j^*|^{2p}+(1+|Y_j^*|^2)^p}{2}\right].
+ \begin{aligned}
+  \mathbb{E}[\sup\limits_{0\leq n\leq M}|Z_n|^p] & \leq C_p''c_p T^{p/2-1}\Delta t\sum_{j=0}^{M-1}\mathbb{E}\big[|Y_j^*|^p|g(Y_j^*)|^p\big]\\ 
+  & \leq 2^{p/2}2^{2p-1}L_{\lambda}^{p/2}C_p''c_p T^{p/2-1}\Delta t\sum_{j=0}^{M-1}\mathbb{E}\big[1+|Y_j|^{2p}\big]\\ 
+  & \leq 2^{p/2}2^{2p-1}L_{\lambda}^{p/2}C_p''c_p T^{p/2-1}\Delta t M\\ 
+  &\qquad\quad + 2^{p/2}2^{2p-1}L_{\lambda}^{p/2}C_p''c_p T^{p/2-1}\Delta t\sum_{j=0}^{M-1} \mathbb{E}\big[|Y_j|^{2p}\big]\\ 
+  & \leq 2^{p/2}2^{2p-1}L_{\lambda}^{p/2}C_p''c_p T^{p/2}\\ 
+  &\qquad\quad + 2^{p/2}2^{2p-1}L_{\lambda}^{p/2}C_p''c_p T^{p/2-1}\Delta t\sum_{j=0}^{M-1} \mathbb{E}\big[|Y_j|^{2p}\big]
   \end{aligned}
 $$ {#eq-6.77}
 
-Para facilitar la notación, definimos la siguiente constante auxiliar
-
-$$
-  \widetilde{c}=\frac{C_p T^{p/2-1}L_{\lambda}^{p/2}}{2}.
-$$
-
-De esta manera, la @eq-6.77 queda de la forma
+Definimos las constantes
 
 $$
   \begin{aligned}
-    \mathbb{E} & [\sup\limits_{0\leq n\leq M}|Z_n|^p]\\ 
-    & \leq \widetilde{c}\Delta t\mathbb{E}\left[\sum\limits_{j=0}^{M-1}|Y_j^*|^{2p}+(1+|Y_j^*|^2)^p\right].
-  \end{aligned}
-$$ {#eq-6.78}
-
-Para el término $(1+|Y_j^*|^2)^p$ usaremos nuevamente el @lem-desgsumas, considerando la cota dada por la @eq-6.25, tenemos
-
-$$
-  \begin{aligned}
-    |Y_j^*|^{2p}+(1+|Y_j^*|^2)^p & \leq |Y_j^*|^{2p}+2^{p-1}(1+|Y_j^*|^{2p})\\ 
-    & = |Y_j^*|^{2p}+2^{p-1}+2^{p-1}|Y_j^*|^{2p}\\ 
-    & = 2^{p-1}+(1+2^{p-1})|Y_j^*|^{2p}\\ 
-    & \leq 2^{p-1}+(1+2^{p-1})(\beta|Y_j|^2+\alpha)^p\\ 
-    & \leq 2^{p-1}+(1+2^{p-1})(2^{p-1}(\beta^p|Y_j|^{2p}+\alpha^p))\\ 
-    & \leq 2^{p-1}+(2^{p-1}+2^{p-1})(2^{p-1}\beta^p|Y_j|^{2p}+2^{p-1}\alpha^p)\\
-    & = 2^{p-1}+(2^{2(p-1)})(2^{p-1}\beta^p|Y_j|^{2p}+2^{p-1}\alpha^p)\\
-    & = (1+2^{2(p-1)})2^{p-1}+2^{3(p-1)}\beta^p|Y_j|^{2p}.
+  c_7 & = 2^{p/2}2^{2p-1}L_{\lambda}^{p/2}C_p''c_p T^{p/2},\\ 
+  c_8 & = 2^{p/2}2^{2p-1}L_{\lambda}^{p/2}C_p''c_p T^{p/2-1}.
   \end{aligned}
 $$
 
-Sustituyendo esto en la @eq-6.78 y aplicando la linealidad del valor esperado tenemos
+Reconstruyendo nuevamente la constante $C:=\max\{c_1,c_2,c_3,c_4,c_5,c_5,c_7,c_8\}.$ Entonces la @eq-6.77 queda acotada
 
 $$
   \begin{aligned}
-    \mathbb{E} & [\sup\limits_{0\leq n\leq M}|Z_n|^p]\\ 
-    & \leq \widetilde{c}\Delta t\mathbb{E}\left[\sum\limits_{j=0}^{M-1}|Y_j^*|^{2p}+(1+|Y_j^*|^2)^p\right]\\ 
-    & \leq \widetilde{c}\Delta t\mathbb{E}\left[\sum\limits_{j=0}^{M-1}(1+2^{2(p-1)})2^{p-1}+2^{3(p-1)}\beta^p|Y_j|^{2p}\right]\\ 
-    & = \widetilde{c}\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[(1+2^{2(p-1)})2^{p-1}]\\ 
-    & \qquad +\widetilde{c}\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[2^{3(p-1)}\beta^p|Y_j|^{2p}]\\ 
-    & = \widetilde{c}\Delta t M(1+2^{2(p-1)})2^{p-1}+\widetilde{c}2^{3(p-1)}\beta^p\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}].
-  \end{aligned}
-$$ {#eq-6.79}
-
-Por definición de la constante $\widetilde{c}$ tenemos que
-
-$$
-  \begin{aligned}
-  \widetilde{c}\Delta t M & (1+2^{2(p-1)})2^{p-1}\\ 
-  & = \frac{C_p T^{p/2-1}L_{\lambda}^{p/2}}{2}\cdot\Delta t M(1+2^{2(p-1)})2^{p-1}\\ 
-  & \leq \frac{C_pT^{p/2-1}L_{\lambda}^{p/2}T(1+2^{2(p-1)})(2^{p-1})}{2}\\ 
-  & \leq C_pT^{p/2}L_{\lambda}^{p/2}(1+2^{2(p-1)})(2^{p-1}).
-  \end{aligned}
-$$ {#eq-6.80}
-
-Por otro lado
-
-$$
-  \begin{aligned}
-    \widetilde{c}2^{3(p-1)}\beta^p & = \frac{C_p T^{p/2-1}L_{\lambda}^{p/2}}{2}\cdot 2^{3(p-1)}\\ 
-    & \leq C_p T^{p/2-1}L_{\lambda}^{p/2}2^{3(p-1)}.
-  \end{aligned}
-$$ {#eq-6.81}
-
-De la @eq-6.80 y @eq-6.81 definimos las constantes
-
-$$
-  \begin{aligned}
-  c_7 & = C_pT^{p/2}L_{\lambda}^{p/2}(1+2^{2(p-1)})(2^{p-1}),\\ 
-  c_8 & = C_p T^{p/2-1}L_{\lambda}^{p/2}2^{3(p-1)}.
-  \end{aligned}
-$$
-
-Reconstruyendo nuevamente la constante $C$ mediante
-
-$$
-C:=\max\{c_1,c_2,c_3,c_4,c_5,c_5,c_7,c_8\}.
-$$
-
-Entonces la @eq-6.79 queda acotada
-
-$$
-  \begin{aligned}
-    \mathbb{E} & \Bigg[\sup\limits_{0\leq n\leq M}\Bigg|\sum\limits_{j=0}^{n-1}Y_j^*g(Y_j^*)\Delta W_j\Bigg|^p\Bigg]\\ 
-    & \leq \widetilde{c}\Delta t M(1+2^{2(p-1)})2^{p-1}+\widetilde{c}2^{3(p-1)}\beta^p\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}]\\ 
-    & \leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}].
+    \mathbb{E} & \Bigg[\sup\limits_{0\leq n\leq M}\Bigg|\sum\limits_{j=0}^{n-1}Y_j^*g(Y_j^*)\Delta W_j\Bigg|^p\Bigg]\\  
+    & \leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big].
   \end{aligned}
 $$ {#eq-6.82}
 
-Para el noveno término de la @eq-6.42 basta notar que la función $h$ posse las mismas propiedades que la función $g$ y considerar que $\mathbb{E}[|\Delta\widetilde{N}_j|^2]=\lambda\Delta t$. Por ende es posible realizar un proceso similar y obtener la siguiente cota
+Para el noveno término de la @eq-6.42
 
 $$
-  \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}\Bigg|\sum\limits_{j=0}^{n-1}Y_j^*h(Y_j^*)\Delta\widetilde{N}_j\Bigg|^p\Bigg]\leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}].
+\mathbb{E}\Bigg[\sup_{0\leq n\leq M}\Bigg|\sum_{j=0}^{n-1}Y_j^*h(Y_j^*)\Delta\widetilde{N}_j\Bigg|^p\Bigg],
+$$
+
+de igual forma se asume que es una martingala discreta con respecto a $\mathcal{F}_{t_n}$. Para ello, hacermos uso de la desigualdad de Burkholder-Rosenthal (agregar aquí). Noatemos que la variación cuadrática predecible viene dada por 
+
+$$
+\begin{aligned}
+\langle S\rangle _n & =\sum_{j=0}^{n-1}\mathbb{E}\big[|Y_j^*h(Y_j^*)\Delta\widetilde{N}_j|^2|\mathcal{F}_{t_j}\big]\\ 
+& = \sum_{j=0}^{n-1}\mathbb{E}\big[|\Delta \widetilde{N}_j|^2|\mathcal{F}_{t_j}\big]|Y_j^*|^2|h(Y_j^*)|^2\\ 
+& \leq \lambda\Delta t\sum_{j=0}^{n-1}|Y_j^*|^2|h(Y_j^*)|^2,
+\end{aligned}
+$$
+
+donde 
+
+$$
+S_n:=\sum_{j=0}^{n-1}Y_j^*h(Y_j^*)\Delta\widetilde{N}_j.
+$$
+
+Aplicando Burkholder-Rosenthal (agregar aquí) tenemos 
+
+$$
+\begin{aligned}
+\mathbb{E} & \Bigg[\sup_{0\leq n\leq M}|S_n|^p\Bigg]\\ 
+& \leq C_p'''\Bigg(\mathbb{E}\Bigg[\Bigg(\sum_{j=0}^{M-1}\mathbb{E}\Big[|Y_j^*h(Y_j^*)\Delta\widetilde{N}_j|^2|\mathcal{F}_{t_j}\Big]\Bigg)^{p/2}\Bigg]\\ 
+& \qquad\qquad + \sum_{j=0}^{M-1}\mathbb{E}\Big[|Y_j^*h(Y_j^*)\Delta\widetilde{N}_j|^p\Big]\Bigg)\\ 
+& \leq C_p'''\Bigg(\mathbb{E}\Bigg[\Bigg(\lambda\Delta t\sum_{j=0}^{n-1}|Y_j^*|^2|h(Y_j^*)|^2\Bigg)^{p/2}\Bigg]\\ 
+& \qquad\qquad + \sum_{j=0}^{M-1}\mathbb{E}\Big[|Y_j^*h(Y_j^*)\Delta\widetilde{N}_j|^p\Big]\Bigg). 
+\end{aligned}
+$$ {#eq-auxiliar008}
+ 
+Para el primer término aplicamos el @lem-desgsumas con el cuál obtenemos 
+
+$$
+\begin{aligned}
+\mathbb{E} & \Bigg[\Bigg(\lambda\Delta t\sum_{j=0}^{n-1}|Y_j^*|^2|h(Y_j^*)|^2\Bigg)^{p/2}\Bigg]\\ 
+& \leq \lambda^{p/2}\Delta t^{p/2}\mathbb{E}\Bigg[\Bigg(\sum_{j=0}^{M-1}|Y_j^*|^2|h(Y_j^*)|^2\Bigg)^{p/2}\Bigg]\\ 
+& \leq \lambda^{p/2}\Delta t^{p/2}M^{p/2-1}\mathbb{E}\Bigg[\sum_{j=0}^{M-1}|Y_j^*|^p|h(Y_j^*)|^p\Bigg]\\ 
+& \leq \lambda^{p/2}T^{p/2-1}\Delta t\sum_{j=0}^{M-1}\mathbb{E}\Big[|Y_j^*|^p\Big]\mathbb{E}\Big[|h(Y_j^*)|^p\Big].
+\end{aligned}
+$$
+
+Para el segundo término, dado que el término $Y_j^*h(Y_j^*)$ es $\mathcal{F}_{t_j}$-medible esto implica que 
+
+$$
+\begin{aligned}
+\sum_{j=0}^{M-1}\mathbb{E} \Big[|Y_j^*h(Y_j^*)\Delta\widetilde{N}_j|^p\Big] & \leq c_{p,\lambda}''\Delta t\sum_{j=0}^{M-1}\mathbb{E}\Big[|Y_j^*|^p|h(Y_j^*)|^p\Big]\\
+& = c_{p,\lambda}''\Delta t\sum_{j=0}^{M-1}\mathbb{E}\Big[|Y_j^*|^p\Big]\mathbb{E}\Big[|h(Y_j^*)|^p\Big]
+\end{aligned}
+$$
+
+
+Juntando ambas cotas en @eq-auxiliar008
+
+$$
+\begin{aligned}
+\mathbb{E} & \Bigg[\sup_{0\leq n\leq M}|S_n|^p\Bigg]\\ 
+& \leq C_p'''\Bigg(\mathbb{E}\Bigg[\Bigg(\lambda\Delta t\sum_{j=0}^{n-1}|Y_j^*|^2|h(Y_j^*)|^2\Bigg)^{p/2}\Bigg]\\ 
+& \qquad\qquad + \sum_{j=0}^{M-1}\mathbb{E}\Big[|Y_j^*h(Y_j^*)\Delta\widetilde{N}_j|^p\Big]\Bigg)\\ 
+& \leq C_p'''\Bigg(\lambda^{p/2}T^{p/2-1}\Delta t\sum_{j=0}^{M-1}\mathbb{E}\Big[|Y_j^*|^p\Big]\mathbb{E}\Big[|h(Y_j^*)|^p\Big]\\ 
+& \qquad\quad + c_{p,\lambda}''\Delta t\sum_{j=0}^{M-1}\mathbb{E}\Big[|Y_j^*|^p\Big]\mathbb{E}\Big[|h(Y_j^*)|^p\Big]\Bigg)\\ 
+& = C_p'''(\lambda^{p/2}T^{p/2-1}+c_{p,\lambda}'')\Delta t\sum_{j=0}^{M-1}\mathbb{E}\Big[|Y_j^*|^p\Big]\mathbb{E}\Big[|h(Y_j^*)|^p\Big]
+\end{aligned}
+$$
+
+Dado que las funciones $g$ y $h$ comparten la misma hipótesis dada por la @eq-6.19 entonces el proceso para acotar el término $\mathbb{E}\Big[|Y_j^*|^p\Big]\mathbb{E}\Big[|h(Y_j^*)|^p\Big]$ es análogo al término $\mathbb{E}\Big[|Y_j^*|^p\Big]\mathbb{E}\Big[|g(Y_j^*)|^p\Big]$ abordado en la @eq-6.76. Con ello se asume la siguiente cota
+
+$$
+  \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}\Bigg|\sum\limits_{j=0}^{n-1}Y_j^*h(Y_j^*)\Delta\widetilde{N}_j\Bigg|^p\Bigg]\leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big].
 $$ {#eq-6.83}
 
-El décimo y último término de la @eq-6.42 viene dado por
+Finalmente para el décimo término dado por 
 
 $$
-  \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}\Bigg|\sum\limits_{j=0}^{n-1}g(Y_j^*)\Delta W_jh(Y_j^*)\Delta\widetilde{N}_j\Bigg|\Bigg].
+  \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}\Bigg|\sum\limits_{j=0}^{n-1}g(Y_j^*)\Delta W_jh(Y_j^*)\Delta\widetilde{N}_j\Bigg|^p\Bigg], 
 $$ {#eq-6.84}
 
-Notemos que para cada $j=0,1\ldots,n-1$ se tiene
-
-$$
-  |g(Y_j^*)\Delta W_jh(Y_j^*)\Delta\widetilde{N}_j|\leq \frac{1}{2}(|g(Y_j^*)\Delta W_j|^2+|h(Y_j^*)\Delta\widetilde{N}_j|^2).
-$$
-
-Sumando sobre $j=0,1,\ldots,n-1$ y considerando la desigualdad triangular se tiene
-
-$$
-  \begin{aligned}
-  \Bigg|\sum\limits_{j=0}^{n-1}g(Y_j^*)\Delta W_jh(Y_j^*)\Delta\widetilde{N}_j\Bigg|& \leq \sum\limits_{j=0}^{n-1}|g(Y_j^*)\Delta W_jh(Y_j^*)\Delta\widetilde{N}_j|\\ 
-  & \leq \sum\limits_{j=0}^{n-1}\frac{1}{2}(|g(Y_j^*)\Delta W_j|^2+|h(Y_j^*)\Delta \widetilde{N}_j|^2)\\ 
-  & = \frac{1}{2}\sum\limits_{j=0}^{n-1}(|g(Y_j^*)\Delta W_j|^2+|h(Y_j^*)\Delta \widetilde{N}_j|^2).
-  \end{aligned}
-$$
-
-Al elevar ambos lados de la desigualdad anterior a la potencia $p$ y tomar supremo sobre $n=0,1,\ldots,M$, entonces
+aplicamos a cada sumando la desigualdad aritmetica-geometrica, obteniendo 
 
 $$
 \begin{aligned}
-  \sup\limits_{0\leq n\leq M} & \Bigg|\sum\limits_{j=0}^{n-1}g(Y_j^*)\Delta W_jh(Y_j^*)\Delta\widetilde{N}_j\Bigg|^p\\ 
-  & \leq \frac{1}{2^p}\sup\limits_{0\leq n\leq M}\Bigg(\sum\limits_{j=0}^{n-1}(|g(Y_j^*)\Delta W_j|^2+|h(Y_j^*)\Delta \widetilde{N}_j|^2)\Bigg)^p.
-\end{aligned}
-$$
-
-Notemos que al tomar valor esperado, tenemos como resultado la primera cota de la @eq-6.84
-
-$$
-\begin{aligned}
-  \mathbb{E}&\Bigg[\sup\limits_{0\leq n\leq M} \Bigg|\sum\limits_{j=0}^{n-1}g(Y_j^*)\Delta W_jh(Y_j^*)\Delta\widetilde{N}_j\Bigg|^p\Bigg]\\ 
-  & \leq \frac{1}{2^p}\mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}\Bigg(\sum\limits_{j=0}^{n-1}(|g(Y_j^*)\Delta W_j|^2+|h(Y_j^*)\Delta \widetilde{N}_j|^2)\Bigg)^p\Bigg].
-\end{aligned}
-$$ {#eq-6.85}
-
-Consideramos la siguiente notación
-
-$$
-a_j = |g(Y_j^*)\Delta W_j|^2+|h(Y_j^*)\Delta\widetilde{N}_j|^2.
-$$
-
-Con esto, aplicando el @thm-holder al término del supremo de la derecha en la @eq-6.85, además, considerando que $n\leq M$ entonces
-
-$$
-  \begin{aligned}
-    \Bigg|\sum\limits_{j=0}^{n-1}a_j\Bigg|^p & \leq n^{p-1}\sum\limits_{j=0}^{n-1}a_j^p\\
-    & \leq M^{p-1}\sum\limits_{j=0}^{n-1}a_j^p.
-  \end{aligned}
-$$
-
-Al tomar supremo en $0\leq n\leq M$
-
-$$
-\begin{aligned}
-  \sup\limits_{0\leq n\leq M} & \Bigg(\sum\limits_{j=0}^{n-1}(|g(Y_j^*)\Delta W_j|^2+|h(Y_j^*)\Delta \widetilde{N}_j|^2)\Bigg)^p\\ 
-  & \leq M^{p-1}\sup\limits_{0\leq n\leq M}\sum\limits_{j=0}^{n-1}(|g(Y_j^*)\Delta W_j|^2+|h(Y_j^*)\Delta\widetilde{N}_j|^2)^p.
-\end{aligned}
-$$
-
-Note que para cada $j=0,1,\ldots n$ se tiene $a_j^p>0$, por lo que la suma anterior es creciente y por tanto alcanza su supremo cuando $n=M$, así tomando valor esperado y sustituyendo en @eq-6.85
-
-$$
-\begin{aligned}
-  \mathbb{E}&\Bigg[\sup\limits_{0\leq n\leq M}\Bigg|\sum\limits_{j=0}^{n-1}g(Y_j^*)\Delta W_jh(Y_j^*)\Delta\widetilde{N}_j\Bigg|^p\Bigg]\\ 
-  & \leq \frac{1}{2^p}\mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}\Bigg(\sum\limits_{j=0}^{n-1}(|g(Y_j^*)\Delta W_j|^2+|h(Y_j^*)\Delta \widetilde{N}_j|^2)\Bigg)^p\Bigg]\\ 
-  & \leq \frac{1}{2^p}M^{p-1}\mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}\sum\limits_{j=0}^{n-1}(|g(Y_j^*)\Delta W_j|^2+|h(Y_j^*)\Delta\widetilde{N}_j|^2)^p\Bigg]\\ 
-  & = \frac{1}{2^p}M^{p-1}\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1}(|g(Y_j^*)\Delta W_j|^2+|h(Y_j^*)\Delta\widetilde{N}_j|^2)^p\Bigg].
-\end{aligned}
-$$
-
-Para cada $j$ aplicamos la desigualdad $(a+b)^p\leq 2^{p-1}(a^p+b^p)$, de aquí
-
-$$
-(|g(Y_j^*)\Delta W_j|^2+|h(Y_j^*)\Delta\widetilde{N}_j|^2)^p\leq 2^{p-1}(|g(Y_j^*)\Delta W_j|^{2p}+|h(Y_j^*)\Delta\widetilde{N}_j|^{2p}).
-$$
-
-Sustituyendo esto en la ecuación anterior, se tiene
-
-$$
-\begin{aligned}
-  \mathbb{E}&\Bigg[\sup\limits_{0\leq n\leq M}\Bigg|\sum\limits_{j=0}^{n-1}g(Y_j^*)\Delta W_jh(Y_j^*)\Delta\widetilde{N}_j\Bigg|^p\Bigg]\\ 
-  & \leq \frac{1}{2^p}M^{p-1}\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1}(|g(Y_j^*)\Delta W_j|^2+|h(Y_j^*)\Delta\widetilde{N}_j|^2)^p\Bigg]\\ 
-  & \leq \frac{1}{2^p}M^{p-1}\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1}2^{p-1}(|g(Y_j^*)\Delta W_j|^{2p}+|h(Y_j^*)\Delta\widetilde{N}_j|^{2p})\Bigg]\\ 
-  & = \frac{2^{p-1}}{2^p}M^{p-1}\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1}(|g(Y_j^*)\Delta W_j|^{2p}+|h(Y_j^*)\Delta\widetilde{N}_j|^{2p})\Bigg]\\ 
-  & = \frac{1}{2}M^{p-1}\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1}(|g(Y_j^*)\Delta W_j|^{2p}+|h(Y_j^*)\Delta\widetilde{N}_j|^{2p})\Bigg]\\
-  & = \frac{1}{2}M^{p-1}\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1}|g(Y_j^*)\Delta W_j|^{2p}\Bigg]\\ 
-  &\qquad\quad +\frac{1}{2}M^{p-1}\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1}|h(Y_j^*)\Delta\widetilde{N}_j|^{2p}\Bigg].
+\mathbb{E} & \Bigg[\sup_{0\leq n\leq M}\Bigg|\sum_{j=0}^{n-1}g(Y_j^*)\Delta W_jh(Y_j^*)\Delta\widetilde{N}_j\Bigg|^p\Bigg]\\ 
+& \leq \mathbb{E} \Bigg[\sup_{0\leq n\leq M}\Bigg|\sum_{j=0}^{n-1}|g(Y_j^*)\Delta W_j|\cdot|h(Y_j^*)\Delta\widetilde{N}_j|\Bigg|^p\Bigg]\\ 
+& \leq \mathbb{E} \Bigg[\sup_{0\leq n\leq M}\Bigg|\sum_{j=0}^{n-1}\frac{1}{2}\Big(|g(Y_j^*)\Delta W_j|^2+|h(Y_j^*)\Delta\widetilde{N}_j|^2\Big)\Bigg|^p\Bigg]\\
+& = \frac{1}{2^p}\mathbb{E} \Bigg[\sup_{0\leq n\leq M}\Bigg|\sum_{j=0}^{n-1}|g(Y_j^*)\Delta W_j|^2+\sum_{j=0}^{n-1}|h(Y_j^*)\Delta\widetilde{N}_j|^2\Bigg|^p\Bigg]\\ 
+& = \frac{1}{2^p}\mathbb{E} \Bigg[\Bigg|\sum_{j=0}^{M-1}|g(Y_j^*)\Delta W_j|^2+\sum_{j=0}^{M-1}|h(Y_j^*)\Delta\widetilde{N}_j|^2\Bigg|^p\Bigg]\\ 
+& \leq \frac{1}{2^p}\mathbb{E} \Bigg[ 2^{p-1}\Bigg( \Bigg|\sum_{j=0}^{M-1}|g(Y_j^*)\Delta W_j|^2\Bigg|^p+\Bigg|\sum_{j=0}^{M-1}|h(Y_j^*)\Delta\widetilde{N}_j|^2\Bigg|^p\Bigg)\Bigg]\\
+& = \frac{1}{2}\mathbb{E} \Bigg[\Bigg|\sum_{j=0}^{M-1}|g(Y_j^*)\Delta W_j|^2\Bigg|^p+\Bigg|\sum_{j=0}^{M-1}|h(Y_j^*)\Delta\widetilde{N}_j|^2\Bigg|^p\Bigg]\\ 
+& = \frac{1}{2}\Bigg(\mathbb{E} \Bigg[\Bigg|\sum_{j=0}^{M-1}|g(Y_j^*)\Delta W_j|^2\Bigg|^p\Bigg]+\mathbb{E} \Bigg[\Bigg|\sum_{j=0}^{M-1}|h(Y_j^*)\Delta\widetilde{N}_j|^2\Bigg|^p\Bigg]\Bigg).
 \end{aligned}
 $$ {#eq-6.86}
 
@@ -1962,21 +1928,21 @@ Notemos que por la construcción de las cotas para el cuarto y quinto término d
 
 $$
   \begin{aligned}
-    M^{p-1}\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1}|g(Y_j^*)\Delta W_j|^{2p}\Bigg] & \leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}],\\ 
-    M^{p-1}\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1}|h(Y_j^*)\Delta\widetilde{N}_j|^{2p}\Bigg]& \leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}].
+    \mathbb{E} \Bigg[\Bigg|\sum_{j=0}^{M-1}|g(Y_j^*)\Delta W_j|^2\Bigg|^p\Bigg] & \leq \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}\Bigg|\sum\limits_{j=0}^{n-1}|g(Y_j^*)\Delta W_j|^2\Bigg|^p\Bigg]\\
+     & \leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big],\\ 
+    \mathbb{E} \Bigg[\Bigg|\sum_{j=0}^{M-1}|h(Y_j^*)\Delta\widetilde{N}_j|^2\Bigg|^p\Bigg] & \leq \mathbb{E} \Bigg[\sup_{0\leq n\leq M}\Bigg|\sum_{j=0}^{n-1}|h(Y_j^*)\Delta \widetilde{N}_j|^2\Bigg|^p\Bigg]\\ 
+    & \leq C+ C\Delta t\sum_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]
   \end{aligned}
 $$
 
-Sustituyendo esto en la @eq-6.86
+Sustituyendo esto en la @eq-6.86 y realizando los ajustes de tal forma que  la constante $C$ se absorba las demás constantes
 
 $$
 \begin{aligned}
-  \mathbb{E}&\Bigg[\sup\limits_{0\leq n\leq M}\Bigg|\sum\limits_{j=0}^{n-1}g(Y_j^*)\Delta W_jh(Y_j^*)\Delta\widetilde{N}_j\Bigg|^p\Bigg]\\
-  & \leq \frac{1}{2}M^{p-1}\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1}|g(Y_j^*)\Delta W_j|^{2p}\Bigg]\\ 
-  &\qquad +\frac{1}{2}M^{p-1}\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1}|h(Y_j^*)\Delta\widetilde{N}_j|^{2p}\Bigg]\\ 
-  & \leq \frac{1}{2}\Bigg(C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}]\Bigg)\\ 
-  & \qquad + \frac{1}{2}\Bigg(C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}]\Bigg)\\ 
-  & = C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}].
+\mathbb{E} & \Bigg[\sup_{0\leq n\leq M}\Bigg|\sum_{j=0}^{n-1}g(Y_j^*)\Delta W_jh(Y_j^*)\Delta\widetilde{N}_j\Bigg|^p\Bigg]\\ 
+& \leq \frac{1}{2}\Bigg(\mathbb{E} \Bigg[\Bigg|\sum_{j=0}^{M-1}|g(Y_j^*)\Delta W_j|^2\Bigg|^p\Bigg]+\mathbb{E} \Bigg[\Bigg|\sum_{j=0}^{M-1}|h(Y_j^*)\Delta\widetilde{N}_j|^2\Bigg|^p\Bigg]\Bigg)\\ 
+& \leq \frac{1}{2}\Bigg(C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]+ C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]\Bigg)\\ 
+& \leq C+C\Delta t \sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]
 \end{aligned}
 $$ {#eq-6.87}
 
@@ -2003,15 +1969,15 @@ en la @eq-6.42 tenemos
 $$
   \begin{aligned}
     \mathbb{E} & \Bigg[\sup\limits_{0\leq n\leq M}(|Y_n|^{2p})\Bigg]\\ 
-    & \leq 10^{p-1}\Bigg\{C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}] \\  
-    & \quad + C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}]\\ 
-    & \quad + C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}]\\ 
-    & \quad + 2^p r^p\Bigg(C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}]\Bigg)\\ 
-    & \quad + 2^p r^p\Bigg(C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}]\Bigg)\\ 
-    & \quad + \left(\frac{2}{\theta}\right)^p\Bigg(C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}]\Bigg)\\ 
-    & \quad + \left(\frac{2}{\theta}\right)^p\Bigg(C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}]\Bigg)\\ 
-    & \quad + 2^p \Bigg(C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}]\Bigg)\Bigg\}\\
-    & =lC+lC\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}],
+    & \leq 10^{p-1}\Bigg\{C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big] \\  
+    & \quad + C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]\\ 
+    & \quad + C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]\\ 
+    & \quad + 2^p r^p\Bigg(C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]\Bigg)\\ 
+    & \quad + 2^p r^p\Bigg(C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]\Bigg)\\ 
+    & \quad + \left(\frac{2}{\theta}\right)^p\Bigg(C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]\Bigg)\\ 
+    & \quad + \left(\frac{2}{\theta}\right)^p\Bigg(C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]\Bigg)\\ 
+    & \quad + 2^p \Bigg(C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]\Bigg)\Bigg\}\\
+    & =lC+lC\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big],
   \end{aligned}
 $$
 
@@ -2024,21 +1990,21 @@ $$
 Por la forma en la que se ha estado construyendo la constante $C$, es posible realizar los ajustes necesarios tal que $C$ absorba la constante $l$, obteniendo 
 
 $$
-  \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}(|Y_n|^{2p})\Bigg]\leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}].
+  \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}|Y_n|^{2p}\Bigg]\leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big].
 $$ {#eq-6.88}
 
 Es claro que para cada $j=0,1,\ldots,M-1$ se cumple
 
 $$
-|Y_j|^{2p}\leq \sup\limits_{0\leq n\leq j} |Y_n|^{2p}. 
+|Y_j|^{2p}\leq \sup\limits_{0\leq k\leq j} |Y_k|^{2p}. 
 $$
 
 Aplicando la esperanza y sustituyendo en la @eq-6.88 tenemos
 
 $$
 \begin{aligned}
-  \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}(|Y_n|^{2p})\Bigg] & \leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[|Y_j|^{2p}]\\ 
-  & \leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\left(\sup\limits_{0\leq k\leq j}|Y_n|^{2p}\right).
+  \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}|Y_n|^{2p}\Bigg] & \leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]\\ 
+  & \leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\left[\sup\limits_{0\leq k\leq j}|Y_k|^{2p}\right].
 \end{aligned}
 $$
 
@@ -2054,65 +2020,44 @@ $$
   \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}|Y_n|^{2p}\Bigg]\leq Ce^{CM\Delta t}\leq Ce^{CT}. 
 $$ {#eq-6.89}
 
-Por último, recordando la cota para $|Y_n^*|^2$ dada por la @eq-6.25, tenemos que
-
-$$
-  |Y_n^*|^2\leq \beta|Y_n|^2+\alpha
-$$
-
-Elevando a la potencia $p$ y aplicando nuevamente la desigualdad $(a+b)^p\leq 2^{p-1}(a^p+b^p)$, tenemos
+Por último, recordando la cota para $|Y_n^*|^2$ dada por la @eq-6.25. Elevando a la potencia $p$ obtenemos
 
 $$
   \begin{aligned}
-    (|Y_n^*|^2)^p & = |Y_n^*|^{2p}\\ 
-    & \leq (\beta|Y_n|^2+\alpha)\\ 
-    & \leq 2^{p-1}(\beta^p|Y_n|^{2p}+\alpha^p).
+    |Y_n^*|^{2p} & \leq (2|Y_n|^2+1)^p\\ 
+    & \leq 2^{p-1}(2^p|Y_n|^{2p}+1).
   \end{aligned}
 $$
 
 Tomando supremo en $0\leq n\leq M$ y valor esperado tenemos
 
 $$
-  \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}|Y_n^*|^{2p}\Bigg]\leq 2^{p-1}\beta^p\mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}|Y_n|^{2p}\Bigg]+2^{p-1}\alpha^p.
+  \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}|Y_n^*|^{2p}\Bigg]\leq 2^{2p-1}\mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}|Y_n|^{2p}\Bigg]+2^{p-1}.
 $$
 
 Usando la cota dada por la @eq-6.89, se tiene que
 
 $$
-  \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}|Y_n^*|^{2p}\Bigg]\leq 2^{p-1}\beta^pCe^{CT}+2^{p-1}\alpha^p.
-$$
-
-Por la eq-6.43 es posible tener la siguiente cota
-
-$$
-\begin{aligned}
-  \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}|Y_n^*|^{2p}\Bigg] & \leq 2^{p-1}\beta^pCe^{CT}+2^{p-1}\alpha^p\\ 
-  & \leq 2^{p-1}\widetilde{\beta}^pCe^{CT}+2^{p-1}\widetilde{\alpha}^p.
-\end{aligned}
+  \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}|Y_n^*|^{2p}\Bigg]\leq 2^{2p-1}Ce^{CT}+2^{p-1}.
 $$ {#eq-6.90}
 
 Definimos las siguientes constantes
 
 $$
-  C':= 2^{p-1}\widetilde{\beta}^pC, \quad C'':= 2^{p-1}\widetilde{\alpha}^p.
+  C':= 2^{2p-1}C, \quad C'':= 2^{p-1}.
 $$
 
 Dado que $C>0$ y $T\geq 0$, se puede afirmar que $e^{CT}\geq e^0 = 1$, por lo tanto, de la @eq-6.90 se tiene
 
 $$
   \begin{aligned}
-    \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}|Y_n^*|^{2p}\Bigg] & \leq 2^{p-1}\widetilde{\beta}^pCe^{CT}+2^{p-1}\widetilde{\alpha}^p\\ 
-    &\leq 2^{p-1}\widetilde{\beta}^pCe^{CT}+2^{p-1}\widetilde{\alpha}^pe^{CT}\\ 
-    &= (2^{p-1}\widetilde{\beta}^pC+2^{p-1}\widetilde{\alpha}^p)e^{CT}\\ 
-    & = (C'+C'')e^{CT}. 
+    \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}|Y_n^*|^{2p}\Bigg] & \leq 2^{2p-1}Ce^{CT}+2^{p-1}\\ 
+    & \leq C'e^{CT}+C''\\
+    & \leq \widetilde{C}e^{CT},
   \end{aligned}
 $$
 
-Tomando a $\widetilde{C}:=\max\{C',C''\}$ tenemos la cota
-
-$$
-\mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}|Y_n^*|^{2p}\Bigg]\leq (C'+C'')e^{CT}\leq \widetilde{C}e^{CT}.
-$$
+donde $\widetilde{C}:=\max\{C',C''\}$.
 
 Notemos que las constantes $C$ y $\widetilde{C}$ son positivas y dependen únicamente de $(p,T,\lambda,\theta,L_{\lambda},K_{\lambda},f_{\lambda}(0),g(0),h(0))$ e independiente de $\Delta t$ y $N_T$. Con esto, hemos logrado obtener las siguientes cotas
 
@@ -2183,37 +2128,26 @@ $$
   f_{\lambda}(Y_n^*)=\frac{Y_n^*-Y_n}{\theta\Delta t}.
 $$ {#eq-6.92}
 
-Definimos $a:=s/\Delta t$, de esta forma $a\in[0,1)$, de aquí, sustituyendo la @eq-6.92 en la @eq-6.91, y usando la definición de la variable auxiliar $a$ tenemos
-
-$$
-  \begin{aligned}
-    \overline{Y}(t_n+s) & = Y_n+\frac{Y_n^*-Y_n}{\theta\Delta t}s\\ 
-    & \qquad\quad +g(Y_n^*)\Delta W_n(s)+h(Y_n^*)\Delta\widetilde{N}_n(s)\\ 
-    & = Y_n+\frac{a}{\theta}(Y_n^*-Y_n)\\ 
-    & \qquad\quad +g(Y_n^*)\Delta W_n(s)+h(Y_n^*)\Delta\widetilde{N}_n(s)\\ 
-    & = \frac{a}{\theta}Y_n^*+(1-\frac{a}{\theta})Y_n\\ 
-    & \qquad\quad +g(Y_n^*)\Delta W_n(s)+h(Y_n^*)\Delta\widetilde{N}_n(s).
-  \end{aligned}
-$$ {#eq-6.93}
-
-Considerando la siguiente desigualdad
-
-$$
-  |x_1+x_2+x_3+x_4|^2\leq 4(|x_1|^2+|x_2|^2+|x_3|^2+|x_4|^2),
-$$
-
-tomando valor absoluto y elevando al cuadrado la @eq-6.93 se genera la siguiente cota
+Definimos $a:=s/\Delta t$, de esta forma $a\in[0,1)$. Sustituyendo la @eq-6.92 en la @eq-6.91, y usando la definición de la variable auxiliar $a$, obtenemos
 
 $$
 \begin{aligned}
-  |\overline{Y}(t_n+s)|^2 & = \Bigg|\frac{a}{\theta}Y_n^*+\left(1-\frac{a}{\theta}\right)Y_n\\ 
-    & \qquad\quad +g(Y_n^*)\Delta W_n(s)+h(Y_n^*)\Delta\widetilde{N}_n(s)\Bigg|^2\\ 
-    & \leq 4\Bigg(\Bigg|\frac{a}{\theta}Y_n^*\Bigg|^2+\Bigg|\left(1-\frac{a}{\theta}\right)Y_n\Bigg|^2\\ 
+    \overline{Y}(t_n+s) & = Y_n+\frac{Y_n^*-Y_n}{\theta\Delta t}\,s +g(Y_n^*)\Delta W_n(s)+h(Y_n^*)\Delta\widetilde{N}_n(s)\\ 
+    & = Y_n+\frac{a}{\theta}(Y_n^*-Y_n)+g(Y_n^*)\Delta W_n(s)+h(Y_n^*)\Delta\widetilde{N}_n(s)\\ 
+    & = \left(1-\frac{a}{\theta}\right)Y_n+\frac{a}{\theta}Y_n^*+g(Y_n^*)\Delta W_n(s)+h(Y_n^*)\Delta\widetilde{N}_n(s).
+  \end{aligned}
+$$ {#eq-6.93}
+
+Dado que  $a\in [0,1)$ y $\theta\in[1/2,1]$, se cumple que $a/\theta\leq 1\theta\leq 2$, esto implica directamente $|1-a/\theta|\leq 1$. Aplicando la desigualdad $|x_1+x_2+x_3+x_4|^2\leq 4(|x_1|^2+|x_2|^2+|x_3|^2+|x_4|^2)$, y elevando al cuadrado la @eq-6.93 obtenemos 
+
+$$
+\begin{aligned}
+  |\overline{Y}(t_n+s)|^2 & \leq 4\Bigg(\left(1-\frac{a}{\theta}\right)^2|Y_n|^2+\left(\frac{a}{\theta}\right)^2|Y_n^*|^2\\ 
     & \qquad\quad + |g(Y_n^*)\Delta W_n(s)|^2+|h(Y_n^*)\Delta\widetilde{N}_n(s)|^2\Bigg).
 \end{aligned}
 $$
 
-Dado que $a\in [0,1)$ y $\theta\in(0,1]$, esto implica que $\displaystyle \frac{a}{\theta}\leq \frac{1}{\theta}$, más aún, se cumple $\displaystyle \left|1-\frac{a}{\theta}\right|\leq 1+ \frac{1}{\theta}$. De aquí
+Dado que, esto implica que $\displaystyle \frac{a}{\theta}\leq \frac{1}{\theta}$, más aún, se cumple $\displaystyle \left|1-\frac{a}{\theta}\right|\leq 1+ \frac{1}{\theta}$. De aquí
 
 $$
 \begin{aligned}
@@ -3767,7 +3701,7 @@ $$
 \end{aligned}
 $$ {#eq-6.152}
 
-donde $D_1:=\max\{2D+2|f_{\lambda}(0)|^2, 4D\}$. Para los terminos de difusión y salto haremos uso de la cota dada en la @eq-6.19, con esto tenemos
+donde $D_1:=\max\{2D+2|f_{\lambda}(0)|^2, 4D\}$. Para los términos de difusión y salto haremos uso de la cota dada en la @eq-6.19, con esto tenemos
 
 $$
 |g(Y_n^*)|^2\leq L_{\lambda}(1+|Y_n^*|^2),
