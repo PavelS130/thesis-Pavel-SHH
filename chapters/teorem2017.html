@@ -2226,28 +2226,28 @@ W(t_j+s) - W(t_j) = (W(t_j+s) - W(t_j+u)) + (W(t_j+u) - W(t_j)).
 <p><span class="math display">\[
   \mathbb{E}[g(Y_j^*)\Delta W_j(s)|\mathcal{G}_u]=g(Y_j^*)\mathbb{E}[\Delta W_j(s)|\mathcal{F}_{t_j+u}]=g(Y_j^*)\Delta W_j(u).
 \]</span></p>
-<p>Con esto, queda demostrado que dicho proceso posee la propiedad de martingala. Por lo que podemos concluir que <span class="math inline">\(g(Y_j^*)\Delta W_j(s)\)</span> es una martingala continua, lo que nos permite usar el <a href="preliminares.html#thm-maximaldoob" class="quarto-xref">Teorema&nbsp;<span>3.15</span></a> al tercer término de la <a href="#eq-6.100" class="quarto-xref">Ecuación&nbsp;<span>6.93</span></a></p>
+<p>Con esto, queda demostrado que dicho proceso posee la propiedad de martingala continua y cuadrado integrable respecto a la filtración <span class="math inline">\(\{\mathcal{G}_s\}_{s\in[0,\Delta t]}\)</span>. Lo que nos permite aplicar el <a href="preliminares.html#thm-maximaldoob" class="quarto-xref">Teorema&nbsp;<span>3.15</span></a> al tercer término de la <a href="#eq-6.100" class="quarto-xref">Ecuación&nbsp;<span>6.93</span></a></p>
 <p><span class="math display">\[
   \mathbb{E}\Bigg[\sup\limits_{0\leq s\leq \Delta t}|g(Y_j^*)\Delta W_j(s)|^{2p}\Bigg]\leq \Bigg(\frac{2p}{2p-1}\Bigg)^{2p}\mathbb{E}[|g(Y_j^*)\Delta W_j(\Delta t)|^{2p}].
 \]</span></p>
-<p>Usando la linealidad del valor esperado a la ecuación anterior tenemos que</p>
+<p>Dado que <span class="math inline">\(g(Y_j^*)\)</span> es <span class="math inline">\(\mathcal{F}_{t_j}\)</span>-medible y <span class="math inline">\(\Delta W_j(\Delta t)\)</span> es independiente de <span class="math inline">\(\mathcal{F}_{t_j}\)</span>, la esperanza del producto se factoriza mediante</p>
 <p><span class="math display">\[
 \begin{aligned}
 \mathbb{E}\Bigg[\sup\limits_{0\leq s\leq \Delta t}|g(Y_j^*)\Delta W_j(s)|^{2p}\Bigg] &amp; \leq \Bigg(\frac{2p}{2p-1}\Bigg)^{2p}\mathbb{E}[|g(Y_j^*)\Delta W_j(\Delta t)|^{2p}]\\
 &amp; = \Bigg(\frac{2p}{2p-1}\Bigg)^{2p}\mathbb{E}[|g(Y_j^*)|^{2p}]\mathbb{E}[|\Delta W_j(\Delta t)|^{2p}].
 \end{aligned}
 \]</span></p>
-<p>En el <a href="#lem-6.2" class="quarto-xref">Lema&nbsp;<span>6.2</span></a> se abordó que el valor esperado del incremento browniano está acotado por una constante <span class="math inline">\(c_p\)</span> que depende únicamente de <span class="math inline">\(p\)</span>, esto en <a href="#eq-6.49" class="quarto-xref">Ecuación&nbsp;<span>6.48</span></a>. Para nuestro caso, tenemos el caso continuo, por lo que mediante un análisis similar, es posible afirmar que existe una constante <span class="math inline">\(K_p\)</span> tal que solo depende de <span class="math inline">\(p\)</span> y que cumple</p>
+<p>Para el momento del incremento browniano, recordemos que en el <a href="#lem-6.2" class="quarto-xref">Lema&nbsp;<span>6.2</span></a> se abordó que el valor esperado del incremento browniano está acotado por una constante <span class="math inline">\(c_p\)</span> que depende únicamente de <span class="math inline">\(p\)</span>, esto en <a href="#eq-6.49" class="quarto-xref">Ecuación&nbsp;<span>6.48</span></a>.</p>
 <p><span class="math display">\[
-  \mathbb{E}[|\Delta W_j(\Delta t)|^{2p}]\leq K_p(\Delta t)^p.
+  \mathbb{E}[|\Delta W_j(\Delta t)|^{2p}]\leq c_p(\Delta t)^p.
 \]</span></p>
 <p>Considerando que <span class="math inline">\(\Delta t\leq 1\)</span>, esto a su vez implica que <span class="math inline">\((\Delta t)^{p-1}\leq 1\)</span>, además de usar la <a href="#eq-6.19" class="quarto-xref">Ecuación&nbsp;<span>6.19</span></a> logramos obtener la siguiente cota</p>
 <p><span class="math display">\[
 \begin{aligned}
 \mathbb{E}\Bigg[\sup\limits_{0\leq s\leq \Delta t}|g(Y_j^*)\Delta W_j(s)|^{2p}\Bigg] &amp; \leq \Bigg(\frac{2p}{2p-1}\Bigg)^{2p}\mathbb{E}[|g(Y_j^*)|^{2p}]\mathbb{E}[|\Delta W_j(\Delta t)|^{2p}]\\
-&amp; \leq \Bigg(\frac{2p}{2p-1}\Bigg)^{2p}\mathbb{E}[(L_{\lambda}(1+|Y_j^*|^2))^{p}]K_p(\Delta t)^{p}\\
-&amp; \leq \Bigg(\frac{2p}{2p-1}\Bigg)^{2p}\mathbb{E}[L_{\lambda}^p 2^{p-1}(1+|Y_j^*|^{2p})]K_p\Delta t(\Delta t)^{p-1}\\
-&amp; \leq \Bigg(\frac{2p}{2p-1}\Bigg)^{2p}2^{p-1}L_{\lambda}^pK_p\mathbb{E}[1+|Y_j^*|^{2p}]\Delta t.
+&amp; \leq \Bigg(\frac{2p}{2p-1}\Bigg)^{2p}\mathbb{E}[(L_{\lambda}(1+|Y_j^*|^2))^{p}]c_p(\Delta t)^{p}\\
+&amp; \leq \Bigg(\frac{2p}{2p-1}\Bigg)^{2p}\mathbb{E}[L_{\lambda}^p 2^{p-1}(1+|Y_j^*|^{2p})]c_p\Delta t(\Delta t)^{p-1}\\
+&amp; \leq \Bigg(\frac{2p}{2p-1}\Bigg)^{2p}2^{p-1}L_{\lambda}^pc_p\mathbb{E}[1+|Y_j^*|^{2p}]\Delta t.
 \end{aligned}
 \]</span></p>
 <p>Usando la constante <span class="math inline">\(A\)</span> del <a href="#lem-6.2" class="quarto-xref">Lema&nbsp;<span>6.2</span></a> se tiene que</p>
@@ -2257,14 +2257,14 @@ W(t_j+s) - W(t_j) = (W(t_j+s) - W(t_j+u)) + (W(t_j+u) - W(t_j)).
 <p>entonces</p>
 <p><span class="math display">\[
   \begin{aligned}
-\mathbb{E}\Bigg[\sup\limits_{0\leq s\leq \Delta t}|g(Y_j^*)\Delta W_j(s)|^{2p}\Bigg] &amp; \leq \Bigg(\frac{2p}{2p-1}\Bigg)^{2p}2^{p-1}L_{\lambda}^pK_p\mathbb{E}[1+|Y_j^*|^{2p}]\Delta t\\
-&amp; \leq  \Bigg(\frac{2p}{2p-1}\Bigg)^{2p}2^{p-1}L_{\lambda}^pK_p(1+A)\Delta t.
+\mathbb{E}\Bigg[\sup\limits_{0\leq s\leq \Delta t}|g(Y_j^*)\Delta W_j(s)|^{2p}\Bigg] &amp; \leq \Bigg(\frac{2p}{2p-1}\Bigg)^{2p}2^{p-1}L_{\lambda}^pc_p\mathbb{E}[1+|Y_j^*|^{2p}]\Delta t\\
+&amp; \leq  \Bigg(\frac{2p}{2p-1}\Bigg)^{2p}2^{p-1}L_{\lambda}^pc_p(1+A)\Delta t.
 \end{aligned}
 \]</span></p>
 <p>Bajo la misma metodología que se ha estado usando, los términos <span class="math inline">\(\displaystyle\Bigg(\frac{2p}{2p-1}\Bigg)^{2p}2^{p-1}L_{\lambda}^pK_p(1+A)\)</span> quedarán absorbidos por la constante <span class="math inline">\(C_1\)</span> de tal forma que de la desigualdad anterior se reduce</p>
 <p><span id="eq-6.101"><span class="math display">\[
   \begin{aligned}
-\mathbb{E}\Bigg[\sup\limits_{0\leq s\leq \Delta t}|g(Y_j^*)\Delta W_j(s)|^{2p}\Bigg] &amp; \leq  \Bigg(\frac{2p}{2p-1}\Bigg)^{2p}2^{p-1}L_{\lambda}^pK_p(1+A)\Delta t\\
+\mathbb{E}\Bigg[\sup\limits_{0\leq s\leq \Delta t}|g(Y_j^*)\Delta W_j(s)|^{2p}\Bigg] &amp; \leq  \Bigg(\frac{2p}{2p-1}\Bigg)^{2p}2^{p-1}L_{\lambda}^pc_p(1+A)\Delta t\\
 &amp; \leq C_1\Delta t.
 \end{aligned}
 \tag{6.94}\]</span></span></p>
@@ -2277,9 +2277,9 @@ W(t_j+s) - W(t_j) = (W(t_j+s) - W(t_j+u)) + (W(t_j+u) - W(t_j)).
 \begin{aligned}
   \mathbb{E}&amp;\Bigg[\sup\limits_{0\leq t\leq T}|\overline{Y}(t)|^{2p}\Bigg]\\
   &amp; \leq C_1\Bigg(1+\mathbb{E}\Bigg[\sup\limits_{0\leq n\Delta t\leq T}|Y_n|^{2p}\Bigg]\\
-  &amp; \qquad\qquad + \sum\limits_{j=0}^{N_T} \mathbb{E}\Bigg[\sup\limits_{0\leq s\leq \Delta t}\Bigg(|g(Y_j^*)\Delta W_j(s)|^{2p}\Bigg)\Bigg]\\
-  &amp; \qquad\qquad + \sum\limits_{j=0}^{N_T}\mathbb{E}\Bigg[\sup\limits_{0\leq s\leq \Delta t}\Bigg(|h(Y_j^*)\Delta \widetilde{N}_j(s)|^{2p}\Bigg)\Bigg]\Bigg)\\
-  &amp; \leq C_1\Bigg(1+A+\sum\limits_{j=0}^{N_T} C\Delta t + \sum\limits_{j=0}^{N_T} C\Delta t\Bigg)\\
+  &amp; \qquad\qquad + \sum\limits_{j=0}^{N_T-1} \mathbb{E}\Bigg[\sup\limits_{0\leq s\leq \Delta t}\Bigg(|g(Y_j^*)\Delta W_j(s)|^{2p}\Bigg)\Bigg]\\
+  &amp; \qquad\qquad + \sum\limits_{j=0}^{N_T-1}\mathbb{E}\Bigg[\sup\limits_{0\leq s\leq \Delta t}\Bigg(|h(Y_j^*)\Delta \widetilde{N}_j(s)|^{2p}\Bigg)\Bigg]\Bigg)\\
+  &amp; \leq C_1\Bigg(1+A+\sum\limits_{j=0}^{N_T-1} C\Delta t + \sum\limits_{j=0}^{N_T-1} C\Delta t\Bigg)\\
   &amp; = C_1(1+A+C_1 N_T\Delta t +  C_1N_T\Delta t).
 \end{aligned}
 \]</span></p>
