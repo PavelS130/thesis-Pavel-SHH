@@ -2158,60 +2158,46 @@ $$
 \end{aligned}
 $$ {#eq-6.94}
 
-Recordando la cota para el término $|Y_n^*|^2$ dada por la @eq-6.25 y sustituyendo por los términos de la eq-6.43 tenemos que
-
-$$
-  |Y_n^*|^2\leq \beta|Y_n|^2+\alpha\leq \widetilde{\beta}|Y_n|^2+\widetilde{\alpha}^2.
-$$
-
-Sustituyendo esto en la @eq-6.94
+Usando las cotas $|1-a/\theta|\leq 1$ y $a/\theta\leq 2$, se tiene $(1-a/\theta)^2\leq 1$ y $(a/\theta)^2\leq 4$. Sustituyendo
 
 $$
 \begin{aligned}
-  |\overline{Y}(t_n+s)|^2 & \leq 4\Bigg(\frac{1}{\theta^2}|Y_n^*|^2+\left(1+\frac{1}{\theta}\right)^2|Y_n|^2\\ 
-    & \qquad\quad + |g(Y_n^*)\Delta W_n(s)|^2+|h(Y_n^*)\Delta\widetilde{N}_n(s)|^2\Bigg)\\ 
-    & \leq 4\Bigg(\frac{1}{\theta^2}\left(\widetilde{\beta}|Y_n|^2+\widetilde{\alpha}^2\right)+\left(1+\frac{1}{\theta}\right)^2|Y_n|^2\\ 
-    & \qquad\quad + |g(Y_n^*)\Delta W_n(s)|^2+|h(Y_n^*)\Delta\widetilde{N}_n(s)|^2\Bigg)\\ 
-    & = 4\Bigg(\frac{\alpha}{\theta^2}+\left(\frac{\widetilde{\beta}}{\theta^2}\left(1+\frac{1}{\theta}\right)^2\right)|Y_n|^2\\ 
-    & \qquad\quad + |g(Y_n^*)\Delta W_n(s)|^2+|h(Y_n^*)\Delta\widetilde{N}_n(s)|^2\Bigg).
+  |\overline{Y}(t_n+s)|^2 & \leq 4\Bigg(|Y_n|^2+4|Y_n^*|^2 + |g(Y_n^*)\Delta W_n(s)|^2+|h(Y_n^*)\Delta\widetilde{N}_n(s)|^2\Bigg).
+\end{aligned}
+$$
+
+Aplicando la cota @eq-6.25 en la @eq-6.94
+
+$$
+\begin{aligned}
+  |\overline{Y}(t_n+s)|^2 & \leq 4\Bigg(|Y_n|^2+4(2|Y_n|^2+1) + |g(Y_n^*)\Delta W_n(s)|^2+|h(Y_n^*)\Delta\widetilde{N}_n(s)|^2\Bigg)\\
+  & = 4\Bigg(9|Y_n|^2+4 + |g(Y_n^*)\Delta W_n(s)|^2+|h(Y_n^*)\Delta\widetilde{N}_n(s)|^2\Bigg)\\ 
+  & \leq 36\Big[1+|Y_n|^2+|g(Y_n^*)\Delta W_n(s)|^2+|h(Y_n^*)\Delta\widetilde{N}_n(s)|^2\Big].
 \end{aligned}
 $$ {#eq-6.95}
 
-Definimos ahora la constante $C_1$ como se sigue
-
-$$
-  C_1:=\max\Bigg\{\frac{4\widetilde{\alpha}}{\theta^2},\frac{4\widetilde{\beta}}{\theta^2}+4\left(1+\frac{1}{\theta}\right),4\Bigg\}.
-$$
-
-De esta forma, la @eq-6.95 queda acotada de la forma
+Elevando a la potencia $p$ tenemos y aplicando el @lem-desgsumas
 
 $$
 \begin{aligned}
-|\overline{Y}(t_n+s)|^2 & \leq C_1\Bigg[1+|Y_n|^2+|g(Y_n^*)\Delta W_n(s)|^2\\ 
-&\qquad\quad\quad +|h(Y_n^*)\Delta\widetilde{N}_n(s)|^2\Bigg].
+|\overline{Y}(t_n+s)|^{2p} & \leq 36^p\Big[1+|Y_n|^2+|g(Y_n^*)\Delta W_n(s)|^2+|h(Y_n^*)\Delta\widetilde{N}_n(s)|^2\Big]^p\\
+& \leq 36^p\cdot 4^{p-1}\Big[1+|Y_n|^{2p}+|g(Y_n^*)\Delta W_n(s)|^{2p}+|h(Y_n^*)\Delta\widetilde{N}_n(s)|^{2p}\Big].
 \end{aligned}
-$$
+$$ 
 
-Notemos que esta nueva constante $C_1$ es independiente de $\Delta t$. Elevando a la potencia $p$ tenemos
+Definiendo a $C_1:=36^p\cdot 4^{p-1}$, obtenemos la cota 
 
 $$
-\begin{aligned}
-|\overline{Y}(t_n+s)|^{2p} & \leq C_1\Bigg[1+|Y_n|^2+|g(Y_n^*)\Delta W_n(s)|^2\\ 
-&\qquad\quad\quad +|h(Y_n^*)\Delta\widetilde{N}_n(s)|^2\Bigg]^p\\ 
-& \leq C_1\Bigg[4^{p-1}\Bigg(1+|Y_n|^{2p}+|g(Y_n^*)\Delta W_n(s)|^{2p}\\ 
-& \qquad\quad\quad + |h(Y_n^*)\Delta\widetilde{N}_n(s)|^{2p}\Bigg)\Bigg]\\ 
-& \leq C_1\Bigg(1+|Y_n|^{2p}+|g(Y_n^*)\Delta W_n(s)|^{2p}\\ 
-& \qquad\quad\quad + |h(Y_n^*)\Delta\widetilde{N}_n(s)|^{2p}\Bigg). 
-\end{aligned}
+|\overline{Y}(t_n+s)|^{2p} \leq C_1\Big[1+|Y_n|^{2p}+|g(Y_n^*)\Delta W_n(s)|^{2p}+|h(Y_n^*)\Delta\widetilde{N}_n(s)|^{2p}\Big].
 $$ {#eq-6.96}
 
-Al ser $4^{p-1}$ dependiente de $p$ es posible realizar los arreglos de tal forma que la constante $C_1$ pueda absorber dicho término, como se realizó en el @lem-6.2 con la constante $C$. Recordemos que $t_n=n\Delta t$, luego el intervalo $[0,T]$ se divide en $N_T+1$ subintervalos definidos por la malla de la forma
+Recordemos que $t_n=n\Delta t$, luego el intervalo $[0,T]$ se divide en $N_T+1$ subintervalos definidos por la malla de la forma
 
 $$
   [0,T]=[t_0,t_1)\cup [t_1,t_2)\cup\cdots\cup[t_{N_T-1},t_{N_T})\cup [t_{N_T},T). 
 $$
 
-Donde $N_T$ es el mayor entero tal que $N_T\Delta t\leq T$. Por otro lado, recordemos que para cualquier función real definida sobre un intervalo, en nuestro caso $[0,T]$, el supremo global coincide con el supremo de los supremos locales, es decir,
+Donde $N_T$ es el mayor entero tal que $N_T\Delta t\leq T$. Notemos que el último subintervalo es cerrado, $[t_{N_T},T]$, y en el extremo derecho se cumple que $\overline{Y}(T)=Y_{N_T}$, pues la extensión continua coincide con la solución numérica discreta en los puntos de la malla. Por otro lado, recordemos que para cualquier función real definida sobre un intervalo, en nuestro caso $[0,T]$, el supremo global coincide con el supremo de los supremos locales, es decir,
 
 $$
 \sup\limits_{0\leq t\leq T}|\overline{Y}(t)|^{2p}=\sup\limits_{0\leq n\Delta t\leq T}\Bigg(\sup\limits_{0\leq s\leq \Delta t}|\overline{Y}(t_n+s)|^{2p}\Bigg).
@@ -2233,13 +2219,7 @@ $$
 \end{aligned}
 $$ {#eq-6.97}
 
-Consideramos la @prp-intercambiosupremos. Tomando a
-
-$$
-  F(n,s)=|g(Y_n^*)\Delta W_n(s)|^{2p},
-$$
-
-entonces, al distribuir el segundo supremo de la @eq-6.97, notemos que para el tercer término, tenemos
+Consideramos la @prp-intercambiosupremos. Tomando a $F(n,s)=|g(Y_n^*)\Delta W_n(s)|^{2p}$, entonces, al distribuir el segundo supremo de la @eq-6.97, notemos que para el tercer término, tenemos
 
 $$
 \begin{aligned}
@@ -2266,21 +2246,21 @@ $$
 En nuestro caso los términos no negativos son $|g(Y_n^*)\Delta W_n(s)|^{2p}$ y $|h(Y_n^*)\Delta \widetilde{N}_n(s)|^{2p}$, además, notemos que el supremo sobre un conjunto discreto finito, $n\Delta t\in [0,T]$ o bien $n\in\{0,1,2,\ldots, N_T\}$ va a coincidir con el máximo, por lo tanto es valido usar la desigualdad mencionada, de tal forma que obtenemos
 
 $$
-  \sup\limits_{0\leq n\Delta t\leq T}|g(Y_n^*)\Delta W_n(s)|^{2p}\leq \sum\limits_{j=0}^{N_T} |g(Y_j^*)\Delta W_j(s)|^{2p}.
+  \sup\limits_{0\leq n\Delta t\leq T}|g(Y_n^*)\Delta W_n(s)|^{2p}\leq \sum\limits_{j=0}^{N_T-1} |g(Y_j^*)\Delta W_j(s)|^{2p}.
 $$
 
-De igual forma se tiene
+De manera similar se tiene
 
 $$
-  \sup\limits_{0\leq n\Delta t\leq T}|h(Y_n^*)\Delta \widetilde{N}_n(s)|^{2p}\leq \sum\limits_{j=0}^{N_T} |h(Y_j^*)\Delta \widetilde{N}_j(s)|^{2p}.
+  \sup\limits_{0\leq n\Delta t\leq T}|h(Y_n^*)\Delta \widetilde{N}_n(s)|^{2p}\leq \sum\limits_{j=0}^{N_T-1} |h(Y_j^*)\Delta \widetilde{N}_j(s)|^{2p}.
 $$
 
 Por lo tanto, @eq-6.98 y @eq-6.99 quedan de la forma
 
 $$
 \begin{aligned}
-  \sup\limits_{0\leq s\leq \Delta t}\Bigg(\sup\limits_{0\leq n\Delta t\leq T}|g(Y_n^*)\Delta W_n(s)|^{2p}\Bigg) & \leq \sup\limits_{0\leq s\leq \Delta t}\Bigg(\sum\limits_{j=0}^{N_T} |g(Y_j^*)\Delta W_j(s)|^{2p}\Bigg),\\ 
-  \sup\limits_{0\leq s\leq \Delta t}\Bigg(\sup\limits_{0\leq n\Delta t\leq T}|h(Y_n^*)\Delta \widetilde{N}_n(s)|^{2p}\Bigg)&\leq \sup\limits_{0\leq s\leq \Delta t}\Bigg(\sum\limits_{j=0}^{N_T} |h(Y_j^*)\Delta \widetilde{N}_j(s)|^{2p}\Bigg).
+  \sup\limits_{0\leq s\leq \Delta t}\Bigg(\sup\limits_{0\leq n\Delta t\leq T}|g(Y_n^*)\Delta W_n(s)|^{2p}\Bigg) & \leq \sup\limits_{0\leq s\leq \Delta t}\Bigg(\sum\limits_{j=0}^{N_T-1} |g(Y_j^*)\Delta W_j(s)|^{2p}\Bigg),\\ 
+  \sup\limits_{0\leq s\leq \Delta t}\Bigg(\sup\limits_{0\leq n\Delta t\leq T}|h(Y_n^*)\Delta \widetilde{N}_n(s)|^{2p}\Bigg)&\leq \sup\limits_{0\leq s\leq \Delta t}\Bigg(\sum\limits_{j=0}^{N_T-1} |h(Y_j^*)\Delta \widetilde{N}_j(s)|^{2p}\Bigg).
 \end{aligned}
 $$
 
@@ -2288,13 +2268,8 @@ De aquí, la @eq-6.97
 
 $$
 \begin{aligned}
-  \sup\limits_{0\leq t\leq T}&|\overline{Y}(t)|^{2p}= \sup\limits_{0\leq n\Delta t\leq T}\Bigg(\sup\limits_{0\leq s\leq \Delta t}|\overline{Y}(t_n+s)|^{2p}\Bigg)\\ 
-  & \leq C_1\sup\limits_{0\leq n\Delta t\leq T}\Bigg(1+|Y_n|^{2p}+ \sup\limits_{0\leq s\leq \Delta t} |g(Y_n^*)\Delta W_n(s)|^{2p}\\
-  & \qquad\qquad\qquad\qquad + \sup\limits_{0\leq s\leq \Delta t}|h(Y_n^*)\Delta\widetilde{N}_n(s)|^{2p}\Bigg)\\ 
-  & \leq C_1\Bigg(1+\sup\limits_{0\leq n\Delta t\leq T}|Y_n|^{2p}+ \sup\limits_{0\leq s\leq \Delta t}\Bigg(\sum\limits_{j=0}^{N_T} |g(Y_j^*)\Delta W_j(s)|^{2p}\Bigg)\\ 
-  & \qquad\quad\qquad + \sup\limits_{0\leq s\leq \Delta t}\Bigg(\sum\limits_{j=0}^{N_T} |h(Y_j^*)\Delta \widetilde{N}_j(s)|^{2p}\Bigg)\Bigg)\\ 
-  & = C_1\Bigg(1+\sup\limits_{0\leq n\Delta t\leq T}|Y_n|^{2p}+ \sum\limits_{j=0}^{N_T} \sup\limits_{0\leq s\leq \Delta t}\Bigg(|g(Y_j^*)\Delta W_j(s)|^{2p}\Bigg)\\ 
-  & \qquad\quad\qquad + \sum\limits_{j=0}^{N_T} \sup\limits_{0\leq s\leq \Delta t}\Bigg(|h(Y_j^*)\Delta \widetilde{N}_j(s)|^{2p}\Bigg)\Bigg).
+  \sup_{0\leq t\leq T}|\overline{Y}(t)|^{2p} & \leq C_1\Bigg(1+\sup_{0\leq n\Delta t\leq T}|Y_n|^{2p}+ \sum_{j=0}^{N_T-1} \sup_{0\leq s\leq \Delta t}\Big(|g(Y_j^*)\Delta W_j(s)|^{2p}\Big)\\ 
+  & \qquad\quad + \sum_{j=0}^{N_T-1} \sup_{0\leq s\leq \Delta t}\Big(|h(Y_j^*)\Delta \widetilde{N}_j(s)|^{2p}\Big)\Bigg).
 \end{aligned}
 $$
 
@@ -2302,44 +2277,47 @@ Tomando esperanza y aplicando la linealidad obtenemos
 
 $$
 \begin{aligned}
-  \mathbb{E}&\Bigg[\sup\limits_{0\leq t\leq T}|\overline{Y}(t)|^{2p}\Bigg]\\ 
-  & \leq C_1\Bigg(1+\mathbb{E}\Bigg[\sup\limits_{0\leq n\Delta t\leq T}|Y_n|^{2p}\Bigg]\\ 
-  & \qquad\qquad + \sum\limits_{j=0}^{N_T} \mathbb{E}\Bigg[\sup\limits_{0\leq s\leq \Delta t}\Bigg(|g(Y_j^*)\Delta W_j(s)|^{2p}\Bigg)\Bigg]\\ 
-  & \qquad\qquad + \sum\limits_{j=0}^{N_T}\mathbb{E}\Bigg[\sup\limits_{0\leq s\leq \Delta t}\Bigg(|h(Y_j^*)\Delta \widetilde{N}_j(s)|^{2p}\Bigg)\Bigg]\Bigg).
+\mathbb{E}\Bigg[\sup_{0\leq t\leq T}|\overline{Y}(t)|^{2p}\Bigg]
+& \leq C_1\Bigg(1+ \mathbb{E}\Bigg[\sup_{0\leq n\Delta t\leq T}|Y_n|^{2p}\Bigg]\\
+& \qquad + \sum_{j=0}^{N_T-1} \mathbb{E}\Bigg[\sup_{0\leq s\leq \Delta t}|g(Y_j^*)\Delta W_j(s)|^{2p}\Bigg]\\
+& \qquad + \sum_{j=0}^{N_T-1} \mathbb{E}\Bigg[\sup_{0\leq s\leq \Delta t}|h(Y_j^*)\Delta \widetilde{N}_j(s)|^{2p}\Bigg]\Bigg).
 \end{aligned}
 $$ {#eq-6.100}
 
-Puesto que $g(Y_j^*)\Delta W_j(s)=g(Y_j^*)(W(t_j+s)-W(t_j))$, veamos que es una martingala continua. Para ello, fijaremos un paso discreto mediante $j\in\{0,1,2,\ldots,N_T\}$ y definimos la siguiente filtración
+Para acotar los dos últimos sumandos de la @eq-6.100, aplicaremos el @thm-maximaldoob. Dado que ambos procesos son integrales estocásticas locales, es necesario garantizar previamente que satisfacen las condiciones de integrabilidad y la propiedad de martingala respecto de una filtración local. Procederemos primero para el término browniano. 
+
+Fijemos un paso discreto mediante $j\in\{0,1,2,\ldots,N_T-1\}$ y definimos la filtración local
 
 $$
   \mathcal{G}_s:=\mathcal{F}_{t_j+s},\qquad s\in [0,\Delta t].
 $$
 
-Para $0\leq s_1\leq s_2\leq \Delta t$, se tiene que $t_j+s_1\leq t_j+s_2$, al ser $\{\mathcal{F}_t\}$ una filtración, entonces por definición es creciente y por tanto
+Dado que $\{\mathcal{F}_t\}_{t\geq 0}$ satisface las condiciones usuales, filtración continua por la derecha y $\mathcal{F}_0$ contiene los conjuntos $\mathbb{P}$-nulos, esto garantiza que $\{\mathcal{G}_s\}_{s\in[0,\Delta t]}$ hereda dichas propiedades. 
 
-$$
-  \mathcal{F}_{t_j+s_1}\subset \mathcal{F}_{t_j+s_2},
-$$
+- $\textit{Filtración}:$ para $0\leq s_1\leq s_2\leq\Delta t$, se tiene $t_j+s_1\leq t_j+s_2$, con esto 
 
-esto equivale a $\mathcal{G}_{s_1}\subset \mathcal{G}_{s_2}$, por lo que $\{\mathcal{G}_s\}$ es una filtración. Recordemos que por construcción del método $\text{CSS}\theta$ la filtración $\mathcal{F}_t$ es continua por la derecha, es decir, satisface
-
-$$
-  \mathcal{F}_t=\bigcap\limits_{u>t}\mathcal{F}_u,\quad \forall t\geq 0. 
+$$ 
+\mathcal{G}_{s_1}=\mathcal{F}_{t_j+s_1}\subset \mathcal{F}_{t_j+s_2}=\mathcal{G}_{s_2}. 
 $$
 
-Note que para cualquier $s\in[0,\Delta t]$ se cumple
+- $\textit{Continuidad por la derecha}:$ para todo $s\in[0,\Delta t]$, 
 
 $$
-\mathcal{G}_s=\mathcal{F}_{t_j+s}=\bigcap\limits_{v>t_j+s}\mathcal{F}_v=\bigcap\limits_{u>s}\mathcal{F}_{t_j+u}=\bigcap\limits_{u>s}\mathcal{G}_u,
+\bigcap_{u>s}\mathcal{G}_u=\bigcap_{u>s}\mathcal{F}_{t_j+u}=\mathcal{F}_{t_j+s}=\mathcal{G}_s,
 $$
 
-por lo que $\{\mathcal{G}_s\}$ hereda la continuidad por la derecha de la filtración $\{\mathcal{F}_t\}$. Finalmente, por hipótesis $\mathcal{F}_0$ contiene todos los conjuntos $P$-nulos. Dado que $t_j\geq 0$ y la filtración es creciente, esto implica que $\mathcal{F}_0\subset\mathcal{F}_{t_j}=\mathcal{G}_0$, por lo tanto $\mathcal{G}_0$ también contiene los conjuntos $P$-nulos. Con esto la filtración $\{G\}_s$ esestá bien definida.
+donde en la segunda igualdad usamos la continuidad por la dereche de $\{\mathcal{F}_t\}$. 
 
-Luego como primer paso, demostraremos que $g(Y_j^*)\Delta W_j(s)$ es $\mathcal{G}_s$-medible para todo $s\in [0,\Delta t]$.
+- $\textit{Contención de conjuntos nulos}:$ como $\mathcal{F}_0\subset\mathcal{F}_{t_j}=\mathcal{G}_0$ y $\mathcal{F}_0$ contiene los conjuntos $\mathcal{P}$-nulos, por lo tanto $\mathcal{G}_0$ también los contiene.
+
+
+Con esto la filtración $\{G\}_s$ es una filtración que satisface las condiciones usuales.
+
+Luego como primer paso, demostraremos que $s\mapsto g(Y_j^*)\Delta W_j(s)=g(Y_j^*)(W(t_j+s)-W(t_j))$ es $\mathcal{G}_s$-medible para todo $s\in [0,\Delta t]$.
 
 Por construcción del método $\text{CSS}\theta$ sabemos que $Y_j$ y $Y_j^*$ son funciones medibles de los incrementos estocásticos hasta el tiempo $t$, por lo que podemos afirmar que $Y_j^*$ es $\mathcal{F}_{t_j}$-medible. Dado que $\mathcal{F}_{t_j}\subset \mathcal{F}_{t_j+s}=\mathcal{G}_s$, esto implica que $Y_j^*$ es $\mathcal{G}_s$-medible. Por ser $g(Y_j^*)$ composición de una función continua con una variable $\mathcal{G}_s$-medible, entonces $g(Y_j^*)$ también es $\mathcal{G}_s$-medible. Por definición de movimiento browniano, los incrementos, $\Delta W_j(s)$ son $\mathcal{F}_t$-medibles, por lo tanto, tambien son $\mathcal{G}_s$-medibles. El producto de variables $\mathcal{G}_s$-medibles, en nuestro caso, $g(Y_j^*)$ y $\Delta W_j(s)$, es $\mathcal{G}_s$-medible.
 
-Procedemos a demostrar que $g(Y_j^*)\Delta W_j(s)=g(Y_j^*)(W(t_j+s)-W(t_j))$ es integrable, es decir, que cumple
+Procedemos a demostrar que $g(Y_j^*)\Delta W_j(s)=g(Y_j^*)(W(t_j+s)-W(t_j))$ es integrable, es decir, satisface
 
 $$
 \mathbb{E}[|g(Y_j^*)\Delta W_j(s)|]=g(Y_j^*)(W(t_j+s)-W(t_j))<\infty, \quad \forall s\in [0,\Delta t].
@@ -2387,7 +2365,9 @@ $$
 \end{aligned}
 $$
 
-Por lo tanto, el proceso es integrable. Por último, debemos probar que posee la propiedad de martingala, es decir, para $0\leq u\leq s$ se debe cumplir
+Por lo tanto, el proceso es integrable. 
+
+Por último, debemos probar que posee la propiedad de martingala, es decir, para $0\leq u\leq s$ se debe cumplir
 
 $$
   \mathbb{E}[g(Y_j^*)\Delta W_j(s)|\mathcal{G}_u]= g(Y_j^*)\Delta W_j(u).
@@ -2432,13 +2412,13 @@ $$
   \mathbb{E}[g(Y_j^*)\Delta W_j(s)|\mathcal{G}_u]=g(Y_j^*)\mathbb{E}[\Delta W_j(s)|\mathcal{F}_{t_j+u}]=g(Y_j^*)\Delta W_j(u).
 $$
 
-Con esto, queda demostrado que dicho proceso posee la propiedad de martingala. Por lo que podemos concluir que $g(Y_j^*)\Delta W_j(s)$ es una martingala continua, lo que nos permite usar el @thm-maximaldoob al tercer término de la @eq-6.100
+Con esto, queda demostrado que dicho proceso posee la propiedad de martingala continua y cuadrado integrable respecto a la filtración $\{\mathcal{G}_s\}_{s\in[0,\Delta t]}$. Lo que nos permite aplicar el @thm-maximaldoob al tercer término de la @eq-6.100
 
 $$
   \mathbb{E}\Bigg[\sup\limits_{0\leq s\leq \Delta t}|g(Y_j^*)\Delta W_j(s)|^{2p}\Bigg]\leq \Bigg(\frac{2p}{2p-1}\Bigg)^{2p}\mathbb{E}[|g(Y_j^*)\Delta W_j(\Delta t)|^{2p}].
 $$
 
-Usando la linealidad del valor esperado a la ecuación anterior tenemos que
+Dado que $g(Y_j^*)$ es $\mathcal{F}_{t_j}$-medible y $\Delta W_j(\Delta t)$ es independiente de $\mathcal{F}_{t_j}$, la esperanza del producto se factoriza mediante 
 
 $$
 \begin{aligned}
@@ -2447,10 +2427,10 @@ $$
 \end{aligned}
 $$
 
-En el @lem-6.2 se abordó que el valor esperado del incremento browniano está acotado por una constante $c_p$ que depende únicamente de $p$, esto en @eq-6.49. Para nuestro caso, tenemos el caso continuo, por lo que mediante un análisis similar, es posible afirmar que existe una constante $K_p$ tal que solo depende de $p$ y que cumple
+Para el momento del incremento browniano, recordemos que en el @lem-6.2 se abordó que el valor esperado del incremento browniano está acotado por una constante $c_p$ que depende únicamente de $p$, esto en @eq-6.49. 
 
 $$
-  \mathbb{E}[|\Delta W_j(\Delta t)|^{2p}]\leq K_p(\Delta t)^p. 
+  \mathbb{E}[|\Delta W_j(\Delta t)|^{2p}]\leq c_p(\Delta t)^p. 
 $$
 
 Considerando que $\Delta t\leq 1$, esto a su vez implica que $(\Delta t)^{p-1}\leq 1$, además de usar la @eq-6.19 logramos obtener la siguiente cota
@@ -2458,9 +2438,9 @@ Considerando que $\Delta t\leq 1$, esto a su vez implica que $(\Delta t)^{p-1}\l
 $$
 \begin{aligned}
 \mathbb{E}\Bigg[\sup\limits_{0\leq s\leq \Delta t}|g(Y_j^*)\Delta W_j(s)|^{2p}\Bigg] & \leq \Bigg(\frac{2p}{2p-1}\Bigg)^{2p}\mathbb{E}[|g(Y_j^*)|^{2p}]\mathbb{E}[|\Delta W_j(\Delta t)|^{2p}]\\ 
-& \leq \Bigg(\frac{2p}{2p-1}\Bigg)^{2p}\mathbb{E}[(L_{\lambda}(1+|Y_j^*|^2))^{p}]K_p(\Delta t)^{p}\\
-& \leq \Bigg(\frac{2p}{2p-1}\Bigg)^{2p}\mathbb{E}[L_{\lambda}^p 2^{p-1}(1+|Y_j^*|^{2p})]K_p\Delta t(\Delta t)^{p-1}\\
-& \leq \Bigg(\frac{2p}{2p-1}\Bigg)^{2p}2^{p-1}L_{\lambda}^pK_p\mathbb{E}[1+|Y_j^*|^{2p}]\Delta t. 
+& \leq \Bigg(\frac{2p}{2p-1}\Bigg)^{2p}\mathbb{E}[(L_{\lambda}(1+|Y_j^*|^2))^{p}]c_p(\Delta t)^{p}\\
+& \leq \Bigg(\frac{2p}{2p-1}\Bigg)^{2p}\mathbb{E}[L_{\lambda}^p 2^{p-1}(1+|Y_j^*|^{2p})]c_p\Delta t(\Delta t)^{p-1}\\
+& \leq \Bigg(\frac{2p}{2p-1}\Bigg)^{2p}2^{p-1}L_{\lambda}^pc_p\mathbb{E}[1+|Y_j^*|^{2p}]\Delta t. 
 \end{aligned}
 $$
 
@@ -2474,8 +2454,8 @@ entonces
 
 $$
   \begin{aligned}
-\mathbb{E}\Bigg[\sup\limits_{0\leq s\leq \Delta t}|g(Y_j^*)\Delta W_j(s)|^{2p}\Bigg] & \leq \Bigg(\frac{2p}{2p-1}\Bigg)^{2p}2^{p-1}L_{\lambda}^pK_p\mathbb{E}[1+|Y_j^*|^{2p}]\Delta t\\ 
-& \leq  \Bigg(\frac{2p}{2p-1}\Bigg)^{2p}2^{p-1}L_{\lambda}^pK_p(1+A)\Delta t.
+\mathbb{E}\Bigg[\sup\limits_{0\leq s\leq \Delta t}|g(Y_j^*)\Delta W_j(s)|^{2p}\Bigg] & \leq \Bigg(\frac{2p}{2p-1}\Bigg)^{2p}2^{p-1}L_{\lambda}^pc_p\mathbb{E}[1+|Y_j^*|^{2p}]\Delta t\\ 
+& \leq  \Bigg(\frac{2p}{2p-1}\Bigg)^{2p}2^{p-1}L_{\lambda}^pc_p(1+A)\Delta t.
 \end{aligned}
 $$
 
@@ -2483,7 +2463,7 @@ Bajo la misma metodología que se ha estado usando, los términos $\displaystyle
 
 $$
   \begin{aligned}
-\mathbb{E}\Bigg[\sup\limits_{0\leq s\leq \Delta t}|g(Y_j^*)\Delta W_j(s)|^{2p}\Bigg] & \leq  \Bigg(\frac{2p}{2p-1}\Bigg)^{2p}2^{p-1}L_{\lambda}^pK_p(1+A)\Delta t\\ 
+\mathbb{E}\Bigg[\sup\limits_{0\leq s\leq \Delta t}|g(Y_j^*)\Delta W_j(s)|^{2p}\Bigg] & \leq  \Bigg(\frac{2p}{2p-1}\Bigg)^{2p}2^{p-1}L_{\lambda}^pc_p(1+A)\Delta t\\ 
 & \leq C_1\Delta t.
 \end{aligned}
 $$ {#eq-6.101}
@@ -2500,9 +2480,9 @@ $$
 \begin{aligned}
   \mathbb{E}&\Bigg[\sup\limits_{0\leq t\leq T}|\overline{Y}(t)|^{2p}\Bigg]\\ 
   & \leq C_1\Bigg(1+\mathbb{E}\Bigg[\sup\limits_{0\leq n\Delta t\leq T}|Y_n|^{2p}\Bigg]\\ 
-  & \qquad\qquad + \sum\limits_{j=0}^{N_T} \mathbb{E}\Bigg[\sup\limits_{0\leq s\leq \Delta t}\Bigg(|g(Y_j^*)\Delta W_j(s)|^{2p}\Bigg)\Bigg]\\ 
-  & \qquad\qquad + \sum\limits_{j=0}^{N_T}\mathbb{E}\Bigg[\sup\limits_{0\leq s\leq \Delta t}\Bigg(|h(Y_j^*)\Delta \widetilde{N}_j(s)|^{2p}\Bigg)\Bigg]\Bigg)\\ 
-  & \leq C_1\Bigg(1+A+\sum\limits_{j=0}^{N_T} C\Delta t + \sum\limits_{j=0}^{N_T} C\Delta t\Bigg)\\
+  & \qquad\qquad + \sum\limits_{j=0}^{N_T-1} \mathbb{E}\Bigg[\sup\limits_{0\leq s\leq \Delta t}\Bigg(|g(Y_j^*)\Delta W_j(s)|^{2p}\Bigg)\Bigg]\\ 
+  & \qquad\qquad + \sum\limits_{j=0}^{N_T-1}\mathbb{E}\Bigg[\sup\limits_{0\leq s\leq \Delta t}\Bigg(|h(Y_j^*)\Delta \widetilde{N}_j(s)|^{2p}\Bigg)\Bigg]\Bigg)\\ 
+  & \leq C_1\Bigg(1+A+\sum\limits_{j=0}^{N_T-1} C\Delta t + \sum\limits_{j=0}^{N_T-1} C\Delta t\Bigg)\\
   & = C_1(1+A+C_1 N_T\Delta t +  C_1N_T\Delta t). 
 \end{aligned}
 $$
