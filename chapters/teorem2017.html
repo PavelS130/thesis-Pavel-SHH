@@ -1421,7 +1421,7 @@ Y(t) = \sum_{n=0}^{N_T-1} Y_n^{*}1_{[t_n,t_{n+1})}(t),\qquad t\in [0,T],
 <p>Para el primer término de <a href="#eq-auxiliar004" class="quarto-xref">Ecuación&nbsp;<span>6.58</span></a> notemos que <span class="math inline">\(|h(Y_j^*)|^2\)</span> es <span class="math inline">\(\mathcal{F}_{t_j}\)</span>-medible, lo que permite factorizarlo fuera de la espranza condicional. Además por la desigualdad de Burkholder-Rosenthal (agregar aquí), sabemoos que <span class="math inline">\(\mathbb{E}[|\xi_j|^2]\leq c_{\lambda}\Delta t\)</span>, sustituyendo esto, obtenemos</p>
 <p><span class="math display">\[
 \begin{aligned}
-\mathbb{E} &amp; \Bigg[\Bigg(\sum_{j=0}^{M-1}\mathbb{E\Big[||h(Y_j^*)|^2\xi_j|^2|\mathcal{F}_{t_j}\Big]}\Bigg)^{p/2}\Bigg]\\
+\mathbb{E} &amp; \Bigg[\Bigg(\sum_{j=0}^{M-1}\mathbb{E}\Big[||h(Y_j^*)|^2\xi_j|^2|\mathcal{F}_{t_j}\Big]\Bigg)^{p/2}\Bigg]\\
 &amp; = \mathbb{E}\Bigg[\Bigg(\sum_{j=0}^{M-1}|h(Y_j^*)|^4\mathbb{E}[|\xi_j|^2]\Bigg)^{p/2}\Bigg]\\
 &amp; \leq \mathbb{E}\Bigg[\Bigg(c_{\lambda}\Delta t\sum_{j=0}^{M-1}|h(Y_j^*)|^4\Bigg)^{p/2}\Bigg]\\
 &amp; = c_{\lambda}^{p/2}\Delta t^{p/2}\mathbb{E}\Bigg[\Bigg(\sum_{j=0}^{M-1}|h(Y_j^*)|^4\Bigg)^{p/2}\Bigg].
