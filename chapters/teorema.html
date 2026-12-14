@@ -612,7 +612,7 @@ Z_1(t)-Z_0 = \int_0^t f(Z_0)\,ds + \int_0^t g(Z_0)\,dW(s) + \int_0^t h(Z_0)\,d\w
 \tag{4.8}\]</span></span></p>
 <p>Trabajaremos término por término. Primero notemos que la siguiente integral es de Lebesgue:</p>
 <p><span class="math display">\[
-    \int_0^s f(z_0)du = b(z_0) \int_0^s du = f(z_0)\cdot s
+    \int_0^s f(z_0)du = f(z_0) \int_0^s du = f(z_0)\cdot s
 \]</span></p>
 <p>Por lo tanto, tomando supremo sobre <span class="math inline">\(s\in[0,t]\)</span>, obtenemos</p>
 <p><span id="eq-4.011"><span class="math display">\[
@@ -934,7 +934,7 @@ d_n(t) \leq \frac{C_2(t)^n K_3^n}{n!}.
 <p><span class="math display">\[
     \|Z(s)-Z_n(s)\|_2\leq \|Z(s)-Z_m(s)\|_2+\|Z_m(s)-Z_n(s)\|_2.
 \]</span></p>
-<p>Tomando límite cuando <span class="math inline">\(m\rightarrow\infty\)</span> en ambos lados y utilizando lla convergencia en <span class="math inline">\(L^2\)</span> dada por la <a href="#eq-4.030" class="quarto-xref">Ecuación&nbsp;<span>4.28</span></a>, el primer término del lado derecho se anula. Además, dado que ya demostramos que la serie de cotas converge, el segundo término está acotado por la cola de la serie:</p>
+<p>Tomando límite cuando <span class="math inline">\(m\rightarrow\infty\)</span> en ambos lados y utilizando la convergencia en <span class="math inline">\(L^2\)</span> dada por la <a href="#eq-4.030" class="quarto-xref">Ecuación&nbsp;<span>4.28</span></a>, el primer término del lado derecho se anula. Además, dado que ya demostramos que la serie de cotas converge, el segundo término está acotado por la cola de la serie:</p>
 <p><span class="math display">\[
     \lim\limits_{m\rightarrow\infty} \|Z_m(s)-Z_n(s)\|_2\leq \lim\limits_{m\rightarrow\infty}\sum\limits_{r=n+1}^m\frac{C_2(t)^{r/2}K_3^{r/2}}{(r!)^{1/2}}=\sum\limits_{r=n+1}^{\infty}\frac{C_2(t)^{r/2}K_3^{r/2}}{(r!)^{1/2}}.
 \]</span></p>
@@ -1037,7 +1037,7 @@ Z_n(t) = Z_0 + \int_0^t f(Z_{n-1}(s-))\,ds &amp; + \int_0^t g(Z_{n-1}(s-))\,dW(s
 <p><span id="eq-4.044"><span class="math display">\[
 \begin{aligned}
 \mathbb{E} &amp; \left[\left|\int_0^t \big[h(Z(s-)) - h(Z_{n-1}(s-))\big]\,d\widetilde{N}(s)\right|^2\right]\\
-&amp; \leq \int_0^t \mathbb{E}\left[\big|h(Z(s-)) - h(Z_{n-1}(s-))\big|^2\right]\,ds.
+&amp; \leq \int_0^t \lambda\mathbb{E}\left[\big|h(Z(s-)) - h(Z_{n-1}(s-))\big|^2\right]\,ds.
 \end{aligned}
 \tag{4.33}\]</span></span></p>
 <p>Sustituyendo la <a href="#eq-4.042" class="quarto-xref">Ecuación&nbsp;<span>4.31</span></a>, <a href="#eq-4.043" class="quarto-xref">Ecuación&nbsp;<span>4.32</span></a> y <a href="#eq-4.044" class="quarto-xref">Ecuación&nbsp;<span>4.33</span></a> en la <a href="#eq-4.041" class="quarto-xref">Ecuación&nbsp;<span>4.30</span></a> y factorizando la constante <span class="math inline">\(C_1(t) = \max\{3t, 12, 12\lambda\}\)</span>, obtenemos</p>
