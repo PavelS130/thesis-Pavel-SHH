@@ -1094,7 +1094,7 @@ las condiciones de integrabilidad necesarias. Para <span class="math inline">\(X
 <p>Es fundamental observar la diferencia estructural entre ambas cotas:</p>
 <ul>
 <li><p>En el <span class="math inline">\(\textbf{caso browniano}\)</span> <a href="#eq-doobW" class="quarto-xref">Ecuación&nbsp;<span>3.5</span></a>, la tasa local es de orden <span class="math inline">\((\Delta t)^{r/2}\)</span>, lo cual refleja la naturaleza gaussiana de los incrementos y la regularidad de las trayectorias continuas.</p></li>
-<li><p>En el <span class="math inline">\(\textbf{caso de Poisson compensado}\)</span> <span class="citation" data-cites="eq:doobN">(<a href="referencias.html#ref-eq:doobN" role="doc-biblioref"><strong>eq:doobN?</strong></a>)</span>, la tasa local es de orden <span class="math inline">\(\Delta t\)</span> (independientemente de <span class="math inline">\(r\)</span>), lo cual es consecuencia directa de que el polinomio de momento central <span class="math inline">\(P_r(\lambda\,\Delta t)\)</span> tiene término dominante lineal en <span class="math inline">\(\Delta t\)</span> (<a href="#prp-momentoscentrales" class="quarto-xref">Proposición&nbsp;<span>3.2</span></a>).</p></li>
+<li><p>En el <span class="math inline">\(\textbf{caso de Poisson compensado}\)</span> <a href="#eq-doobN" class="quarto-xref">Ecuación&nbsp;<span>3.4</span></a>, la tasa local es de orden <span class="math inline">\(\Delta t\)</span> (independientemente de <span class="math inline">\(r\)</span>), lo cual es consecuencia directa de que el polinomio de momento central <span class="math inline">\(P_r(\lambda\,\Delta t)\)</span> tiene término dominante lineal en <span class="math inline">\(\Delta t\)</span> (<a href="#prp-momentoscentrales" class="quarto-xref">Proposición&nbsp;<span>3.2</span></a>).</p></li>
 </ul>
 </div>
 <div id="prp-BR" class="theorem proposition" style="text-align: justify">
@@ -1116,6 +1116,17 @@ las condiciones de integrabilidad necesarias. Para <span class="math inline">\(X
 <p><span id="eq-Q"><span class="math display">\[
 \mathbb{E}\,Q_M^p\leq C\,\Delta t\sum_{j&lt;M}\mathbb{E}|B_j|^p.
 \tag{3.8}\]</span></span></p>
+</div>
+<div id="prp-variacioncuadraticaintegral" class="theorem proposition" style="text-align: justify">
+<p><span class="theorem-title"><strong>Proposición 3.8</strong></span> Sea <span class="math inline">\(M_t=\int_0^t H_s\,d\widetilde{N}(s)\)</span>, donde <span class="math inline">\(H=(H_s)_{s\geq 0}\)</span> es un proceso predecible tal que las integrales estocásticas correspondientes están bien definidas. Entonces la variación cuadrática opcional <span class="math inline">\([M]_t\)</span> y la variación cuadrática predecible <span class="math inline">\(\langle M\rangle_t\)</span> satisfacen las identidades</p>
+<p><span class="math display">\[
+[M]_t=\int_0^t |H_s|^2\,dN(s),\qquad \langle M\rangle_t=\lambda\int_0^t|H_s|^2\,ds,
+\]</span></p>
+<p>donde <span class="math inline">\(N\)</span> es el proceso de Poisson subyacente de intensidad <span class="math inline">\(\lambda&gt;0\)</span> y <span class="math inline">\(\widetilde{N}(t)=N(t)-\lambda t\)</span> es su versión compensada.</p>
+<p>Para todo <span class="math inline">\(r\geq 2\)</span>, la estimación de tipo Kunita/Bichteler–Jacod establece la existencia de una constante <span class="math inline">\(C_r&gt;0\)</span> que depende únicamente de <span class="math inline">\(r\)</span>, tal que</p>
+<p><span id="eq-kunita"><span class="math display">\[
+\mathbb{E}\left[\sup_{s\leq t}|M_s|^r\right]\leq C_r\left[\mathbb{E}\left(\lambda\int_0^t |H_u|^2\,du\right)^{r/2}+\lambda\,\mathbb{E}\int_0^t|H_u|^r\,du\right].
+\tag{3.9}\]</span></span></p>
 </div>
 <div id="thm-BDG" class="theorem" style="text-align: justify">
 <p><span class="theorem-title"><strong>Teorema 3.16 (Desigualdad de Burkholder-Davis-Gundy)</strong></span> Sea <span class="math inline">\(M=(M_t)_{t\geq 0}\)</span> una martingala local càdlàg con <span class="math inline">\(M_0=0\)</span>, y sea <span class="math inline">\([M]_t\)</span> su variación cuadrática, es decir, el proceso creciente asociado a las fluctuaciones cuadráticas de <span class="math inline">\(M\)</span>, que incluye las contribuciones de sus saltos.</p>
