@@ -637,6 +637,42 @@ window.Quarto = {
 <p><span class="proof-title"><em>Demostración</em>. </span>Véase el capítulo Integration, de <span class="citation" data-cites="folland1999real">(<a href="referencias.html#ref-folland1999real" role="doc-biblioref">Folland 1999</a>)</span>.</p>
 </div>
 <div style="text-align: justify">
+<p>Una vez establecido el marco probabilístico y la estructura de filtración, resulta natural introducir herramientas específicas para el análisis de los procesos estocásticos que impulsarán las ecuaciones diferenciales de la <a href="teorem2017.html" class="quarto-xref"><span>Capítulo 6</span></a>. En particular, el proceso de Poisson, cuyos incrementos modelan los saltos abruptos en las EDEs con saltos, posee una estructura combinatoria notable que se codifica mediante los polinomios de Touchard. Estos polinomios, construidos a partir de los números de Stirling de segunda especie, permiten expresar de forma cerrada los momentos ordinarios y centrales del proceso de Poisson, lo cual será indispensable para establecer las tasas correctas de acotamiento.</p>
+</div>
+<div id="prp-touchard" class="theorem proposition" style="text-align: justify">
+<p><span class="theorem-title"><strong>Proposición 3.1 (Polinomios de Touchard y momentos ordinarios de Poisson)</strong></span> Sea <span class="math inline">\(Z_\mu\sim\mathrm{Poisson}(\mu)\)</span> con <span class="math inline">\(\mu\geq 0\)</span>. Para cada <span class="math inline">\(r\in\mathbb{N}\)</span>, defínase el <span class="math inline">\(\textit{polinomio de Touchard}\)</span> (o polinomio exponencial) mediante</p>
+<p><span class="math display">\[
+T_r(x):=\sum_{k=0}^{r}\begin{Bmatrix}r\\ k\end{Bmatrix}x^k,\qquad T_0(x)=1,
+\]</span></p>
+<p>donde <span class="math inline">\(\begin{Bmatrix}r\\ k\end{Bmatrix}\)</span> denota los números de Stirling de segunda especie. Entonces se cumple la identidad</p>
+<p><span class="math display">\[
+\mathbb{E}[Z_\mu^r]=T_r(\mu),\qquad \forall\, r\in\mathbb{N},\;\mu\geq 0.
+\]</span></p>
+<p>Equivalentemente, la función generadora de momentos satisface</p>
+<p><span class="math display">\[
+\mathbb{E}[e^{uZ_\mu}]=\exp\big(\mu(e^u-1)\big),\qquad u\in\mathbb{R}.
+\]</span></p>
+</div>
+<div class="proof" style="text-align: justify">
+<p><span class="proof-title"><em>Demostración</em>. </span>La identidad <span class="math inline">\(z^r=\sum_{k=0}^r\begin{Bmatrix}r\\k\end{Bmatrix}(z)_k\)</span>, donde <span class="math inline">\((z)_k=z(z-1)\cdots(z-k+1)\)</span> es el factorial descendente, combinada con la igualdad <span class="math inline">\(\mathbb{E}[(Z_\mu)_k]=\mu^k\)</span> (obtenida al sumar la serie de Poisson término a término), implica directamente que <span class="math inline">\(\mathbb{E}[Z_\mu^r]=T_r(\mu)\)</span>. La función generadora de momentos se deduce de la definición de la distribución de Poisson:</p>
+<p><span class="math display">\[
+\mathbb{E}[e^{uZ_\mu}]=\sum_{k=0}^\infty e^{uk}\frac{\mu^k e^{-\mu}}{k!}=e^{-\mu}\sum_{k=0}^\infty \frac{(\mu e^u)^k}{k!}=e^{-\mu}\cdot e^{\mu e^u}=\exp\big(\mu(e^u-1)\big).
+\]</span></p>
+<p>Vease referencia Privault 2011… (agregar aquí).</p>
+</div>
+<div style="text-align: justify">
+<p>A partir de la definición anterior y de los valores conocidos de los números de Stirling de segunda especie, los primeros polinomios de Touchard son:</p>
+<p><span class="math display">\[
+\begin{aligned}
+T_1(x)&amp;=x,\\
+T_2(x)&amp;=x+x^2,\\
+T_3(x)&amp;=x+3x^2+x^3,\\
+T_4(x)&amp;=x+7x^2+6x^3+x^4.
+\end{aligned}
+\]</span></p>
+<p>Estas expresiones explícitas proporcionan los momentos ordinarios del proceso de Poisson: por ejemplo, <span class="math inline">\(\mathbb{E}[Z_\mu]=\mu\)</span>, <span class="math inline">\(\mathbb{E}[Z_\mu^2]=\mu+\mu^2\)</span>, <span class="math inline">\(\mathbb{E}[Z_\mu^3]=\mu+3\mu^2+\mu^3\)</span> y <span class="math inline">\(\mathbb{E}[Z_\mu^4]=\mu+7\mu^2+6\mu^3+\mu^4\)</span>. Nótese que el término de menor grado en cada polinomio es siempre lineal en <span class="math inline">\(\mu\)</span>, propiedad que resultará fundamental al analizar el orden correcto de los incrementos del proceso de Poisson compensado en la proposición de momentos centrales (agregar aquí)</p>
+</div>
+<div style="text-align: justify">
 <p>En conjunto, las definiciones y los resultados de esta sección establecen el marco probabilístico necesario para abordar las ecuaciones diferenciales estocásticas con saltos. Las filtraciones describen la información disponible, los procesos adaptados y predecibles permiten formular las integrales estocásticas, los tiempos de paro facilitan las técnicas de localización, y los resultados de continuidad, completitud e integración proporcionan herramientas para estudiar sucesiones de aproximaciones y pasar al límite en estimaciones probabilísticas.</p>
 <p>Una vez definido el entorno probabilístico y la regularidad de las trayectorias, nos enfrentamos al reto de acotar las integrales y los momentos de estos procesos. Las propiedades de la medida y la completitud de <span class="math inline">\(L^2\)</span> nos aseguran que los límites existen, pero para demostrar que dichos límites son finitos y controlables, requerimos herramientas analíticas precisas. A continuación, se recopilan las desigualdades fundamentales que permitirán separar términos, acotar productos y controlar las colas de distribución en las demostraciones posteriores.</p>
 </div>
@@ -663,7 +699,7 @@ window.Quarto = {
 <p>Esta desigualdad es especialmente útil cuando se trabaja con integrales estocásticas que contienen tres términos (deriva, difusión y salto), como ocurre en la iteración de Picard y en el análisis de convergencia del método CSS<span class="math inline">\(\theta\)</span>. Permite descomponer el cuadrado de una suma en una suma de cuadrados, facilitando el acotamiento individual de cada componente.</p>
 </div>
 <div id="prp-intercambiosupremos" class="theorem proposition" style="text-align: justify">
-<p><span class="theorem-title"><strong>Proposición 3.1 (Intercambio de Supremos Iterados)</strong></span> Sean <span class="math inline">\(I\)</span> y <span class="math inline">\(J\)</span> conjuntos de índices no vacíos y sea <span class="math inline">\(F\colon I\times J\to\mathbb{R}\)</span> una función arbitraria. Entonces</p>
+<p><span class="theorem-title"><strong>Proposición 3.2 (Intercambio de Supremos Iterados)</strong></span> Sean <span class="math inline">\(I\)</span> y <span class="math inline">\(J\)</span> conjuntos de índices no vacíos y sea <span class="math inline">\(F\colon I\times J\to\mathbb{R}\)</span> una función arbitraria. Entonces</p>
 <p><span id="eq-3.01"><span class="math display">\[
 \sup_{i\in I}\left(\sup_{j\in J}F(i,j)\right)=\sup_{j\in J}\left(\sup_{i\in I}F(i,j)\right)=\sup_{(i,j)\in I\times J}F(i,j),
 \tag{3.1}\]</span></span></p>
@@ -711,7 +747,7 @@ I=\mathcal{N}_{\Delta t}=\{n\in\mathbb{N}_0:n\Delta t\le T\},\qquad J=[0,\Delta 
 <p>Afirmamos que ambos conjuntos son no vacíos, pues <span class="math inline">\(0\in\mathcal{N}_{\Delta t}\)</span> pues <span class="math inline">\(T&gt;0\)</span>, y <span class="math inline">\(0\in[0,\Delta t]\)</span>. Además la condición <span class="math inline">\(n\in\mathcal{N}_{\Delta t}\)</span> es equivalente a <span class="math inline">\(0\leq n\Delta t\leq T\)</span>. Aplicando <a href="#eq-3.01" class="quarto-xref">Ecuación&nbsp;<span>3.1</span></a> a esta selección de <span class="math inline">\(I\)</span> y <span class="math inline">\(J\)</span> se cumple <a href="#eq-3.02" class="quarto-xref">Ecuación&nbsp;<span>3.2</span></a>.</p>
 </div>
 <div id="prp-propsupremos" class="theorem proposition" style="text-align: justify">
-<p><span class="theorem-title"><strong>Proposición 3.2 (Propiedades del supremo)</strong></span> Sea <span class="math inline">\(I\)</span> un conjunto no vacío y sean <span class="math inline">\(f,g:I\to\mathbb{R}\)</span> funciones acotadas superiormente. Entonces,</p>
+<p><span class="theorem-title"><strong>Proposición 3.3 (Propiedades del supremo)</strong></span> Sea <span class="math inline">\(I\)</span> un conjunto no vacío y sean <span class="math inline">\(f,g:I\to\mathbb{R}\)</span> funciones acotadas superiormente. Entonces,</p>
 <p><span class="math display">\[
     \sup_{s\in I}\bigl(f(s)+g(s)\bigr)\leq\sup_{s\in I}f(s)+\sup_{s\in I}g(s).
 \]</span></p>
@@ -927,7 +963,7 @@ las condiciones de integrabilidad necesarias. Para <span class="math inline">\(X
 <p>con condición inicial <span class="math inline">\(X(0)=X_0\)</span>, donde <span class="math inline">\(W\)</span> es un movimiento browniano estándar, <span class="math inline">\(\widetilde{N}\)</span> es un proceso de Poisson compensado de intensidad <span class="math inline">\(\lambda&gt;0\)</span> y <span class="math inline">\(f,g,h:\mathbb{R}\to\mathbb{R}\)</span> son funciones medibles. Denotamos por <span class="math inline">\(X(t-)\)</span> el límite por la izquierda de la trayectoria en el instante <span class="math inline">\(t\)</span>.</p>
 </div>
 <div id="prp-reglasito" class="theorem proposition" style="text-align: justify">
-<p><span class="theorem-title"><strong>Proposición 3.3 (Reglas de multiplicación de Itô y variación cuadrática)</strong></span> Sean <span class="math inline">\(W(t)\)</span> un movimiento browniano estándar y <span class="math inline">\(\widetilde{N}(t) = N(t) - \lambda t\)</span> el proceso de Poisson compensado. Los procesos de variación cuadrática <span class="math inline">\([X, X]_t\)</span> y covariación <span class="math inline">\([X, Y]_t\)</span> para estos procesos, así como para el tiempo determinista <span class="math inline">\(t\)</span>, satisfacen propiedades fundamentales que, en la notación diferencial de Itô, se expresan mediante las siguientes reglas formales:</p>
+<p><span class="theorem-title"><strong>Proposición 3.4 (Reglas de multiplicación de Itô y variación cuadrática)</strong></span> Sean <span class="math inline">\(W(t)\)</span> un movimiento browniano estándar y <span class="math inline">\(\widetilde{N}(t) = N(t) - \lambda t\)</span> el proceso de Poisson compensado. Los procesos de variación cuadrática <span class="math inline">\([X, X]_t\)</span> y covariación <span class="math inline">\([X, Y]_t\)</span> para estos procesos, así como para el tiempo determinista <span class="math inline">\(t\)</span>, satisfacen propiedades fundamentales que, en la notación diferencial de Itô, se expresan mediante las siguientes reglas formales:</p>
 <ol type="1">
 <li><p><strong>Variación cuadrática del browniano:</strong> <span class="math inline">\(d[W, W]_t = dt\)</span>, lo que en notación diferencial se escribe como <span class="math inline">\((dW(t))^2 = dt\)</span>.</p></li>
 <li><p><strong>Variación cuadrática del Poisson compensado:</strong> <span class="math inline">\(d[\widetilde{N}, \widetilde{N}]_t = dN(t)\)</span>, es decir, <span class="math inline">\((d\widetilde{N}(t))^2 = dN(t)\)</span>.</p></li>
