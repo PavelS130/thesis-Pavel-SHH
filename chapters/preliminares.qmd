@@ -320,6 +320,119 @@ Véase el capítulo Integration, de [@folland1999real].
 
 :::{style="text-align: justify"}
 
+Una vez establecido el marco probabilístico y la estructura de filtración, resulta natural introducir herramientas específicas para el análisis de los procesos estocásticos que impulsarán las ecuaciones diferenciales de la @sec-cap6. En particular, el proceso de Poisson, cuyos incrementos modelan los saltos abruptos en las EDEs con saltos, posee una estructura combinatoria notable que se codifica mediante los polinomios de Touchard. Estos polinomios, construidos a partir de los números de Stirling de segunda especie, permiten expresar de forma cerrada los momentos ordinarios y centrales del proceso de Poisson, lo cual será indispensable para establecer las tasas correctas de acotamiento.
+
+:::
+
+:::{#prp-touchard style="text-align: justify"}
+
+## Polinomios de Touchard y momentos ordinarios de Poisson
+
+Sea $Z_\mu\sim\mathrm{Poisson}(\mu)$ con $\mu\geq 0$. Para cada $r\in\mathbb{N}$, defínase el $\textit{polinomio de Touchard}$ (o polinomio exponencial) mediante
+
+$$
+T_r(x):=\sum_{k=0}^{r}\begin{Bmatrix}r\\ k\end{Bmatrix}x^k,\qquad T_0(x)=1,
+$$
+
+donde $\begin{Bmatrix}r\\ k\end{Bmatrix}$ denota los números de Stirling de segunda especie. Entonces se cumple la identidad
+
+$$
+\mathbb{E}[Z_\mu^r]=T_r(\mu),\qquad \forall\, r\in\mathbb{N},\;\mu\geq 0.
+$$
+
+Equivalentemente, la función generadora de momentos satisface
+
+$$
+\mathbb{E}[e^{uZ_\mu}]=\exp\big(\mu(e^u-1)\big),\qquad u\in\mathbb{R}.
+$$
+
+:::
+
+::: {.proof style="text-align: justify"}
+
+La identidad $z^r=\sum_{k=0}^r\begin{Bmatrix}r\\k\end{Bmatrix}(z)_k$, donde $(z)_k=z(z-1)\cdots(z-k+1)$ es el factorial descendente, combinada con la igualdad $\mathbb{E}[(Z_\mu)_k]=\mu^k$ (obtenida al sumar la serie de Poisson término a término), implica directamente que $\mathbb{E}[Z_\mu^r]=T_r(\mu)$. La función generadora de momentos se deduce de la definición de la distribución de Poisson:
+
+$$
+\mathbb{E}[e^{uZ_\mu}]=\sum_{k=0}^\infty e^{uk}\frac{\mu^k e^{-\mu}}{k!}=e^{-\mu}\sum_{k=0}^\infty \frac{(\mu e^u)^k}{k!}=e^{-\mu}\cdot e^{\mu e^u}=\exp\big(\mu(e^u-1)\big).
+$$
+
+Vease  referencia Privault 2011... (agregar aquí). 
+
+:::
+
+:::{style="text-align: justify"}
+
+A partir de la definición anterior y de los valores conocidos de los números de Stirling de segunda especie, los primeros polinomios de Touchard son:
+
+$$
+\begin{aligned}
+T_1(x)&=x,\\
+T_2(x)&=x+x^2,\\
+T_3(x)&=x+3x^2+x^3,\\
+T_4(x)&=x+7x^2+6x^3+x^4.
+\end{aligned}
+$$
+
+Estas expresiones explícitas proporcionan los momentos ordinarios del proceso de Poisson: por ejemplo, $\mathbb{E}[Z_\mu]=\mu$, $\mathbb{E}[Z_\mu^2]=\mu+\mu^2$, $\mathbb{E}[Z_\mu^3]=\mu+3\mu^2+\mu^3$ y $\mathbb{E}[Z_\mu^4]=\mu+7\mu^2+6\mu^3+\mu^4$. Nótese que el término de menor grado en cada polinomio es siempre lineal en $\mu$, propiedad que resultará fundamental al analizar el orden correcto de los incrementos del proceso de Poisson compensado en la proposición de momentos centrales (agregar aquí)
+
+Una vez establecidos los momentos ordinarios del proceso de Poisson mediante los polinomios de Touchard, resulta natural estudiar los momentos centrales, es decir, los momentos del proceso centrado $Z_\mu - \mu$. Estos momentos centrales son los que aparecen de forma natural al trabajar con el proceso de Poisson compensado $\widetilde{N}(t) = N(t) - \lambda t$, cuyo análisis será indispensable en los Lemas 6.2 y 6.3 para establecer las tasas correctas de acotamiento de los términos de salto.
+
+:::
+
+:::{#prp-momentoscentrales style="text-align: justify"}
+
+## Momentos centrales y orden de los incrementos
+
+Defínase $P_r(\mu):=\mathbb{E}[(Z_\mu-\mu)^r]$. Mediante la fórmula del binomio se tiene
+
+$$
+P_r(\mu)=\sum_{k=0}^{r}\binom{r}{k}(-\mu)^{r-k}T_k(\mu),
+$$
+
+donde $T_k$ denota el $k$-ésimo polinomio de Touchard definido en la @prp-touchard. La función generadora $\exp(\mu(e^u-1-u))$ muestra que $P_r(\mu)$ cuenta particiones de $r$ elementos sin bloques unitarios, ponderadas por $\mu$ por bloque. En consecuencia, para $r\geq 2$, el polinomio $P_r(\mu)$ tiene coeficientes no negativos y su término de menor grado es lineal en $\mu$.
+
+:::
+
+::: {.proof style="text-align: justify"}
+
+La estructura combinatoria de $P_r(\mu)$ y la @eq-3.01 se establecen en Privault2011 (agregar aquí), donde se demuestra que la función generadora $\exp(\mu(e^u-1-u))$ codifica las particiones de $r$ elementos sin bloques unitarios. La extensión a órdenes reales $r\geq 2$ se obtiene mediante la desigualdad elemental $|x|^r\leq |x|^2+|x|^{2k}$, válida para cualquier entero $k$ con $2k\geq r$.
+
+:::
+
+:::{style="text-align: justify"}
+
+A partir de la estructura combinatoria descrita, los primeros polinomios de momento central son:
+
+$$
+\begin{aligned}
+P_2(\mu)&=\mu,\\
+P_4(\mu)&=\mu+3\mu^2,\\
+P_6(\mu)&=\mu+25\mu^2+15\mu^3.
+\end{aligned}
+$$
+
+Nótese que en cada caso el término de menor grado es lineal en $\mu$, en contraste con los polinomios de Touchard $T_r(\mu)$ donde el término de menor grado también es lineal pero los coeficientes de los términos superiores crecen de manera distinta. Esta propiedad será crucial al determinar el orden correcto de los incrementos del proceso de Poisson compensado.
+
+Para $0\leq s\leq \Delta t\leq 1$, escribiendo $\Delta\widetilde{N}_j(s):=\widetilde{N}(t_j+s)-\widetilde{N}(t_j)$, se cumple para $2k$ par:
+
+$$
+\mathbb{E}|\Delta\widetilde{N}_j(s)|^{2k}=P_{2k}(\lambda s)\leq P_{2k}(\lambda)\,s.
+$$ {#eq-3.01}
+
+La última desigualdad se sigue del hecho de que $P_{2k}(\mu)$ tiene coeficientes no negativos y carece de término constante (pues $P_{2k}(0)=0$ para $2k\geq 2$), de modo que $P_{2k}(\lambda s)\leq P_{2k}(\lambda)\,s$ para todo $s\in[0,1]$.
+
+Para cualquier real $r\geq 2$, eligiendo un entero $k$ con $2k\geq r$ y usando la desigualdad elemental $|x|^r\leq |x|^2+|x|^{2k}$, se obtiene la cota general
+
+$$
+\mathbb{E}|\Delta\widetilde{N}_j(s)|^r\leq \mathbb{E}|\Delta\widetilde{N}_j(s)|^2+\mathbb{E}|\Delta\widetilde{N}_j(s)|^{2k}\leq (\lambda+C_{k,\lambda})\,s= C_{r,\lambda}\,s,
+$$
+
+donde $C_{r,\lambda}:=\lambda+P_{2k}(\lambda)$ es una constante positiva que depende únicamente de $r$ y $\lambda$, pero es independiente de $s$ y de $\Delta t$.
+
+:::
+
+:::{style="text-align: justify"}
+
 En conjunto, las definiciones y los resultados de esta sección establecen el marco probabilístico necesario para abordar las ecuaciones diferenciales estocásticas con saltos. Las filtraciones describen la información disponible, los procesos adaptados y predecibles permiten formular las integrales estocásticas, los tiempos de paro facilitan las técnicas de localización, y los resultados de continuidad, completitud e integración proporcionan herramientas para estudiar sucesiones de aproximaciones y pasar al límite en estimaciones probabilísticas.
 
 Una vez definido el entorno probabilístico y la regularidad de las trayectorias, nos enfrentamos al reto de acotar las integrales y los momentos de estos procesos. Las propiedades de la medida y la completitud de $L^2$ nos aseguran que los límites existen, pero para demostrar que dichos límites son finitos y controlables, requerimos herramientas analíticas precisas. A continuación, se recopilan las desigualdades fundamentales que permitirán separar términos, acotar productos y controlar las colas de distribución en las demostraciones posteriores.
@@ -368,7 +481,7 @@ Esta desigualdad es especialmente útil cuando se trabaja con integrales estocá
 
 :::
 
-::: {#prp-intercambiosupremos style="text-align: justify"}
+:::{#prp-intercambiosupremos style="text-align: justify"}
 
 ## Intercambio de Supremos Iterados
 
@@ -377,7 +490,7 @@ $F\colon I\times J\to\mathbb{R}$ una función arbitraria. Entonces
 
 $$
 \sup_{i\in I}\left(\sup_{j\in J}F(i,j)\right)=\sup_{j\in J}\left(\sup_{i\in I}F(i,j)\right)=\sup_{(i,j)\in I\times J}F(i,j),
-$$ {#eq-3.01}
+$$ {#eq-3.02}
 
 donde los supremos se interpretan en $\mathbb{R}\cup\{-\infty,+\infty\}$. En particular, si $F$ está acotada superiormente en $I\times J$, los tres valores anteriores son reales finitos y coinciden.
 
@@ -391,13 +504,13 @@ Para toda función $F\colon \mathcal{N}_{\Delta t}\times[0,\Delta t]\to\mathbb{R
 
 $$
 \sup_{0\leq n\Delta t\leq T}\left(\sup_{0\leq s\leq \Delta t}F(n,s)\right)=\sup_{0\leq s\leq \Delta t}\left(\sup_{0\leq n\Delta t\leq T}F(n,s)\right)=\sup_{\substack{0\leq n\Delta t\leq T\\ 0\leq s\leq \Delta t}}F(n,s).
-$$ {#eq-3.02}
+$$ {#eq-3.03}
 
 :::
 
 ::: {.proof style="text-align: justify"}
 
-Demostraremos primero la @eq-3.01. Dado que $I\neq\emptyset$ y $J\neq\emptyset$, el conjunto $F(I\times J)$ es no vacío, por lo que su supremo está bien definido en $\mathbb{R}\cup\{-\infty,+\infty\}$. Definimos
+Demostraremos primero la @eq-3.02. Dado que $I\neq\emptyset$ y $J\neq\emptyset$, el conjunto $F(I\times J)$ es no vacío, por lo que su supremo está bien definido en $\mathbb{R}\cup\{-\infty,+\infty\}$. Definimos
 
 $$
 M:=\sup_{(i,j)\in I\times J}F(i,j),\qquad L:=\sup_{i\in I}\left(\sup_{j\in J}F(i,j)\right).
@@ -436,7 +549,7 @@ $$
 \sup_{j\in J}\left(\sup_{i\in I}F(i,j)\right)=M,
 $$
 
-lo que prueba @eq-3.01. Si $F$ está acotada superiormente, entonces $m<+\infty$; cómo $I\times J\neq\emptyset$, se tiene que $M>-\infty$, con esto los tres valores son finitos.
+lo que prueba @eq-3.02. Si $F$ está acotada superiormente, entonces $m<+\infty$; cómo $I\times J\neq\emptyset$, se tiene que $M>-\infty$, con esto los tres valores son finitos.
 
 Por último, tomemos 
 
@@ -444,7 +557,7 @@ $$
 I=\mathcal{N}_{\Delta t}=\{n\in\mathbb{N}_0:n\Delta t\le T\},\qquad J=[0,\Delta t].
 $$
 
-Afirmamos que ambos conjuntos son no vacíos, pues $0\in\mathcal{N}_{\Delta t}$ pues $T>0$, y $0\in[0,\Delta t]$. Además la condición $n\in\mathcal{N}_{\Delta t}$ es equivalente a $0\leq n\Delta t\leq T$. Aplicando @eq-3.01 a esta selección de $I$ y $J$ se cumple @eq-3.02.
+Afirmamos que ambos conjuntos son no vacíos, pues $0\in\mathcal{N}_{\Delta t}$ pues $T>0$, y $0\in[0,\Delta t]$. Además la condición $n\in\mathcal{N}_{\Delta t}$ es equivalente a $0\leq n\Delta t\leq T$. Aplicando @eq-3.02 a esta selección de $I$ y $J$ se cumple @eq-3.03.
 
 :::
 
@@ -1035,6 +1148,8 @@ $$
 Para martingalas con saltos, en cambio, no debe sustituirse automáticamente $[M]_t$ por $\langle M\rangle_t$: son procesos distintos y la formulación general de BDG utiliza la variación cuadrática opcional $[M]$. Esta distinción es importante al estudiar las integrales respecto del proceso de Poisson compensado.
 
 :::
+
+
 
 :::{style="text-align: justify"}
 
