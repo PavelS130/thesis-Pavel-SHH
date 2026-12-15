@@ -3201,7 +3201,7 @@ u &amp; := q+2,\\
 \Delta \widetilde{N}_n(t) &amp; :=\widetilde{N}(t)-\widetilde{N}(t_n).
 \end{aligned}
 \]</span></p>
-<p>Con estas manipulaciones es posible acotar de manera uniforme la <a href="#eq-6.155" class="quarto-xref">Ecuación&nbsp;<span>6.148</span></a> de tal forma que tenemos</p>
+<p>Con estas manipulaciones es posible acotar de manera uniforme la <a href="#eq-6.155" class="quarto-xref">Ecuación&nbsp;<span>6.148</span></a> obteniendo</p>
 <p><span id="eq-6.156"><span class="math display">\[
 \begin{aligned}
 |Y(t) &amp; - \overline{Y}(t)|^2\\
@@ -3210,148 +3210,61 @@ u &amp; := q+2,\\
 &amp; \qquad\qquad\quad +(1+|Y_n^*|^u)|\Delta \widetilde{N}_n(t)|^2\Bigg).
 \end{aligned}
 \tag{6.149}\]</span></span></p>
-<p>Recordemos que por construcción <span class="math inline">\(N_T\)</span> es el mayor entero tal que <span class="math inline">\(N_T\Delta t\leq T\)</span>, por lo que dicho intervalo se descompone en la unión finita de subintervalos, vale decir</p>
+<p>Al tomar valor esperado y aplicar la linealidad para descomponer en tres términos independientes a la desigualdad anterior, obtenemos</p>
 <p><span class="math display">\[
-[0,T]=\bigcup_{n=0}^{N_T-1}[t_n,t_{n+1}],
+\begin{aligned}
+\mathbb{E}\big[|Y(t) &amp; - \overline{Y}(t)|^2\big]\\
+&amp; \leq C_0\Bigg(\mathbb{E}\big[(1+|Y_n^*|^u)\big]\Delta t^2\\
+&amp; \qquad\qquad\quad +\mathbb{E}\big[(1+|Y_n^*|^u)|\Delta W_n(t)|^2\big]\\
+&amp; \qquad\qquad\quad +\mathbb{E}\big[(1+|Y_n^*|^u)|\Delta \widetilde{N}_n(t)|^2\big]\Bigg).
+\end{aligned}
 \]</span></p>
-<p>donde <span class="math inline">\(t_n=n\Delta t\)</span> y <span class="math inline">\(N_T\)</span> es finito para cualquier <span class="math inline">\(\Delta t&gt;0\)</span> fijo. Aplicando propiedades del supremo sobre uniones finitas es posible afirmar que</p>
+<p>Al utilizar la independencia de los incrementos <span class="math inline">\(\Delta W_n(t)\)</span> y <span class="math inline">\(\Delta\widetilde{N}_n(t)\)</span> respecto a <span class="math inline">\(\mathcal{F}_{t_n}\)</span> y en consecuencia también de <span class="math inline">\(Y_n^*\)</span> es posible factorizar la esperanza de los productos correspondientes, con esto tenemos</p>
 <p><span id="eq-6.157"><span class="math display">\[
-\sup_{0\leq t\leq T}|Y(t)-\overline{Y}(t)|^2=\max_{0\leq n\leq N_T-1}\left(\sup_{t_n\leq t\leq t_{n+1}}|Y(t)-\overline{Y}(t)|^2\right).
+\begin{aligned}
+\mathbb{E}\big[|Y(t) &amp; - \overline{Y}(t)|^2\big]\\
+&amp; \leq C_0\Bigg(\mathbb{E}\big[(1+|Y_n^*|^u)\big]\Delta t^2\\
+&amp; \qquad\qquad\quad +\mathbb{E}\big[(1+|Y_n^*|^u)|\big]\mathbb{E}\big[\Delta W_n(t)|^2\big]\\
+&amp; \qquad\qquad\quad +\mathbb{E}\big[(1+|Y_n^*|^u)|\big]\mathbb{E}\big[\Delta \widetilde{N}_n(t)|^2\big]\Bigg).
+\end{aligned}
 \tag{6.150}\]</span></span></p>
-<p>Si aplicamos dicha propiedad a la <a href="#eq-6.156" class="quarto-xref">Ecuación&nbsp;<span>6.149</span></a>, además de usar la independencia de los procesos <span class="math inline">\(W(t)\)</span>, <span class="math inline">\(\widetilde{N}(t)\)</span> y la variable <span class="math inline">\(Y_n^*\)</span> tenemos</p>
+<p>Para los términos <span class="math inline">\(\mathbb{E}\big[(1+|Y_n^*|^u)|\big]\)</span> podemos aplicar el <a href="#lem-6.2" class="quarto-xref">Lema&nbsp;<span>6.2</span></a> para acotar el momento de orden <span class="math inline">\(u\)</span> de <span class="math inline">\(Y_n^*\)</span> pues</p>
+<p><span class="math display">\[
+\mathbb{E}\big[|Y_n^*|^u\big]\leq \mathbb{E}\Bigg[\sup_{0\leq n\leq N_T}|Y_n^*|^{2p}\Bigg]\leq A,
+\]</span></p>
+<p>donde <span class="math inline">\(p\geq 2\)</span>, el cuál lo podemos elegir tal que <span class="math inline">\(u\leq 2p\)</span>, y <span class="math inline">\(A\)</span> es una constante independiente de <span class="math inline">\(\Delta t\)</span> y <span class="math inline">\(N_T\)</span>. Con esto</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbb{E}\big[(1+|Y_n^*|^u)\big]\Delta t^2 &amp; \leq A\Delta t^2\\
+&amp; \leq (1+A)\Delta t\\
+\mathbb{E}\big[(1+|Y_n^*|^u)\big]\mathbb{E}\big[\Delta W_n(t)|^2\big]&amp;\leq  (1+A)\mathbb{E}\big[\Delta W_n(t)|^2\big]\\
+\mathbb{E}\big[(1+|Y_n^*|^u)|\big]\mathbb{E}\big[\Delta \widetilde{N}_n(t)|^2\big]&amp;\leq (1+A)\mathbb{E}\big[\Delta \widetilde{N}_n(t)|^2\big].
+\end{aligned}
+\]</span></p>
+<p>Haciendo uso de la propiedad de los incrementos del movimiento browniano, tenemos que <span class="math inline">\(\mathbb{E}\big[\Delta W_n(t)|^2\big]=t-t_n\leq s\leq \Delta t\)</span>, mientras que para los incrementos del proceso de Poisson compensado <span class="math inline">\(\mathbb{E}\big[\Delta \widetilde{N}_n(t)|^2\big]\leq \lambda(t-t_n)=\lambda s\leq \lambda\Delta t\)</span>.</p>
+<p>Por lo tanto</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbb{E}\big[(1+|Y_n^*|^u)\big]\Delta t^2 &amp;\leq (1+A)\Delta t\\
+\mathbb{E}\big[(1+|Y_n^*|^u)\big]\mathbb{E}\big[\Delta W_n(t)|^2\big]&amp;\leq  (1+A)\Delta t\\
+\mathbb{E}\big[(1+|Y_n^*|^u)|\big]\mathbb{E}\big[\Delta \widetilde{N}_n(t)|^2\big]&amp;\leq (1+A)\lambda\Delta t.
+\end{aligned}
+\]</span></p>
+<p>Sustituyendo esto en la <a href="#eq-6.157" class="quarto-xref">Ecuación&nbsp;<span>6.150</span></a>, tenemos</p>
 <p><span id="eq-6.158"><span class="math display">\[
 \begin{aligned}
-\sup_{0\leq t\leq T} &amp; |Y(t) - \overline{Y}(t)|^2\\
-&amp; = \max_{0\leq n\leq N_T-1}\left(\sup_{t_n\leq t\leq t_{n+1}}|Y(t)-\overline{Y}(t)|^2\right)\\
-&amp; \leq C_0\Bigg(\left(1+\max_{0\leq n\leq N_T-1}\left(\sup_{t_n\leq t\leq t_{n+1}}|Y_n^*|^u\right)\right)\Delta t^2\\
-&amp; +\left(1+\max_{0\leq n\leq N_T-1}\left(\sup_{t_n\leq t\leq t_{n+1}}|Y_n^*|^u\right)\right)\max_{0\leq n\leq N_T-1}\left(\sup_{t_n\leq t\leq t_{n+1}}|\Delta W_n(t)|^2\right)\\
-&amp; +\left(1+\max_{0\leq n\leq N_T-1}\left(\sup_{t_n\leq t\leq t_{n+1}}|Y_n^*|^u\right)\right)\max_{0\leq n\leq N_T-1}\left(\sup_{t_n\leq t\leq t_{n+1}}|\Delta \widetilde{N}_n(t)|^2\right)\Bigg).
+\mathbb{E}\big[|Y(t) - \overline{Y}(t)|^2\big] &amp; \leq C_0\Big((1+A)\Delta t+(1+A)\Delta t+(1+A)\lambda\Delta t\Big)\\
+&amp; \leq C_0(1+A)(2+\lambda)\Delta t.
 \end{aligned}
 \tag{6.151}\]</span></span></p>
-<p>La variable <span class="math inline">\(Y_n^*\)</span> se define mediante la <a href="#eq-6.04" class="quarto-xref">Ecuación&nbsp;<span>6.4</span></a> como una suceción discreta de variables aleatorias, indeada por <span class="math inline">\(n\in\{0,1,\ldots,N_T\}\)</span>. Dado que el conjunto de índices <span class="math inline">\(\{0,1,\ldots, N_T\}\)</span> es finito, entonces el supremo sobre este conjunto discreto es exactamente igual al máximo, es decir</p>
+<p>Tomando supremo sobre <span class="math inline">\(t\in[0,T]\)</span>. Dado que la <a href="#eq-6.158" class="quarto-xref">Ecuación&nbsp;<span>6.151</span></a> es uniforme en <span class="math inline">\(t\)</span>, es decir, no depende de ningún subintervalo <span class="math inline">\([t_n,t_{n+1}]\)</span> ni de <span class="math inline">\(s\in[0,\Delta t]\)</span>, entonces el supremo preserva la desigualdad</p>
 <p><span class="math display">\[
-\sup_{0\leq t_n\leq T}|Y_n^*|^u=\max_{0\leq n\leq N_T}|Y_n^*|^u.
+\sup_{0\leq t\leq T}\mathbb{E}\big[|Y(t) - \overline{Y}(t)|^2\big] \leq C_0(1+A)(2+\lambda)\Delta t.
 \]</span></p>
-<p>Por la definición de la función escalonada <span class="math inline">\(Y(t)\)</span>, dada por la <a href="#eq-6.06" class="quarto-xref">Ecuación&nbsp;<span>6.6</span></a>, para cualquier tiempo <span class="math inline">\(t\)</span> que pertenezca al subintervalo <span class="math inline">\([t_n,t_{n+1})\)</span> la función es constante e igual a <span class="math inline">\(Y_n^*\)</span>, por lo que</p>
-<p><span class="math display">\[
-\sup_{t_n\leq t\leq t_{n+1}}|Y_n^*|^u= |Y_n^*|^u,\qquad \forall t\in [t_n,t_{n+1}).
-\]</span></p>
-<p>Más aún, tenemos que</p>
-<p><span class="math display">\[
-\max_{0\leq n\leq N_T-1}|Y_n^*|^u\leq \max_{0\leq n\leq N_T}|Y_n^*|^u.
-\]</span></p>
-<p>Por lo tanto</p>
-<p><span class="math display">\[
-\begin{aligned}
-  \max_{0\leq n\leq N_T-1}\left(\sup_{t_n\leq t\leq t_{n+1}}|Y_n^*|^u\right) &amp; = \max_{0\leq n\leq N_T-1}|Y_n^*|^u\\
-  &amp; \leq \max_{0\leq n\leq N_T}|Y_n^*|^u\\
-  &amp; = \sup_{0\leq t_n\leq T}|Y_n^*|^u.
-\end{aligned}
-\]</span></p>
-<p>Sustituyendo esto en la <a href="#eq-6.158" class="quarto-xref">Ecuación&nbsp;<span>6.151</span></a> tenemos</p>
+<p>Basta definir la constante <span class="math inline">\(E_2:=C_0(1+A)(2+\lambda)\)</span> para afirmar el primer inciso de nuestro lema</p>
 <p><span id="eq-6.159"><span class="math display">\[
-\begin{aligned}
-\sup_{0\leq t\leq T} &amp; |Y(t) - \overline{Y}(t)|^2\\
-&amp; \leq C_0\Bigg(\left(1+\sup_{0\leq t_n\leq T}|Y_n^*|^u\right)\Delta t^2\\
-&amp; +\left(1+\sup_{0\leq t_n\leq T}|Y_n^*|^u\right)\max_{0\leq n\leq N_T-1}\left(\sup_{t_n\leq t\leq t_{n+1}}|\Delta W_n(t)|^2\right)\\
-&amp; +\left(1+\sup_{0\leq t_n\leq T}|Y_n^*|^u\right)\max_{0\leq n\leq N_T-1}\left(\sup_{t_n\leq t\leq t_{n+1}}|\Delta \widetilde{N}_n(t)|^2\right)\Bigg).
-\end{aligned}
+\sup_{0\leq t\leq T}\mathbb{E}\big[|Y(t) - \overline{Y}(t)|^2\big] \leq E_2\Delta t.
 \tag{6.152}\]</span></span></p>
-<p>Notemos que el máximo de los supremos locales está acotado por la suma de todos los supremos locales, es decir</p>
-<p><span class="math display">\[
-\begin{aligned}
-\max_{0\leq n\leq N_T-1}\left(\sup_{t_n\leq t\leq t_{n+1}}|\Delta W_n(t)|^2\right) &amp; \leq \sum_{n=0}^{N_T-1}\left(\sup_{t_n\leq t\leq t_{n+1}}|\Delta W_n(t)|^2\right),\\
-\max_{0\leq n\leq N_T-1}\left(\sup_{t_n\leq t\leq t_{n+1}}|\Delta \widetilde{N}_n(t)|^2\right) &amp; \leq \sum_{n=0}^{N_T-1}\left(\sup_{t_n\leq t\leq t_{n+1}}|\Delta \widetilde{N}_n(t)|^2\right).
-\end{aligned}
-\]</span></p>
-<p>Sustituyendo estas desigualdades en la <a href="#eq-6.159" class="quarto-xref">Ecuación&nbsp;<span>6.152</span></a> tenemos</p>
-<p><span id="eq-6.160"><span class="math display">\[
-\begin{aligned}
-\sup_{0\leq t\leq T}|Y(t) &amp; - \overline{Y}(t)|^2\\
-&amp; \leq C_0\Bigg(\left(1+\sup_{0\leq t_n\leq T}|Y_n^*|^u\right)\Delta t^2\\
-&amp; +\left(1+\sup_{0\leq t_n\leq T}|Y_n^*|^u\right)\sum_{n=0}^{N_T-1}\left(\sup_{t_n\leq t\leq t_{n+1}}|\Delta W_n(t)|^2\right)\\
-&amp; +\left(1+\sup_{0\leq t_n\leq T}|Y_n^*|^u\right)\sum_{n=0}^{N_T-1}\left(\sup_{t_n\leq t\leq t_{n+1}}|\Delta \widetilde{N}_n(t)|^2\right)\Bigg).
-\end{aligned}
-\tag{6.153}\]</span></span></p>
-<p>Al tomar valor esperado a la <a href="#eq-6.160" class="quarto-xref">Ecuación&nbsp;<span>6.153</span></a> y usar las propiedades del valor esperado se tiene</p>
-<p><span id="eq-6.161"><span class="math display">\[
-\begin{aligned}
-\mathbb{E} &amp; \left[\sup_{0\leq t\leq T}|Y(t)-\overline{Y}(t)|^2\right]\\
-&amp; \leq C_0\Bigg(\mathbb{E}\left[\left(1+\sup_{0\leq t_n\leq T}|Y_n^*|^u\right)\Delta t^2\right]\\
-&amp; +\mathbb{E}\left[\left(1+\sup_{0\leq t_n\leq T}|Y_n^*|^u\right)\sum_{n=0}^{N_T-1}\left(\sup_{t_n\leq t\leq t_{n+1}}|\Delta W_n(t)|^2\right)\right]\\
-&amp; +\mathbb{E}\left[\left(1+\sup_{0\leq t_n\leq T}|Y_n^*|^u\right)\sum_{n=0}^{N_T-1}\left(\sup_{t_n\leq t\leq t_{n+1}}|\Delta \widetilde{N}_n(t)|^2\right)\right]\Bigg)\\
-&amp; = C_0\Bigg(\left(1+\mathbb{E}\left[\sup_{0\leq t_n\leq T}|Y_n^*|^u\right]\right)\Delta t^2\\
-&amp; +\left(1+\mathbb{E}\left[\sup_{0\leq t_n\leq T}|Y_n^*|^u\right]\right)\sum_{n=0}^{N_T-1}\mathbb{E}\left[\sup_{t_n\leq t\leq t_{n+1}}|\Delta W_n(t)|^2\right]\\
-&amp; +\left(1+\mathbb{E}\left[\sup_{0\leq t_n\leq T}|Y_n^*|^u\right]\right)\sum_{n=0}^{N_T-1}\mathbb{E}\left[\sup_{t_n\leq t\leq t_{n+1}}|\Delta \widetilde{N}_n(t)|^2\right]\Bigg).
-\end{aligned}
-\tag{6.154}\]</span></span></p>
-<p>Recordemos que <span class="math inline">\(u=q+2\)</span>, donde <span class="math inline">\(q\in\mathbb{Z}^+\)</span>, por lo tanto, es posible encontrar <span class="math inline">\(p\geq 2\)</span> tal que <span class="math inline">\(u\leq 2p\)</span>, con esto, por el <a href="#lem-6.2" class="quarto-xref">Lema&nbsp;<span>6.2</span></a>, existe una constante positiva <span class="math inline">\(A\)</span>, independiente de <span class="math inline">\(\Delta t\)</span> tal que</p>
-<p><span id="eq-6.162"><span class="math display">\[
-\mathbb{E}\left[\sup_{0\leq t_n\leq T}|Y_n^*|^u\right]\leq \mathbb{E}\left[\sup_{0\leq t_n\leq T}|Y_n^*|^{2p}\right]\leq A.
-\tag{6.155}\]</span></span></p>
-<p>Por otro lado, notemos que los términos <span class="math inline">\(\Delta W_n(t)\)</span> y <span class="math inline">\(\Delta \widetilde{N}_n(t)\)</span> son incrementos de los procesos de Wiener y Poisson compensado, respectivamente. Por las propiedades de estos procesos, se tiene que son martingalas continuas respecto a la filtración <span class="math inline">\((\mathcal{F}_t)_{t\geq t_n}\)</span>. Con esto, podemos hacer uso del <a href="preliminares.html#thm-maximaldoob" class="quarto-xref">Teorema&nbsp;<span>3.15</span></a>, de tal forma que</p>
-<p><span id="eq-6.163"><span class="math display">\[
-\begin{aligned}
-\mathbb{E}\left[\sup_{t_n\leq t\leq t_{n+1}}|\Delta W_n(t)|^2\right] &amp; \leq 4\mathbb{E}\left[|\Delta W_n(t_{n+1})|^2\right]\\
-&amp; = 4\mathbb{E}\left[|W(t_{n+1})-W(t_n)|^2\right]\\
-&amp; = 4\Delta t,
-\end{aligned}
-\tag{6.156}\]</span></span></p>
-<p>De manera similar, procedemos a usar el <a href="preliminares.html#thm-maximaldoob" class="quarto-xref">Teorema&nbsp;<span>3.15</span></a> para el proceso de Poisson compensado, obteniendo</p>
-<p><span class="math display">\[
-\begin{aligned}
-\mathbb{E}\left[\sup_{t_n\leq t\leq t_{n+1}}|\Delta \widetilde{N}_n(t)|^2\right] &amp; \leq 4\mathbb{E}\left[|\Delta \widetilde{N}_n(t_{n+1})|^2\right]\\
-&amp; = 4\mathbb{E}\left[|\widetilde{N}(t_{n+1})-\widetilde{N}(t_n)|^2\right].
-\end{aligned}
-\]</span></p>
-<p>Para calcular el valor esperado del incremento del proceso de Poisson compensado, recordemos que <span class="math inline">\(\widetilde{N}(t)=N(t)-\lambda t\)</span>, donde <span class="math inline">\(N(t)\)</span> es un proceso de Poisson con intensidad <span class="math inline">\(\lambda&gt;0\)</span>. Por lo tanto, tenemos</p>
-<p><span class="math display">\[
-\begin{aligned}
-\mathbb{E} &amp; \left[|\widetilde{N}(t_{n+1})-\widetilde{N}(t_n)|^2\right]\\
-&amp; = \mathbb{E}\left[|(N(t_{n+1})-N(t_n))-\lambda(t_{n+1}-t_n)|^2\right]\\
-&amp; = \mathbb{E}\left[|(N(t_{n+1})-N(t_n))-\lambda\Delta t|^2\right]\\
-&amp; = \mathbb{E}\left[|N(t_{n+1})-N(t_n)|^2\right] - 2\lambda\Delta t\mathbb{E}\left[N(t_{n+1})-N(t_n)\right] + (\lambda\Delta t)^2\\
-&amp; = \mathbb{E}\left[|N(t_{n+1})-N(t_n)|^2\right] - 2\lambda\Delta t(\lambda\Delta t) + (\lambda\Delta t)^2\\
-&amp; = \mathbb{E}\left[|N(t_{n+1})-N(t_n)|^2\right] - (\lambda\Delta t)^2.
-\end{aligned}
-\]</span></p>
-<p>Sabemos que para una variable Poisson con parametro <span class="math inline">\(\lambda\Delta t\)</span>, se tiene que</p>
-<p><span class="math display">\[
-\mathbb{E}[N(t_{n+1})-N(t_n)]=\lambda\Delta t,
-\]</span></p>
-<p>además <span class="math inline">\(\text{Var}(N(t_{n+1})-N(t_n))=\lambda\Delta t\)</span>. Por lo tanto, podemos escribir</p>
-<p><span class="math display">\[
-\begin{aligned}
-\mathbb{E}\left[|N(t_{n+1})-N(t_n)|^2\right] &amp; = \text{Var}(N(t_{n+1})-N(t_n)) + (\mathbb{E}[N(t_{n+1})-N(t_n)])^2 \\
-&amp; = \lambda\Delta t + (\lambda\Delta t)^2.
-\end{aligned}
-\]</span></p>
-<p>Sustituyendo esto en la expresión anterior, obtenemos</p>
-<p><span class="math display">\[
-\mathbb{E}\left[|\widetilde{N}(t_{n+1})-\widetilde{N}(t_n)|^2\right] = \lambda\Delta t + (\lambda\Delta t)^2 - (\lambda\Delta t)^2 = \lambda\Delta t.
-\]</span></p>
-<p>Por lo tanto</p>
-<p><span id="eq-6.164"><span class="math display">\[
-\begin{aligned}
-\mathbb{E}\left[\sup_{t_n\leq t\leq t_{n+1}}|\Delta \widetilde{N}_n(t)|^2\right] &amp; \leq 4\mathbb{E}\left[|\widetilde{N}(t_{n+1})-\widetilde{N}(t_n)|^2\right]\\
-&amp; = 4\lambda\Delta t.
-\end{aligned}
-\tag{6.157}\]</span></span></p>
-<p>Dado que <span class="math inline">\(\Delta t&lt;1\)</span> esto implica que <span class="math inline">\(\Delta t^2\leq \Delta t\)</span>, además condierando las cotas en la <a href="#eq-6.162" class="quarto-xref">Ecuación&nbsp;<span>6.155</span></a>, <a href="#eq-6.163" class="quarto-xref">Ecuación&nbsp;<span>6.156</span></a> y <a href="#eq-6.164" class="quarto-xref">Ecuación&nbsp;<span>6.157</span></a>, podemos sustituirlas en la <a href="#eq-6.161" class="quarto-xref">Ecuación&nbsp;<span>6.154</span></a>, obteniendo</p>
-<p><span class="math display">\[
-\begin{aligned}
-\mathbb{E} &amp; \left[\sup_{0\leq t\leq T}|Y(t)-\overline{Y}(t)|^2\right]\\
-&amp; \leq C_0\Bigg(\left(1+A\right)\Delta t^2 +\left(1+A\right)\sum_{n=0}^{N_T-1}4\Delta t\\
-&amp; \qquad\qquad+\left(1+A\right)\sum_{n=0}^{N_T-1}4\lambda\Delta t\Bigg)\\
-&amp; = C_0\Big(\left(1+A\right)\Delta t+\left(1+A\right)4N_T\Delta t\\
-&amp; \qquad\qquad+\left(1+A\right)4N_T\lambda\Delta t\Big)\\
-&amp; = C_0\left(1+A\right)\Big(1+4N_T+4N_T\lambda\Big)\Delta t.
-\end{aligned}
-\]</span></p>
-<p>Basta tomar a <span class="math inline">\(E = C_0\left(1+A\right)\Big(1+4N_T+4N_T\lambda\Big)\)</span>, de aquí se sigue que</p>
-<p><span class="math display">\[
-\mathbb{E}\Bigg[\sup_{0\leq t\leq T}|\overline{Y}(t)-X(t)|^2\Bigg]\leq E\Delta t.
-\]</span></p>
 </div>
 <section id="teorema-principal-de-convergencia-fuerte" class="level2" style="text-align: justify" data-number="6.4">
 <h2 data-number="6.4" class="anchored" data-anchor-id="teorema-principal-de-convergencia-fuerte"><span class="header-section-number">6.4</span> Teorema Principal de Convergencia Fuerte</h2>
@@ -3377,7 +3290,7 @@ E(t)=\overline{Y}(t)-X(t).
 X(t) &amp; = X_0+\int_0^t f_{\lambda}(X(s-))ds+\int_0^t g(X(s-))dW(s)\\
 &amp; \qquad\quad  + \int_0^t h(X(s-))d\widetilde{N}(s).
 \end{aligned}
-\tag{6.158}\]</span></span></p>
+\tag{6.153}\]</span></span></p>
 <p>Mientras que la aproximación continua <span class="math inline">\(\overline{Y}(t)\)</span> está definida en la <a href="#eq-6.08" class="quarto-xref">Ecuación&nbsp;<span>6.8</span></a>. Restando ambas expresiones integrales, obtenemos la representación integral del error</p>
 <p><span class="math display">\[
 \begin{aligned}
@@ -3391,7 +3304,7 @@ X(t) &amp; = X_0+\int_0^t f_{\lambda}(X(s-))ds+\int_0^t g(X(s-))dW(s)\\
   dE(t) &amp; = [f_{\lambda}(Y(t-))-f_{\lambda}(X(t-))]dt + [g(Y(t-))-g(X(t-))]dW(t)\\
   &amp; \qquad\qquad + [h(Y(t-))-h(X(t-))]d\widetilde{N}(t).
 \end{aligned}
-\tag{6.159}\]</span></span></p>
+\tag{6.154}\]</span></span></p>
 <p>Dado que <span class="math inline">\(E(t)\)</span> es una semimartingala càdlag en <span class="math inline">\(\mathbb{R}\)</span>, haremos uso del <a href="preliminares.html#thm-formulaito" class="quarto-xref">Teorema&nbsp;<span>3.14</span></a> para procesos con saltos. Para una función <span class="math inline">\(V\in C^2(\mathbb{R})\)</span>, esta fórmula descompone el diferencial <span class="math inline">\(dV(E(t))\)</span> en tres sumandos: la dinámica continua (deriva y difusión), la corrección de Itô debida a la variación cuadrática continua, y el efecto de los saltos discontinuos. Formalmente, se escribe como</p>
 <p><span id="eq-6.167"><span class="math display">\[
 \begin{aligned}
@@ -3399,8 +3312,8 @@ X(t) &amp; = X_0+\int_0^t f_{\lambda}(X(s-))ds+\int_0^t g(X(s-))dW(s)\\
   &amp; \quad + \underbrace{\Big[V(E(t-)+\Delta E(t))-V(E(t-))}_{\text{salto}}\\
   &amp; \qquad\qquad\qquad\quad\underbrace{-V'(E(t-))\Delta E(t)\Big]dN(t)}_{\text{salto}}
 \end{aligned}
-\tag{6.160}\]</span></span></p>
-<p>En nuestro caso, para aplicar la fórmula de Itô usaremos la función <span class="math inline">\(V(E)=E^2\)</span>, la cuál pertenece a <span class="math inline">\(C^2(\mathbb{R})\)</span> con primera y segunda derivada dadas por <span class="math inline">\(V'(E)=2E\)</span> y <span class="math inline">\(V''(E)=2\)</span> respectivamente. Por lo que, al sustituir dichas derivadas en el término de salto en la <a href="#eq-6.167" class="quarto-xref">Ecuación&nbsp;<span>6.160</span></a> la expresión se simplifica de la siguiente forma</p>
+\tag{6.155}\]</span></span></p>
+<p>En nuestro caso, para aplicar la fórmula de Itô usaremos la función <span class="math inline">\(V(E)=E^2\)</span>, la cuál pertenece a <span class="math inline">\(C^2(\mathbb{R})\)</span> con primera y segunda derivada dadas por <span class="math inline">\(V'(E)=2E\)</span> y <span class="math inline">\(V''(E)=2\)</span> respectivamente. Por lo que, al sustituir dichas derivadas en el término de salto en la <a href="#eq-6.167" class="quarto-xref">Ecuación&nbsp;<span>6.155</span></a> la expresión se simplifica de la siguiente forma</p>
 <p><span class="math display">\[
 \begin{aligned}
   V(E(t-)+\Delta E(t)) &amp; - V(E(t-))-V'(E(t-))\Delta E(t)\\
@@ -3408,11 +3321,11 @@ X(t) &amp; = X_0+\int_0^t f_{\lambda}(X(s-))ds+\int_0^t g(X(s-))dW(s)\\
   &amp; = (\Delta E(t))^2
 \end{aligned}
 \]</span></p>
-<p>Sustituyendo las derivadas de la función <span class="math inline">\(V(E)\)</span>, la <a href="#eq-6.167" class="quarto-xref">Ecuación&nbsp;<span>6.160</span></a> se simplifica de la siguiente manera con <span class="math inline">\(V(E(t))=E(t)^2\)</span></p>
+<p>Sustituyendo las derivadas de la función <span class="math inline">\(V(E)\)</span>, la <a href="#eq-6.167" class="quarto-xref">Ecuación&nbsp;<span>6.155</span></a> se simplifica de la siguiente manera con <span class="math inline">\(V(E(t))=E(t)^2\)</span></p>
 <p><span id="eq-6.168"><span class="math display">\[
 d(E(t)^2)=2E(t-)dE(t)+(dE(t))^2+(\Delta E(t))^2dN(t).
-\tag{6.161}\]</span></span></p>
-<p>De la <a href="#eq-6.166" class="quarto-xref">Ecuación&nbsp;<span>6.159</span></a> definimos la siguiente notación</p>
+\tag{6.156}\]</span></span></p>
+<p>De la <a href="#eq-6.166" class="quarto-xref">Ecuación&nbsp;<span>6.154</span></a> definimos la siguiente notación</p>
 <ul>
 <li><p><span class="math inline">\(A(t)=f_{\lambda}(Y(t-))-f_{\lambda}(X(t-))\)</span>,</p></li>
 <li><p><span class="math inline">\(B(t)= g(Y(t-))-g(X(t-))\)</span>,</p></li>
@@ -3425,12 +3338,12 @@ d(E(t)^2)=2E(t-)dE(t)+(dE(t))^2+(\Delta E(t))^2dN(t).
 &amp; \qquad +2A(t)B(t)dt\cdot dW(t)+2A(t)C(t)dt\cdot d\widetilde{N}(t)\\
 &amp; \qquad\quad + 2B(t)C(t)dW(t)\cdot d\widetilde{N}(t).
 \end{aligned}
-\tag{6.162}\]</span></span></p>
+\tag{6.157}\]</span></span></p>
 <p>Haciendo uso de la <a href="preliminares.html#prp-reglasito" class="quarto-xref">Proposición&nbsp;<span>3.5</span></a> podemos afirmar que <span class="math inline">\((dt)^2=0\)</span>, <span class="math inline">\(dt\cdot dW(t)=0\)</span>, <span class="math inline">\(dt\cdot d\widetilde{N}(t)=0\)</span>, <span class="math inline">\(dW(t)\cdot d\widetilde{N}(t)=0\)</span>, mientras que <span class="math inline">\((dW(t))^2=dt\)</span>, por la definición del proceso de Poisson compensado se tiene</p>
 <p><span class="math display">\[
 (d\widetilde{N}(t))^2=(dN(t))^2-2\lambda dN(t)dt+\lambda^2(dt)^2.
 \]</span></p>
-<p>Usando propiedades del proceso de Poisson tenemos que <span class="math inline">\((dN(t))^2=dN(t)\)</span>, mientras que por la <a href="preliminares.html#prp-reglasito" class="quarto-xref">Proposición&nbsp;<span>3.5</span></a> <span class="math inline">\(dN(t)\cdot dt=0\)</span>, por tanto <span class="math inline">\((d\widetilde{N}(t))^2=dN(t)\)</span>, la <a href="#eq-6.169" class="quarto-xref">Ecuación&nbsp;<span>6.162</span></a> queda de la forma</p>
+<p>Usando propiedades del proceso de Poisson tenemos que <span class="math inline">\((dN(t))^2=dN(t)\)</span>, mientras que por la <a href="preliminares.html#prp-reglasito" class="quarto-xref">Proposición&nbsp;<span>3.5</span></a> <span class="math inline">\(dN(t)\cdot dt=0\)</span>, por tanto <span class="math inline">\((d\widetilde{N}(t))^2=dN(t)\)</span>, la <a href="#eq-6.169" class="quarto-xref">Ecuación&nbsp;<span>6.157</span></a> queda de la forma</p>
 <p><span class="math display">\[
 (dE(t))^2 = B^2(t)dt+C^2(t)dN(t),
 \]</span></p>
@@ -3440,8 +3353,8 @@ d(E(t)^2)=2E(t-)dE(t)+(dE(t))^2+(\Delta E(t))^2dN(t).
 (dE(t))^2 &amp; =(g(Y(t-))-g(X(t-)))^2dt\\
 &amp; \qquad\qquad\qquad+(h(Y(t-))-h(X(t-)))^2dN(t).
 \end{aligned}
-\tag{6.163}\]</span></span></p>
-<p>Falta interpretar el término <span class="math inline">\(\Delta e(t)\)</span> en la <a href="#eq-6.168" class="quarto-xref">Ecuación&nbsp;<span>6.161</span></a>. Este operador se define mediante</p>
+\tag{6.158}\]</span></span></p>
+<p>Falta interpretar el término <span class="math inline">\(\Delta e(t)\)</span> en la <a href="#eq-6.168" class="quarto-xref">Ecuación&nbsp;<span>6.156</span></a>. Este operador se define mediante</p>
 <p><span class="math display">\[
 \Delta E(t):=E(t)-E(t-),
 \]</span></p>
@@ -3449,20 +3362,20 @@ d(E(t)^2)=2E(t-)dE(t)+(dE(t))^2+(\Delta E(t))^2dN(t).
 <p><span class="math display">\[
 \Delta E(t)=\Delta \overline{Y}(t)-\Delta X(t).
 \]</span></p>
-<p>Recordemos que el momento inicial <span class="math inline">\(X_0\)</span> y <span class="math inline">\(Y_0\)</span> es determinista y constante en el tiempo, por lo que <span class="math inline">\(\Delta(X_0)=0\)</span> y <span class="math inline">\(\Delta(Y_0)=0\)</span>. Para las integrales de Lebesgue de la solución exacta en su forma integral y la aproximación continua <span class="math inline">\(\overline{Y}(t)\)</span> dadas en <a href="#eq-6.165" class="quarto-xref">Ecuación&nbsp;<span>6.158</span></a> y <a href="#eq-6.08" class="quarto-xref">Ecuación&nbsp;<span>6.8</span></a> respectivamente tienen trayectorias continuas casi seguramente, por lo que al aplicar el operador <span class="math inline">\(\Delta\)</span> a dichas integrales tenemos que</p>
+<p>Recordemos que el momento inicial <span class="math inline">\(X_0\)</span> y <span class="math inline">\(Y_0\)</span> es determinista y constante en el tiempo, por lo que <span class="math inline">\(\Delta(X_0)=0\)</span> y <span class="math inline">\(\Delta(Y_0)=0\)</span>. Para las integrales de Lebesgue de la solución exacta en su forma integral y la aproximación continua <span class="math inline">\(\overline{Y}(t)\)</span> dadas en <a href="#eq-6.165" class="quarto-xref">Ecuación&nbsp;<span>6.153</span></a> y <a href="#eq-6.08" class="quarto-xref">Ecuación&nbsp;<span>6.8</span></a> respectivamente tienen trayectorias continuas casi seguramente, por lo que al aplicar el operador <span class="math inline">\(\Delta\)</span> a dichas integrales tenemos que</p>
 <p><span id="eq-6.171"><span class="math display">\[
 \begin{aligned}
   \Delta \left(\int_0^t f_{\lambda}(X(s-))ds\right) &amp; =0,\\
   \Delta \left(\int_0^t f_{\lambda}(Y(s-))ds\right) &amp; =0.
 \end{aligned}
-\tag{6.164}\]</span></span></p>
+\tag{6.159}\]</span></span></p>
 <p>De igual forma, bajo las hipótesis de los coeficientes de Lipschitz, los términos de integrales respecto al movimiento browniano admiten una versión con trayectorias continuas casi seguramente, por lo que no presentan discontinuidades. Con esto</p>
 <p><span id="eq-6.172"><span class="math display">\[
 \begin{aligned}
   \Delta\left(\int_0^t g(X(s-))dW(s)\right)&amp;=0\\
   \Delta\left(\int_0^t g(Y(s-))dW(s)\right)&amp;=0
 \end{aligned}
-\tag{6.165}\]</span></span></p>
+\tag{6.160}\]</span></span></p>
 <p>La integral estocástica con respecto a un proceso de Poisson es un proceso que permanece constante entre los eventos de salto y solo cambia exactamente cuando <span class="math inline">\(N(t)\)</span> registra un salto. Con esto, el tamaño del salto de la integral en cualquier instante <span class="math inline">\(t\)</span> es el valor de la función, en nuestro caso, <span class="math inline">\(h(x)\)</span> justo antes de que ocurra el evento, multiplicado por la magnitud del salto del proceso de Poisson, es decir</p>
 <p><span class="math display">\[
 \begin{aligned}
@@ -3476,8 +3389,8 @@ d(E(t)^2)=2E(t-)dE(t)+(dE(t))^2+(\Delta E(t))^2dN(t).
   \Delta \left(\int_0^t h(X(s-))d\widetilde{N}(s)\right) &amp; = h(X(t-))\Delta N(t),\\
    \Delta \left(\int_0^t h(Y(s-))d\widetilde{N}(s)\right) &amp; = h(Y(t-))\Delta N(t).
 \end{aligned}  
-\tag{6.166}\]</span></span></p>
-<p>Aplicando el operador de salto a la solución exacta en la <a href="#eq-6.165" class="quarto-xref">Ecuación&nbsp;<span>6.158</span></a> y considerar <a href="#eq-6.171" class="quarto-xref">Ecuación&nbsp;<span>6.164</span></a>, <a href="#eq-6.172" class="quarto-xref">Ecuación&nbsp;<span>6.165</span></a> y <a href="#eq-6.173" class="quarto-xref">Ecuación&nbsp;<span>6.166</span></a></p>
+\tag{6.161}\]</span></span></p>
+<p>Aplicando el operador de salto a la solución exacta en la <a href="#eq-6.165" class="quarto-xref">Ecuación&nbsp;<span>6.153</span></a> y considerar <a href="#eq-6.171" class="quarto-xref">Ecuación&nbsp;<span>6.159</span></a>, <a href="#eq-6.172" class="quarto-xref">Ecuación&nbsp;<span>6.160</span></a> y <a href="#eq-6.173" class="quarto-xref">Ecuación&nbsp;<span>6.161</span></a></p>
 <p><span class="math display">\[
 \begin{aligned}
 \Delta X(t) &amp; = \Delta (X_0)+\Delta\left(\int_0^t f_{\lambda}(X(s-))ds\right)\\
@@ -3508,8 +3421,8 @@ d(E(t)^2)=2E(t-)dE(t)+(dE(t))^2+(\Delta E(t))^2dN(t).
   (\Delta E(t))^2 &amp; = [h(Y(t-))-h(X(t-))]^2(\Delta N(t))^2\\
   &amp; = [h(Y(t-))-h(X(t-))]^2\Delta N(t)
 \end{aligned}
-\tag{6.167}\]</span></span></p>
-<p>Sustituyendo <a href="#eq-6.166" class="quarto-xref">Ecuación&nbsp;<span>6.159</span></a>, <a href="#eq-6.170" class="quarto-xref">Ecuación&nbsp;<span>6.163</span></a> y <a href="#eq-6.174" class="quarto-xref">Ecuación&nbsp;<span>6.167</span></a> en la <a href="#eq-6.168" class="quarto-xref">Ecuación&nbsp;<span>6.161</span></a> tenemos</p>
+\tag{6.162}\]</span></span></p>
+<p>Sustituyendo <a href="#eq-6.166" class="quarto-xref">Ecuación&nbsp;<span>6.154</span></a>, <a href="#eq-6.170" class="quarto-xref">Ecuación&nbsp;<span>6.158</span></a> y <a href="#eq-6.174" class="quarto-xref">Ecuación&nbsp;<span>6.162</span></a> en la <a href="#eq-6.168" class="quarto-xref">Ecuación&nbsp;<span>6.156</span></a> tenemos</p>
 <p><span id="eq-6.175"><span class="math display">\[
 \begin{aligned}
 d(E(t)^2) &amp; = 2E(t-)[f_{\lambda}(Y(t-))-f_{\lambda}(X(t-))]dt\\
@@ -3519,12 +3432,12 @@ d(E(t)^2) &amp; = 2E(t-)[f_{\lambda}(Y(t-))-f_{\lambda}(X(t-))]dt\\
   &amp; \qquad + [h(Y(t-))-h(X(t-))]^2dN(t)\\
   &amp; \qquad + [h(Y(t-))-h(X(t-))]^2\Delta N(t)dN(t)
 \end{aligned}
-\tag{6.168}\]</span></span></p>
+\tag{6.163}\]</span></span></p>
 <p>Dado que el proceso de Poisson estándar presenta saltos de magnitud unitaria, se satisface <span class="math inline">\(\Delta N(t)=\{0,1\}\)</span>. Bajo nuestro contexto de integración estocástica, el faltor <span class="math inline">\(\Delta N(t)\)</span> actúa como la función indicadora de los tiempos de salto. Puesto que la medida de integración <span class="math inline">\(dN(t)\)</span> está concentrada exclusivamente en dichos instantes, es decir, donde <span class="math inline">\(\Delta N(t)=1\)</span>, se cumple</p>
 <p><span class="math display">\[
 \Delta N(t)dN(t)=dN(t).
 \]</span></p>
-<p>Sustituyendo esta propiedad en la <a href="#eq-6.175" class="quarto-xref">Ecuación&nbsp;<span>6.168</span></a> y factorizar los términos en común obtenemos</p>
+<p>Sustituyendo esta propiedad en la <a href="#eq-6.175" class="quarto-xref">Ecuación&nbsp;<span>6.163</span></a> y factorizar los términos en común obtenemos</p>
 <p><span class="math display">\[
 \begin{aligned}
 d(E(t)^2) &amp; = 2E(t-)[f_{\lambda}(Y(t-))-f_{\lambda}(X(t-))]dt\\
@@ -3573,7 +3486,7 @@ f_{\lambda}(Y(t))-f_{\lambda}(X(t)) = [f_{\lambda}(Y(t))-f_{\lambda}(\overline{Y
   &amp; \qquad + 2\lambda\int_0^t[h(Y(s-))-h(X(s-))]^2ds\\
   &amp; \qquad +M_1(t)+M_2(t)+M_3(t),
 \end{aligned}
-\tag{6.169}\]</span></span></p>
+\tag{6.164}\]</span></span></p>
 <p>donde</p>
 <p><span class="math display">\[
 \begin{aligned}
@@ -3582,18 +3495,18 @@ f_{\lambda}(Y(t))-f_{\lambda}(X(t)) = [f_{\lambda}(Y(t))-f_{\lambda}(\overline{Y
   M_3(t) &amp; = 2\int_0^t[h(Y(s-))-h(X(s-))]^2d\widetilde{N}(s).
 \end{aligned}
 \]</span></p>
-<p>Para el término de deriva de la <a href="#eq-6.176" class="quarto-xref">Ecuación&nbsp;<span>6.169</span></a>, podemos acotar usando la <a href="#eq-6.14" class="quarto-xref">Ecuación&nbsp;<span>6.14</span></a>, para nuesto caso, tomaremos a <span class="math inline">\(x=\overline{Y}(s-)\)</span>, <span class="math inline">\(y=X(s-)\)</span> y <span class="math inline">\(x-y=E(s-)=\overline{Y}(s-)-X(s-)\)</span>, con esto</p>
+<p>Para el término de deriva de la <a href="#eq-6.176" class="quarto-xref">Ecuación&nbsp;<span>6.164</span></a>, podemos acotar usando la <a href="#eq-6.14" class="quarto-xref">Ecuación&nbsp;<span>6.14</span></a>, para nuesto caso, tomaremos a <span class="math inline">\(x=\overline{Y}(s-)\)</span>, <span class="math inline">\(y=X(s-)\)</span> y <span class="math inline">\(x-y=E(s-)=\overline{Y}(s-)-X(s-)\)</span>, con esto</p>
 <p><span id="eq-6.177"><span class="math display">\[
 E(s-)[f_{\lambda}(\overline{Y}(s-))-f_{\lambda}(X(s-))]\leq K_{\lambda}|E(s-)|^2.
-\tag{6.170}\]</span></span></p>
+\tag{6.165}\]</span></span></p>
 <p>De manera similar, para los términos de difusión y salto correspondientes a las funciones <span class="math inline">\(g\)</span> y <span class="math inline">\(h\)</span> respectivamente podemos acotarlas usando las hipótesis dadas en la <a href="#eq-6.010" class="quarto-xref">Ecuación&nbsp;<span>6.10</span></a> y <a href="#eq-6.11" class="quarto-xref">Ecuación&nbsp;<span>6.11</span></a> de tal forma que</p>
 <p><span id="eq-6.178"><span class="math display">\[
 \begin{aligned}
   |g(Y(s-))-g(X(s-))|^2 &amp; \leq L_g|Y(s-)-X(s-)|^2,\\
   |h(Y(s-))-h(X(s-))|^2 &amp; \leq L_h|Y(s-)-X(s-)|^2.
 \end{aligned}
-\tag{6.171}\]</span></span></p>
-<p>Sustituyendo <a href="#eq-6.177" class="quarto-xref">Ecuación&nbsp;<span>6.170</span></a> y <a href="#eq-6.178" class="quarto-xref">Ecuación&nbsp;<span>6.171</span></a> en la <a href="#eq-6.176" class="quarto-xref">Ecuación&nbsp;<span>6.169</span></a> se tiene</p>
+\tag{6.166}\]</span></span></p>
+<p>Sustituyendo <a href="#eq-6.177" class="quarto-xref">Ecuación&nbsp;<span>6.165</span></a> y <a href="#eq-6.178" class="quarto-xref">Ecuación&nbsp;<span>6.166</span></a> en la <a href="#eq-6.176" class="quarto-xref">Ecuación&nbsp;<span>6.164</span></a> se tiene</p>
 <p><span id="eq-6.179"><span class="math display">\[
 \begin{aligned}
 |E(t)|^2 &amp; \leq 2\int_0^t E(s-)[f_{\lambda}(Y(s-))-f_{\lambda}(\overline{Y}(s-))]ds\\
@@ -3606,12 +3519,12 @@ E(s-)[f_{\lambda}(\overline{Y}(s-))-f_{\lambda}(X(s-))]\leq K_{\lambda}|E(s-)|^2
   &amp; \qquad + (L_g+2\lambda L_h)\int_0^t |Y(s-)-X(s-)|^2ds\\
   &amp; \qquad +M_1(t)+M_2(t)+M_3(t).
 \end{aligned}
-\tag{6.172}\]</span></span></p>
-<p>Usando el <a href="preliminares.html#lem-young" class="quarto-xref">Lema&nbsp;<span>3.3</span></a> para el primer término de la <a href="#eq-6.179" class="quarto-xref">Ecuación&nbsp;<span>6.172</span></a> tenemos</p>
+\tag{6.167}\]</span></span></p>
+<p>Usando el <a href="preliminares.html#lem-young" class="quarto-xref">Lema&nbsp;<span>3.3</span></a> para el primer término de la <a href="#eq-6.179" class="quarto-xref">Ecuación&nbsp;<span>6.167</span></a> tenemos</p>
 <p><span class="math display">\[
 2E(s-)(f_{\lambda}(Y(s-))-f_{\lambda}(\overline{Y}(s-)))\leq |f_{\lambda}(Y(s-))-f_{\lambda}(\overline{Y}(s-))|^2+|E(s-)|^2.
 \]</span></p>
-<p>Sustituyendo esto en la <a href="#eq-6.179" class="quarto-xref">Ecuación&nbsp;<span>6.172</span></a> tenemos</p>
+<p>Sustituyendo esto en la <a href="#eq-6.179" class="quarto-xref">Ecuación&nbsp;<span>6.167</span></a> tenemos</p>
 <p><span id="eq-6.180"><span class="math display">\[
 \begin{aligned}
 |E(t)|^2 &amp; \leq \int_0^t |f_{\lambda}(Y(s-))-f_{\lambda}(\overline{Y}(s-))|^2ds\\
@@ -3620,12 +3533,12 @@ E(s-)[f_{\lambda}(\overline{Y}(s-))-f_{\lambda}(X(s-))]\leq K_{\lambda}|E(s-)|^2
   &amp; \qquad + (L_g+2\lambda L_h)\int_0^t |Y(s-)-X(s-)|^2ds\\
   &amp; \qquad +M_1(t)+M_2(t)+M_3(t).
 \end{aligned}
-\tag{6.173}\]</span></span></p>
+\tag{6.168}\]</span></span></p>
 <p>Usando la hipótesis dada en la <a href="#eq-6.13" class="quarto-xref">Ecuación&nbsp;<span>6.13</span></a> para el término de deriva, podemos afirmar que existe <span class="math inline">\(D&gt;0\)</span> y <span class="math inline">\(q\in\mathbb{Z}\)</span>, tal que es posible acotarlo de la siguiente forma</p>
 <p><span class="math display">\[
 |f_{\lambda}(Y(s-))-f_{\lambda}(\overline{Y}(s-))|^2\leq D\left(1+|Y(s-)|^q+|\overline{Y}(s-)|^q\right)|Y(s-)-\overline{Y}(s-)|^2.
 \]</span></p>
-<p>Con esto, ordenando la <a href="#eq-6.180" class="quarto-xref">Ecuación&nbsp;<span>6.173</span></a> y sustituyendo esta cota se tiene</p>
+<p>Con esto, ordenando la <a href="#eq-6.180" class="quarto-xref">Ecuación&nbsp;<span>6.168</span></a> y sustituyendo esta cota se tiene</p>
 <p><span id="eq-6.181"><span class="math display">\[
 \begin{aligned}
 |&amp;E(t)|^2\\
@@ -3635,7 +3548,7 @@ E(s-)[f_{\lambda}(\overline{Y}(s-))-f_{\lambda}(X(s-))]\leq K_{\lambda}|E(s-)|^2
   &amp; \qquad + D \int_0^t \left(1+|Y(s-)|^q+|\overline{Y}(s-)|^q\right)|Y(s-)-\overline{Y}(s-)|^2ds\\
   &amp; \qquad +M_1(t)+M_2(t)+M_3(t).
 \end{aligned}
-\tag{6.174}\]</span></span></p>
+\tag{6.169}\]</span></span></p>
 <p>Por otro lado, tenemos que <span class="math inline">\((L_g+2\lambda L_h)&gt;0\)</span>, por la forma en que están definidas las constantes <span class="math inline">\(\lambda\)</span>, <span class="math inline">\(L_g\)</span> y <span class="math inline">\(L_h\)</span>. De la siguiente igualdad, donde recordemos que <span class="math inline">\(E(s-)=\overline{Y}(s-)-X(s-)\)</span>, tenemos</p>
 <p><span class="math display">\[
 \begin{aligned}
@@ -3665,7 +3578,7 @@ Y(s-)-X(s-) &amp; =(Y(s-)-\overline{Y}(s-))+(\overline{Y}(s-)-X(s-))\\
   &amp; = 2(L_g+2\lambda L_h)\Big(|Y(s-)-\overline{Y}(s-)|^2+|E(s-)|^2\Big).
 \end{aligned}
 \]</span></p>
-<p>Basta notar que <span class="math inline">\(1\leq \left(1+|Y(s-)|^q+|\overline{Y}(s-)|^q\right)\)</span>, considerando tambien la desigualdad anterior, podemos obtener en la <a href="#eq-6.181" class="quarto-xref">Ecuación&nbsp;<span>6.174</span></a> la siguiente cota</p>
+<p>Basta notar que <span class="math inline">\(1\leq \left(1+|Y(s-)|^q+|\overline{Y}(s-)|^q\right)\)</span>, considerando tambien la desigualdad anterior, podemos obtener en la <a href="#eq-6.181" class="quarto-xref">Ecuación&nbsp;<span>6.169</span></a> la siguiente cota</p>
 <p><span id="eq-6.182"><span class="math display">\[
 \begin{aligned}
 |E(t)|^2 &amp; \leq \int_0^t |E(s-)|^2ds\\
@@ -3683,7 +3596,7 @@ Y(s-)-X(s-) &amp; =(Y(s-)-\overline{Y}(s-))+(\overline{Y}(s-)-X(s-))\\
   &amp; \qquad + D_1\int_0^t\left(1+|Y(s-)|^q+|\overline{Y}(s-)|^q\right)|Y(s-)-\overline{Y}(s-)|^2ds\\
   &amp; \qquad + M_1(t)+M_2(t)+M_3(t),
 \end{aligned}
-\tag{6.175}\]</span></span></p>
+\tag{6.170}\]</span></span></p>
 <p>donde</p>
 <p><span class="math display">\[
 D_1:= \max\{1+2K_{\lambda}+2(L_g+2\lambda L_h),2(L_g+2\lambda L_h)+D\}.
@@ -3692,7 +3605,7 @@ D_1:= \max\{1+2K_{\lambda}+2(L_g+2\lambda L_h),2(L_g+2\lambda L_h)+D\}.
 <p><span class="math display">\[
 |Y(s-)-\overline{Y}(s-)|^2\leq \sup_{0\leq u\leq t}|Y(u-)-\overline{Y}(u-)|^2.
 \]</span></p>
-<p>Sustituyendo esto en la <a href="#eq-6.182" class="quarto-xref">Ecuación&nbsp;<span>6.175</span></a> y notando que dicho supremo es independiente al integrando, es posible extraerlo fuera de la integral</p>
+<p>Sustituyendo esto en la <a href="#eq-6.182" class="quarto-xref">Ecuación&nbsp;<span>6.170</span></a> y notando que dicho supremo es independiente al integrando, es posible extraerlo fuera de la integral</p>
 <p><span class="math display">\[
 \begin{aligned}
   |E(t)|^2 &amp; \leq D_1 \int_0^t |E(s-)|^2ds\\
@@ -3708,19 +3621,19 @@ D_1:= \max\{1+2K_{\lambda}+2(L_g+2\lambda L_h),2(L_g+2\lambda L_h)+D\}.
   &amp; \qquad + D_1\sup_{0\leq s\leq t}\left(\sup_{0\leq u\leq t}|Y(u-)-\overline{Y}(u-)|^2\int_0^s\left(1+|Y(r-)|^q+|\overline{Y}(r-)|^q\right)dr\right)\\
   &amp; \qquad + \sup_{0\leq s\leq t}M_1(s) + \sup_{0\leq s\leq t} M_2(s) + \sup_{0\leq s\leq t} M_3(t).
 \end{aligned}
-\tag{6.176}\]</span></span></p>
+\tag{6.171}\]</span></span></p>
 <p>Notemos que la primer integral respecto al error, <span class="math inline">\(E(r-)\)</span> es creciente en <span class="math inline">\(s\)</span> por lo tanto podemos simplificarlo mediante</p>
 <p><span id="eq-6.184"><span class="math display">\[
 \sup_{0\leq s\leq t}\left(\int_0^s |E(r-)|^2dr\right)= \int_0^t |E(s-)|^2ds.
-\tag{6.177}\]</span></span></p>
+\tag{6.172}\]</span></span></p>
 <p>De igual forma se tiene que el factor <span class="math inline">\(\displaystyle \left(1+|Y(r-)|^q+|\overline{Y}(r-)|^q\right)\)</span> es creciente, por lo tanto por la propiedad del producto de supremos y la monotonía en funciones crecientes se tiene que</p>
 <p><span id="eq-6.185"><span class="math display">\[
 \begin{aligned}
   \sup_{0\leq s\leq t} &amp; \Bigg(\sup_{0\leq u\leq t} |Y(u-) - \overline{Y}(u-)|^2 \int_0^s\left(1+|Y(r-)|^q+|\overline{Y}(r-)|^q\right)dr\Bigg)\\
   &amp; \leq \left(\sup_{0\leq  s\leq t} |Y(s-)-\overline{Y}(s-)|^2\right)\int_0^t (1+|Y(s-)|^q+|\overline{Y}(s-)|^q)ds.
 \end{aligned}
-\tag{6.178}\]</span></span></p>
-<p>Por tanto, sustituyendo <a href="#eq-6.184" class="quarto-xref">Ecuación&nbsp;<span>6.177</span></a> y <a href="#eq-6.185" class="quarto-xref">Ecuación&nbsp;<span>6.178</span></a> en la <a href="#eq-6.183" class="quarto-xref">Ecuación&nbsp;<span>6.176</span></a> tenemos</p>
+\tag{6.173}\]</span></span></p>
+<p>Por tanto, sustituyendo <a href="#eq-6.184" class="quarto-xref">Ecuación&nbsp;<span>6.172</span></a> y <a href="#eq-6.185" class="quarto-xref">Ecuación&nbsp;<span>6.173</span></a> en la <a href="#eq-6.183" class="quarto-xref">Ecuación&nbsp;<span>6.171</span></a> tenemos</p>
 <p><span class="math display">\[
 \begin{aligned}
   \sup_{0\leq s\leq t}|E(s)|^2 &amp; \leq D_1 \int_0^t |E(s-)|^2ds\\
@@ -3736,7 +3649,7 @@ D_1:= \max\{1+2K_{\lambda}+2(L_g+2\lambda L_h),2(L_g+2\lambda L_h)+D\}.
   &amp; \qquad + D_1\mathbb{E}\Bigg[\sup_{0\leq s\leq t}|Y(s-)-\overline{Y}(s-)|^2\int_0^t\left(1+|Y(s-)|^q+|\overline{Y}(s-)|^q\right)ds\Bigg]\\
   &amp; \qquad + \mathbb{E}\Bigg[\sup_{0\leq s\leq t}M_1(s)\Bigg] + \mathbb{E}\Bigg[\sup_{0\leq s\leq t} M_2(s)\Bigg] + \mathbb{E}\Bigg[\sup_{0\leq s\leq t} M_3(t)\Bigg].
 \end{aligned}
-\tag{6.179}\]</span></span></p>
+\tag{6.174}\]</span></span></p>
 <p>Dado que <span class="math inline">\(|E(s-)|^2\geq 0\)</span> y dicho proceso es medible, por el <a href="preliminares.html#thm-fubinotonelli" class="quarto-xref">Teorema&nbsp;<span>3.7</span></a> se cumple</p>
 <p><span class="math display">\[
 \mathbb{E}\Bigg[\int_0^t |E(s-)|^2ds\Bigg] = \int_0^t\mathbb{E}\Big[|E(s-)|^2\Big]ds.
@@ -3749,7 +3662,7 @@ D_1:= \max\{1+2K_{\lambda}+2(L_g+2\lambda L_h),2(L_g+2\lambda L_h)+D\}.
 &amp; = \mathbb{E}\Bigg[\sup_{0\leq s\leq t}|Y(s-)-\overline{Y}(s-)|^2\Bigg]\Bigg(\int_0^t\left(1+\mathbb{E}\Big[|Y(s-)|^q\Big]+\mathbb{E}\Big[|\overline{Y}(s-)|^q\Big]\right)ds\Bigg).
 \end{aligned}
 \]</span></p>
-<p>La <a href="#eq-6.186" class="quarto-xref">Ecuación&nbsp;<span>6.179</span></a> queda de acotada mediante</p>
+<p>La <a href="#eq-6.186" class="quarto-xref">Ecuación&nbsp;<span>6.174</span></a> queda de acotada mediante</p>
 <p><span id="eq-6.187"><span class="math display">\[
 \begin{aligned}
   \mathbb{E}\Bigg[ &amp; \sup_{0\leq s\leq t}|E(s)|^2\Bigg]\\
@@ -3758,7 +3671,7 @@ D_1:= \max\{1+2K_{\lambda}+2(L_g+2\lambda L_h),2(L_g+2\lambda L_h)+D\}.
   &amp; \qquad\qquad\qquad\qquad\qquad\qquad\qquad\qquad\qquad\qquad+\mathbb{E}\Big[|\overline{Y}(s-)|^q\Big]\Big)ds\Bigg)\\
   &amp; \qquad + \mathbb{E}\Bigg[\sup_{0\leq s\leq t}M_1(s)\Bigg] + \mathbb{E}\Bigg[\sup_{0\leq s\leq t} M_2(s)\Bigg] + \mathbb{E}\Bigg[\sup_{0\leq s\leq t} M_3(t)\Bigg].
 \end{aligned}
-\tag{6.180}\]</span></span></p>
+\tag{6.175}\]</span></span></p>
 <p>Recordemos que la aproximación escalonada <span class="math inline">\(Y(s)\)</span> está definida en la <a href="#eq-6.06" class="quarto-xref">Ecuación&nbsp;<span>6.6</span></a>, para <span class="math inline">\(s\in [t_n,t_{n+1}]\)</span> se tiene que <span class="math inline">\(Y(s)=Y_n^*\)</span> dentro del intérvalo <span class="math inline">\([0,T]\)</span>, por lo tanto, su magnitud está estrictamente acotada por el supremo de las magnitudes de todos los elementos de la secuencia, es decir</p>
 <p><span class="math display">\[
 |Y(s-)|\leq \sup_{0\leq t_n\leq T}|Y_n^*|.
@@ -3770,26 +3683,26 @@ D_1:= \max\{1+2K_{\lambda}+2(L_g+2\lambda L_h),2(L_g+2\lambda L_h)+D\}.
 <p>Dado <span class="math inline">\(q\in \mathbb{Z}^+\)</span> es posible encontrar <span class="math inline">\(p_1\geq 1\)</span> tal que <span class="math inline">\(q\leq 2p_1\)</span>, con esto</p>
 <p><span id="eq-6.188"><span class="math display">\[
 \mathbb{E}\left[|Y(s-)|^q\right]\leq \mathbb{E}\left[\sup_{0\leq t_n\leq T}|Y_n^*|^q\right]\leq \mathbb{E}\left[\sup_{0\leq t_n\leq T}|Y_n^*|^{2p_1}\right].
-\tag{6.181}\]</span></span></p>
+\tag{6.176}\]</span></span></p>
 <p>De forma similar, existe <span class="math inline">\(p_2\geq 1\)</span> tal que</p>
 <p><span id="eq-6.189"><span class="math display">\[
 \mathbb{E}\left[|\overline{Y}(s-)|^q\right]\leq \mathbb{E}\left[\sup_{0\leq t\leq T}|\overline{Y}|^q\right]\leq \mathbb{E}\left[\sup_{0\leq t\leq T}|\overline{Y}|^{2p_2}\right].
-\tag{6.182}\]</span></span></p>
-<p>Tomando a <span class="math inline">\(p=\max\{p_1,p_2\}\)</span> y aplicando el <a href="#lem-6.2" class="quarto-xref">Lema&nbsp;<span>6.2</span></a> y <a href="#lem-6.3" class="quarto-xref">Lema&nbsp;<span>6.3</span></a> a la <a href="#eq-6.188" class="quarto-xref">Ecuación&nbsp;<span>6.181</span></a> y <a href="#eq-6.189" class="quarto-xref">Ecuación&nbsp;<span>6.182</span></a> respectivamente, obtenemos</p>
+\tag{6.177}\]</span></span></p>
+<p>Tomando a <span class="math inline">\(p=\max\{p_1,p_2\}\)</span> y aplicando el <a href="#lem-6.2" class="quarto-xref">Lema&nbsp;<span>6.2</span></a> y <a href="#lem-6.3" class="quarto-xref">Lema&nbsp;<span>6.3</span></a> a la <a href="#eq-6.188" class="quarto-xref">Ecuación&nbsp;<span>6.176</span></a> y <a href="#eq-6.189" class="quarto-xref">Ecuación&nbsp;<span>6.177</span></a> respectivamente, obtenemos</p>
 <p><span id="eq-6.190"><span class="math display">\[
 \begin{aligned}
   \mathbb{E}\left[|Y(s-)|^q\right] &amp; \leq \mathbb{E}\left[\sup_{0\leq t_n\leq T}|Y_n^*|^{2p}\right]\leq A,\\
   \mathbb{E}\left[|\overline{Y}(s-)|^q\right] &amp; \leq \mathbb{E}\left[\sup_{0\leq t\leq T}|\overline{Y}|^{2p}\right]\leq A_1,
 \end{aligned}
-\tag{6.183}\]</span></span></p>
+\tag{6.178}\]</span></span></p>
 <p>Por el <a href="#lem-6.5" class="quarto-xref">Lema&nbsp;<span>6.5</span></a>, para <span class="math inline">\(t\in[0,T]\)</span> se cumple que</p>
 <p><span id="eq-6.191"><span class="math display">\[
 \begin{aligned}
 \mathbb{E}\Bigg[\sup_{0\leq s\leq t}|Y(s-)-\overline{Y}(s-)|^2\Bigg] &amp; \leq \mathbb{E}\Bigg[\sup_{0\leq t\leq T}|Y(t-)-\overline{Y}(t-)|^2\Bigg]\\
 &amp; \leq E\Delta t.   
 \end{aligned}
-\tag{6.184}\]</span></span></p>
-<p>Sustituyendo la <a href="#eq-6.190" class="quarto-xref">Ecuación&nbsp;<span>6.183</span></a> y <a href="#eq-6.191" class="quarto-xref">Ecuación&nbsp;<span>6.184</span></a> en la <a href="#eq-6.187" class="quarto-xref">Ecuación&nbsp;<span>6.180</span></a> tenemos que se reduce</p>
+\tag{6.179}\]</span></span></p>
+<p>Sustituyendo la <a href="#eq-6.190" class="quarto-xref">Ecuación&nbsp;<span>6.178</span></a> y <a href="#eq-6.191" class="quarto-xref">Ecuación&nbsp;<span>6.179</span></a> en la <a href="#eq-6.187" class="quarto-xref">Ecuación&nbsp;<span>6.175</span></a> tenemos que se reduce</p>
 <p><span id="eq-6.192"><span class="math display">\[
 \begin{aligned}
   \mathbb{E}\Bigg[ &amp; \sup_{0\leq s\leq t}|E(s)|^2\Bigg]\\
@@ -3800,7 +3713,7 @@ D_1:= \max\{1+2K_{\lambda}+2(L_g+2\lambda L_h),2(L_g+2\lambda L_h)+D\}.
   &amp; \qquad + D_1(T(1+A+A_1))E\Delta t\\
   &amp; \qquad + \mathbb{E}\Bigg[\sup_{0\leq s\leq t}M_1(s)\Bigg] + \mathbb{E}\Bigg[\sup_{0\leq s\leq t} M_2(s)\Bigg] + \mathbb{E}\Bigg[\sup_{0\leq s\leq t} M_3(t)\Bigg].
 \end{aligned}
-\tag{6.185}\]</span></span></p>
+\tag{6.180}\]</span></span></p>
 <p>Usaremos el <a href="preliminares.html#thm-BDG" class="quarto-xref">Teorema&nbsp;<span>3.16</span></a> para acotar a los procesos <span class="math inline">\(M_1(t)\)</span>, <span class="math inline">\(M_2(t)\)</span> y <span class="math inline">\(M_3(t)\)</span>, sin embargo es necesario garantizar que dichos procesos son martingalas. Para ello, basta demostrar que sus integrandos pertenecen al espacio <span class="math inline">\(L^2\)</span>.</p>
 <p>Debemos contemplar los métodos en los que aplicaremos el <a href="#lem-6.3" class="quarto-xref">Lema&nbsp;<span>6.3</span></a>, <a href="#lem-6.4" class="quarto-xref">Lema&nbsp;<span>6.4</span></a> y <a href="#lem-6.5" class="quarto-xref">Lema&nbsp;<span>6.5</span></a> de la siguiente forma: Para <span class="math inline">\(s\in[0,t]\subset [0,T]\)</span> y <span class="math inline">\(p_1\geq 1\)</span> y <span class="math inline">\(p_2\geq 4\)</span> tal que <span class="math inline">\(4\leq p\)</span> y <span class="math inline">\(4\leq 2p\)</span>, donde <span class="math inline">\(p:=\max\{p_1,p_2\}\)</span>, se satisface</p>
 <p><span id="eq-agregar01"><span class="math display">\[
@@ -3809,11 +3722,11 @@ D_1:= \max\{1+2K_{\lambda}+2(L_g+2\lambda L_h),2(L_g+2\lambda L_h)+D\}.
 \mathbb{E}\Big[|X(s)|^4\Big] &amp; \leq \mathbb{E}\Bigg[\sup_{0\leq t\leq T}|X(t)|^p\Bigg]\leq A_2,\\
 \mathbb{E}\Big[|Y(s)-\overline{Y}(s)|^2\Big] &amp; \leq \mathbb{E}\Bigg[\sup_{0\leq t\leq T}|Y(t)-\overline{Y}(t)|^2\Bigg]\leq E\Delta t.
 \end{aligned}
-\tag{6.186}\]</span></span></p>
+\tag{6.181}\]</span></span></p>
 <p>Para que <span class="math inline">\(M_1(t)\)</span> pertenezca al espacio <span class="math inline">\(L^2\)</span>, debemos demostrar que es un martingala cuadrado-integrable. Esto equivale a probar que la esperanza de la integral del cuadrado de su integrando es finita, es decir</p>
 <p><span id="eq-agregar02"><span class="math display">\[
 \mathbb{E}\Bigg[\int_0^t |2E(s)(g(Y(s))-g(X(s)))|^2\, ds\Bigg]&lt;\infty.
-\tag{6.187}\]</span></span></p>
+\tag{6.182}\]</span></span></p>
 <p>Haciendo uso de la <a href="#eq-6.010" class="quarto-xref">Ecuación&nbsp;<span>6.10</span></a> para obtener la siguiente cota al integrando</p>
 <p><span class="math display">\[
 \begin{aligned}
@@ -3823,7 +3736,7 @@ D_1:= \max\{1+2K_{\lambda}+2(L_g+2\lambda L_h),2(L_g+2\lambda L_h)+D\}.
 &amp; = 8L_g \Big(|E(s)|^4+|E(s)|^4\, |Y(s)-\overline{Y}(s)|^2\Big)
 \end{aligned}
 \]</span></p>
-<p>Sustituyendo esto en la <a href="#eq-agregar02" class="quarto-xref">Ecuación&nbsp;<span>6.187</span></a> y aplicar el <a href="preliminares.html#thm-fubinotonelli" class="quarto-xref">Teorema&nbsp;<span>3.7</span></a>, se obtiene</p>
+<p>Sustituyendo esto en la <a href="#eq-agregar02" class="quarto-xref">Ecuación&nbsp;<span>6.182</span></a> y aplicar el <a href="preliminares.html#thm-fubinotonelli" class="quarto-xref">Teorema&nbsp;<span>3.7</span></a>, se obtiene</p>
 <p><span class="math display">\[
 \begin{aligned}
 \mathbb{E} &amp; \Bigg[\int_0^t |2E(s)(g(Y(s))-g(X(s)))|^2\, ds\Bigg]\\
@@ -3839,7 +3752,7 @@ D_1:= \max\{1+2K_{\lambda}+2(L_g+2\lambda L_h),2(L_g+2\lambda L_h)+D\}.
 &amp; = 8\mathbb{E}\Big[|\overline{Y}(s)|^4\Big]+8\mathbb{E}\Big[|X(s)|^4\Big].
 \end{aligned}
 \]</span></p>
-<p>Al sustituir esto y usar la independencia entre los procesos <span class="math inline">\(|E(s)|^2\)</span> y <span class="math inline">\(|Y(s)-\overline{Y}(s)|^2\)</span> además de usar también las cotas definidas en la <a href="#eq-agregar01" class="quarto-xref">Ecuación&nbsp;<span>6.186</span></a> se afirma que</p>
+<p>Al sustituir esto y usar la independencia entre los procesos <span class="math inline">\(|E(s)|^2\)</span> y <span class="math inline">\(|Y(s)-\overline{Y}(s)|^2\)</span> además de usar también las cotas definidas en la <a href="#eq-agregar01" class="quarto-xref">Ecuación&nbsp;<span>6.181</span></a> se afirma que</p>
 <p><span class="math display">\[
 \begin{aligned}
 \mathbb{E} &amp; \Bigg[\int_0^t |2E(s)(g(Y(s))-g(X(s)))|^2\, ds\Bigg]\\
@@ -3882,7 +3795,7 @@ D_1:= \max\{1+2K_{\lambda}+2(L_g+2\lambda L_h),2(L_g+2\lambda L_h)+D\}.
 <p>Comenzando con el proceso <span class="math inline">\(M_1(t)\)</span>, aplicamos el <a href="preliminares.html#thm-BDG" class="quarto-xref">Teorema&nbsp;<span>3.16</span></a> con exponente <span class="math inline">\(q=1\)</span>. De esta forma, podemos afirmar que existe una constante universal <span class="math inline">\(C_1 &gt; 0\)</span> (la cual depende únicamente del exponente <span class="math inline">\(q\)</span> y, por tanto, es estrictamente independiente del paso de tiempo <span class="math inline">\(\Delta t\)</span>) tal que</p>
 <p><span id="eq-6.193"><span class="math display">\[
 \mathbb{E}\left[\sup_{0\leq s\leq t}|M_1(s)|\right] \leq C_1\mathbb{E}\left[[ M_1]_t^{1/2}\right],
-\tag{6.188}\]</span></span></p>
+\tag{6.183}\]</span></span></p>
 <p>donde <span class="math inline">\([ M_1]_t\)</span> está denotando a la variación de dicho proceso, la cuál está dada por la integral de Lebesgue del cuadrado del integrando estocástico, es decir</p>
 <p><span class="math display">\[
 [ M_1]_t = \int_0^t 4|E(s-)|^2|g(Y(s-))-g(X(s-))|^2 ds.
@@ -3911,7 +3824,7 @@ Y(s-)-X(s-)=Y(s-)-\overline{Y}(s-)+E(s-),
 <p>Por lo tanto, tomando raíz cuadrada y usando su propiedad distributiva es posible tener</p>
 <p><span id="eq-6.194"><span class="math display">\[
 [ M_1]_t^{1/2}\leq \sqrt{8L_g}\left(\sup_{0\leq r\leq t}|E(r)|^2\int_0^t\Big(|Y(s-)-\overline{Y}(s-)|^2+|E(s-)|^2\Big)ds\right)^{1/2}.
-\tag{6.189}\]</span></span></p>
+\tag{6.184}\]</span></span></p>
 <p>Aplicaremos el <a href="preliminares.html#lem-young" class="quarto-xref">Lema&nbsp;<span>3.3</span></a> en su versión generalizada, dado <span class="math inline">\(\varepsilon&gt;0\)</span>, el cuál definiremos más adelante, se satisface lo siguiente</p>
 <p><span class="math display">\[
 \begin{aligned}
@@ -3920,7 +3833,7 @@ Y(s-)-X(s-)=Y(s-)-\overline{Y}(s-)+E(s-),
 &amp; \qquad + \frac{\varepsilon}{2} \int_0^t\Big(|Y(s-)-\overline{Y}(s-)|^2+|E(s-)|^2\Big)ds.
 \end{aligned}
 \]</span></p>
-<p>Sustituyendo esto y la <a href="#eq-6.194" class="quarto-xref">Ecuación&nbsp;<span>6.189</span></a> en la <a href="#eq-6.193" class="quarto-xref">Ecuación&nbsp;<span>6.188</span></a> tenemos</p>
+<p>Sustituyendo esto y la <a href="#eq-6.194" class="quarto-xref">Ecuación&nbsp;<span>6.184</span></a> en la <a href="#eq-6.193" class="quarto-xref">Ecuación&nbsp;<span>6.183</span></a> tenemos</p>
 <p><span id="eq-6.195"><span class="math display">\[
 \begin{aligned}
 \mathbb{E} &amp; \left(\sup_{0\leq s\leq t}|M_1(t)|\right)\\  
@@ -3929,8 +3842,8 @@ Y(s-)-X(s-)=Y(s-)-\overline{Y}(s-)+E(s-),
 &amp; = \frac{C_1 2\sqrt{2L_g}}{2\varepsilon}\mathbb{E}\Bigg[\sup_{0\leq s\leq t}|E(s)|^2\Bigg]\\
 &amp; \qquad\quad + \frac{C_1 2\sqrt{2L_g}\varepsilon}{2}\mathbb{E}\Bigg[\int_0^t \Big(|Y(s-)-\overline{Y}(s-)|^2+|E(s-)|^2ds\Big)\Bigg].
 \end{aligned}
-\tag{6.190}\]</span></span></p>
-<p>Aplicando el <a href="preliminares.html#thm-fubinotonelli" class="quarto-xref">Teorema&nbsp;<span>3.7</span></a> al segundo término de la <a href="#eq-6.195" class="quarto-xref">Ecuación&nbsp;<span>6.190</span></a> se tiene</p>
+\tag{6.185}\]</span></span></p>
+<p>Aplicando el <a href="preliminares.html#thm-fubinotonelli" class="quarto-xref">Teorema&nbsp;<span>3.7</span></a> al segundo término de la <a href="#eq-6.195" class="quarto-xref">Ecuación&nbsp;<span>6.185</span></a> se tiene</p>
 <p><span class="math display">\[
 \begin{aligned}
 \mathbb{E} &amp; \left(\sup_{0\leq s\leq t}|M_1(t)|\right)\\  
@@ -3947,7 +3860,7 @@ Y(s-)-X(s-)=Y(s-)-\overline{Y}(s-)+E(s-),
 &amp; \qquad\quad + 12C_1^2L_g\int_0^t \mathbb{E}\Big[|E(s-)|^2ds\Big]\\
 &amp; \qquad\quad + 12C_1^2L_g\int_0^t \mathbb{E}\Big[|Y(s-)-\overline{Y}(s-)|^2\Big]ds.
 \end{aligned}
-\tag{6.191}\]</span></span></p>
+\tag{6.186}\]</span></span></p>
 <p>Notemos que para <span class="math inline">\(s\in [0,t]\subset [0,T]\)</span> se satisface</p>
 <p><span class="math display">\[
 |Y(s-)-\overline{Y}(s-)|^2\leq \sup_{0\leq t\leq T}|Y(t-)-\overline{Y}(t-)|^2.
@@ -3958,8 +3871,8 @@ Y(s-)-X(s-)=Y(s-)-\overline{Y}(s-)+E(s-),
 \mathbb{E}\Big[|Y(s-)-\overline{Y}(s-)|^2\Big] &amp; \leq \mathbb{E}\Big[\sup_{0\leq t\leq T}|Y(t-)-\overline{Y}(t-)|^2\Big]\\
 &amp; \leq E\Delta t.
 \end{aligned}
-\tag{6.192}\]</span></span></p>
-<p>Por lo tanto, de la <a href="#eq-6.196" class="quarto-xref">Ecuación&nbsp;<span>6.191</span></a> se tiene</p>
+\tag{6.187}\]</span></span></p>
+<p>Por lo tanto, de la <a href="#eq-6.196" class="quarto-xref">Ecuación&nbsp;<span>6.186</span></a> se tiene</p>
 <p><span id="eq-6.198"><span class="math display">\[
 \begin{aligned}
 \mathbb{E} &amp; \left(\sup_{0\leq s\leq t}|M_1(t)|\right)\\  
@@ -3970,11 +3883,11 @@ Y(s-)-X(s-)=Y(s-)-\overline{Y}(s-)+E(s-),
 &amp; \qquad\quad + 12C_1^2L_g\int_0^t \mathbb{E}\Big[|E(s)|^2ds\Big]\\
 &amp; \qquad\quad + 12C_1^2L_g T E\Delta t.
 \end{aligned}
-\tag{6.193}\]</span></span></p>
+\tag{6.188}\]</span></span></p>
 <p>Usaremos un procedimiento similar para acotar el proceso <span class="math inline">\(M_2(t)\)</span>. Por <a href="preliminares.html#thm-BDG" class="quarto-xref">Teorema&nbsp;<span>3.16</span></a>, existe una constante <span class="math inline">\(C_2&gt;0\)</span> independiente de <span class="math inline">\(\Delta t\)</span> tal que</p>
 <p><span id="eq-6.199"><span class="math display">\[
 \mathbb{E}\Bigg[\sup_{0\leq s\leq t}|M_2(s)|\Bigg]\leq C_2\mathbb{E}\Big[[ M_2]_t^{1/2}\Big].
-\tag{6.194}\]</span></span></p>
+\tag{6.189}\]</span></span></p>
 <p>Para una integral estocástica con respecto al proceso de Poisson compensado <span class="math inline">\(\widetilde{N}(s)\)</span>; la variación cuadratica <span class="math inline">\([ M_2]_t\)</span> se obtiene por el <a href="preliminares.html#thm-doobmeyer" class="quarto-xref">Teorema&nbsp;<span>3.12</span></a>, obteniendo en nuestro caso</p>
 <p><span class="math display">\[
 [ M_2]_t = 4\lambda\int_0^t |E(s-)|^2|h(Y(s-))-h(X(s-))|^2ds.
@@ -3982,7 +3895,7 @@ Y(s-)-X(s-)=Y(s-)-\overline{Y}(s-)+E(s-),
 <p>Dado que el coeficiente de salto <span class="math inline">\(h\)</span> también cumple con la condición de Lipschitz dada en la <a href="#eq-6.11" class="quarto-xref">Ecuación&nbsp;<span>6.11</span></a>, es posible realizar el mismo cálculo que se usó con el coeficiente de difusión <span class="math inline">\(g\)</span> de tal forma que</p>
 <p><span id="eq-6.200"><span class="math display">\[
 [ M_2]_t^{1/2} = \sqrt{8\lambda L_h}\left(\sup_{0\leq s\leq t}|E(s)|^2\int_0^t |Y(s-)-\overline{Y}(s-)|^2+|E(s-)|^2ds\right)^{1/2}.
-\tag{6.195}\]</span></span></p>
+\tag{6.190}\]</span></span></p>
 <p>Usando el <a href="preliminares.html#lem-young" class="quarto-xref">Lema&nbsp;<span>3.3</span></a> en su versión generalizada, para <span class="math inline">\(\delta&gt;0\)</span> se satisface</p>
 <p><span class="math display">\[
 \begin{aligned}
@@ -3990,7 +3903,7 @@ Y(s-)-X(s-)=Y(s-)-\overline{Y}(s-)+E(s-),
 &amp; \leq \frac{1}{2\delta}\sup_{0\leq s\leq t}|E(s)|^2+\frac{\delta}{2}\int_0^t \Big(|Y(s-)-\overline{Y}(s-)|^2+|E(s-)|^2\Big)ds.
 \end{aligned}
 \]</span></p>
-<p>Sustituyendo lo anterior y la <a href="#eq-6.200" class="quarto-xref">Ecuación&nbsp;<span>6.195</span></a> en la <a href="#eq-6.199" class="quarto-xref">Ecuación&nbsp;<span>6.194</span></a> obtenemos</p>
+<p>Sustituyendo lo anterior y la <a href="#eq-6.200" class="quarto-xref">Ecuación&nbsp;<span>6.190</span></a> en la <a href="#eq-6.199" class="quarto-xref">Ecuación&nbsp;<span>6.189</span></a> obtenemos</p>
 <p><span class="math display">\[
 \begin{aligned}
 \mathbb{E} &amp; \Bigg[\sup_{0\leq s\leq t}|M_2(t)|\Bigg]\\
@@ -4002,7 +3915,7 @@ Y(s-)-X(s-)=Y(s-)-\overline{Y}(s-)+E(s-),
 &amp; \qquad + \frac{2C_2\sqrt{2\lambda L_h}\delta}{2}\int_0^t \mathbb{E}\Big[|E(s-)|^2\Big]ds.
 \end{aligned}
 \]</span></p>
-<p>Definiendo a <span class="math inline">\(\delta=6C_2\sqrt{2\lambda L_h}\)</span>, usando la <a href="#eq-6.197" class="quarto-xref">Ecuación&nbsp;<span>6.192</span></a>, la expresión anterior se reduce a</p>
+<p>Definiendo a <span class="math inline">\(\delta=6C_2\sqrt{2\lambda L_h}\)</span>, usando la <a href="#eq-6.197" class="quarto-xref">Ecuación&nbsp;<span>6.187</span></a>, la expresión anterior se reduce a</p>
 <p><span id="eq-6.201"><span class="math display">\[
 \begin{aligned}
 \mathbb{E} \Bigg[\sup_{0\leq s\leq t}|M_2(t)|\Bigg] &amp; \leq \frac{1}{6}\mathbb{E}\Bigg[\sup_{0\leq s\leq t}|E(s)|^2\Bigg]\\
@@ -4012,11 +3925,11 @@ Y(s-)-X(s-)=Y(s-)-\overline{Y}(s-)+E(s-),
 &amp; \qquad + 12C_2^2\lambda L_h\int_0^t \mathbb{E}\Big[|E(s-)|^2\Big]ds\\
 &amp; \qquad + 12C_2^2\lambda L_h T E\Delta t.
 \end{aligned}
-\tag{6.196}\]</span></span></p>
+\tag{6.191}\]</span></span></p>
 <p>Por último, acotaremos el proceso <span class="math inline">\(M_3(t)\)</span>, por el <a href="preliminares.html#thm-BDG" class="quarto-xref">Teorema&nbsp;<span>3.16</span></a>, existe una constante <span class="math inline">\(C_3&gt;0\)</span> tal que</p>
 <p><span id="eq-6.202"><span class="math display">\[
 \mathbb{E}\Bigg[\sup_{0\leq s\leq t}|M_3(s)|\Bigg]\leq C_3\mathbb{E}\Big[[ M_3]_t^{1/2}\Big],
-\tag{6.197}\]</span></span></p>
+\tag{6.192}\]</span></span></p>
 <p>donde de igual manera que con el proceso <span class="math inline">\(M_2(t)\)</span>, la variación cuadrática de <span class="math inline">\(M_3(t)\)</span> está dada por la siguiente integral</p>
 <p><span class="math display">\[
 [ M_3]_t = \lambda\int_0^t |h(Y(s-))-h(X(s-))|^4ds.
@@ -4037,7 +3950,7 @@ Y(s-)-X(s-)=Y(s-)-\overline{Y}(s-)+E(s-),
 &amp; \leq 2\sqrt{2\lambda}L_h\Bigg[\Bigg(\int_0^t |Y(s-)-\overline{Y}(s-)|^4ds\Bigg)^{1/2}\\
 &amp; \qquad\qquad\qquad + \Bigg(\int_0^t |E(s-)|^4ds\Bigg)^{1/2}\Bigg].
 \end{aligned}
-\tag{6.198}\]</span></span></p>
+\tag{6.193}\]</span></span></p>
 <p>El término <span class="math inline">\(|E(s-)|^4\)</span> podemos acotarlo de la siguiente forma</p>
 <p><span class="math display">\[
 |E(s-)|^4\leq \Bigg(\sup_{0\leq r\leq t}|E(r)|^2\Bigg)|E(s-)|^2.
@@ -4046,7 +3959,7 @@ Y(s-)-X(s-)=Y(s-)-\overline{Y}(s-)+E(s-),
 <p><span class="math display">\[
 |Y(s-)-\overline{Y}(s-)|^4 \leq \Bigg(\sup_{0\leq r\leq t}|Y(r)-\overline{Y}(r)|^2\Bigg)^2.
 \]</span></p>
-<p>Sustituyendo ambas cotas en <a href="#eq-6.203" class="quarto-xref">Ecuación&nbsp;<span>6.198</span></a> tenemos</p>
+<p>Sustituyendo ambas cotas en <a href="#eq-6.203" class="quarto-xref">Ecuación&nbsp;<span>6.193</span></a> tenemos</p>
 <p><span id="eq-6.204"><span class="math display">\[
 \begin{aligned}
 [ M_3]_t^{1/2}  &amp; \leq  2\sqrt{2\lambda}L_h\Bigg[\Bigg(\Bigg(\sup_{0\leq r\leq t}|E(r)|^2\Bigg)\int_0^t |E(s-)|^2ds\Bigg)^{1/2}\\
@@ -4054,12 +3967,12 @@ Y(s-)-X(s-)=Y(s-)-\overline{Y}(s-)+E(s-),
 &amp; \leq  2\sqrt{2\lambda}L_h\Bigg[\Bigg(\Bigg(\sup_{0\leq r\leq t}|E(r)|^2\Bigg)\int_0^t |E(s-)|^2ds\Bigg)^{1/2}\\
 &amp; \qquad\qquad\qquad + \sqrt{T}\sup_{0\leq r\leq t}|Y(r)-\overline{Y}(r)|^2\Bigg].
 \end{aligned}
-\tag{6.199}\]</span></span></p>
+\tag{6.194}\]</span></span></p>
 <p>Usamos nuevamente por el <a href="preliminares.html#lem-young" class="quarto-xref">Lema&nbsp;<span>3.3</span></a>, para <span class="math inline">\(\mu&gt;0\)</span> se cumple</p>
 <p><span class="math display">\[
 \Bigg(\Bigg(\sup_{0\leq r\leq t}|E(r)|^2\Bigg)\int_0^t |E(s-)|^2ds\Bigg)^{1/2}\leq \frac{1}{2\mu}\sup_{0\leq r\leq t}|E(r)|^2+\frac{\mu}{2}\int_0^t |E(s-)|^2ds.
 \]</span></p>
-<p>Al sustituir y reducir en la <a href="#eq-6.204" class="quarto-xref">Ecuación&nbsp;<span>6.199</span></a></p>
+<p>Al sustituir y reducir en la <a href="#eq-6.204" class="quarto-xref">Ecuación&nbsp;<span>6.194</span></a></p>
 <p><span class="math display">\[
 \begin{aligned}
 [ M_3]_t^{1/2}  &amp; \leq  2\sqrt{2\lambda}L_h\Bigg[\frac{1}{2\mu}\sup_{0\leq r\leq t}|E(r)|^2\\
@@ -4070,7 +3983,7 @@ Y(s-)-X(s-)=Y(s-)-\overline{Y}(s-)+E(s-),
 &amp; \qquad\quad + 2\sqrt{2\lambda T}L_h\sup_{0\leq r\leq t}|Y(r)-\overline{Y}(r)|^2.
 \end{aligned}
 \]</span></p>
-<p>Sustituyendo en <a href="#eq-6.202" class="quarto-xref">Ecuación&nbsp;<span>6.197</span></a> y usando la propiedad distributiva del valor esperado tenemos</p>
+<p>Sustituyendo en <a href="#eq-6.202" class="quarto-xref">Ecuación&nbsp;<span>6.192</span></a> y usando la propiedad distributiva del valor esperado tenemos</p>
 <p><span class="math display">\[
 \begin{aligned}
 \mathbb{E}\Bigg[\sup_{0\leq s\leq t}|M_3(s)|\Bigg] &amp; \leq \frac{2C_3\sqrt{2\lambda}L_h}{2\mu}\mathbb{E}\Bigg[\sup_{0\leq r\leq t}|E(r)|^2\Bigg]\\
@@ -4078,15 +3991,15 @@ Y(s-)-X(s-)=Y(s-)-\overline{Y}(s-)+E(s-),
 &amp; \qquad\quad + 2C_3\sqrt{2\lambda T}L_h\mathbb{E}\Bigg[\sup_{0\leq r\leq t}|Y(r)-\overline{Y}(r)|^2\Bigg].
 \end{aligned}
 \]</span></p>
-<p>Tomamos a <span class="math inline">\(\mu=6C_3\sqrt{2\lambda}L_h\)</span>, al usar la <a href="#eq-6.197" class="quarto-xref">Ecuación&nbsp;<span>6.192</span></a> y el <a href="preliminares.html#thm-fubinotonelli" class="quarto-xref">Teorema&nbsp;<span>3.7</span></a> podemos reducir la expresión anterior como se sigue</p>
+<p>Tomamos a <span class="math inline">\(\mu=6C_3\sqrt{2\lambda}L_h\)</span>, al usar la <a href="#eq-6.197" class="quarto-xref">Ecuación&nbsp;<span>6.187</span></a> y el <a href="preliminares.html#thm-fubinotonelli" class="quarto-xref">Teorema&nbsp;<span>3.7</span></a> podemos reducir la expresión anterior como se sigue</p>
 <p><span id="eq-6.205"><span class="math display">\[
 \begin{aligned}
 \mathbb{E}\Bigg[\sup_{0\leq s\leq t}|M_3(s)|\Bigg] &amp; \leq \frac{1}{6}\mathbb{E}\Bigg[\sup_{0\leq r\leq t}|E(r)|^2\Bigg]\\
 &amp; \qquad\quad+ 12(C_3L_h)^2\lambda\int_0^t \mathbb{E}\Big[|E(s-)|^2\Big]ds\\  
 &amp; \qquad\quad + 2C_3\sqrt{2\lambda T}L_hE\Delta t.
 \end{aligned}
-\tag{6.200}\]</span></span></p>
-<p>Sumando las cotas de la <a href="#eq-6.198" class="quarto-xref">Ecuación&nbsp;<span>6.193</span></a>, <a href="#eq-6.201" class="quarto-xref">Ecuación&nbsp;<span>6.196</span></a> y <a href="#eq-6.205" class="quarto-xref">Ecuación&nbsp;<span>6.200</span></a> tenemos que</p>
+\tag{6.195}\]</span></span></p>
+<p>Sumando las cotas de la <a href="#eq-6.198" class="quarto-xref">Ecuación&nbsp;<span>6.188</span></a>, <a href="#eq-6.201" class="quarto-xref">Ecuación&nbsp;<span>6.191</span></a> y <a href="#eq-6.205" class="quarto-xref">Ecuación&nbsp;<span>6.195</span></a> tenemos que</p>
 <p><span id="eq-6.206"><span class="math display">\[
 \begin{aligned}
 \mathbb{E} &amp; \Bigg[\sup_{0\leq s\leq t}|M_1(s)|\Bigg] +\mathbb{E}\Bigg[\sup_{0\leq s\leq t}|M_2(s)|\Bigg]+\mathbb{E}\Bigg[\sup_{0\leq s\leq t}|M_3(s)|\Bigg]\\
@@ -4096,7 +4009,7 @@ Y(s-)-X(s-)=Y(s-)-\overline{Y}(s-)+E(s-),
 &amp; = \frac{1}{2}\mathbb{E}\Bigg[\sup_{0\leq s\leq t}|E(s)|^2\Bigg] + \overline{A} \int_0^t \mathbb{E}\Big[|E(s-)|^2\Big]ds + \overline{B} \Delta t\\
 &amp; \leq \frac{1}{2}\mathbb{E}\Bigg[\sup_{0\leq s\leq t}|E(s)|^2\Bigg] + \overline{D} \int_0^t \mathbb{E}\Big[|E(s-)|^2\Big]ds+ \overline{D} \Delta t,
 \end{aligned}
-\tag{6.201}\]</span></span></p>
+\tag{6.196}\]</span></span></p>
 <p>donde</p>
 <p><span class="math display">\[
 \begin{aligned}
@@ -4105,7 +4018,7 @@ Y(s-)-X(s-)=Y(s-)-\overline{Y}(s-)+E(s-),
   \overline{D} &amp; := \max\{\overline{A},\overline{B}\}.
 \end{aligned}
 \]</span></p>
-<p>Por lo tanto, de la <a href="#eq-6.192" class="quarto-xref">Ecuación&nbsp;<span>6.185</span></a></p>
+<p>Por lo tanto, de la <a href="#eq-6.192" class="quarto-xref">Ecuación&nbsp;<span>6.180</span></a></p>
 <p><span id="eq-6.207"><span class="math display">\[
 \begin{aligned}
   \mathbb{E}\Bigg[ &amp; \sup_{0\leq s\leq t}|E(s)|^2\Bigg]\\
@@ -4117,7 +4030,7 @@ Y(s-)-X(s-)=Y(s-)-\overline{Y}(s-)+E(s-),
   &amp; \leq \mathcal{D}\int_0^t\mathbb{E}\Big[|E(s-)|^2\Big]ds\\
   &amp; \qquad +\mathcal{D}\Delta t,
 \end{aligned}
-\tag{6.202}\]</span></span></p>
+\tag{6.197}\]</span></span></p>
 <p>donde <span class="math inline">\(\mathcal{D}\)</span> se define como</p>
 <p><span class="math display">\[
 \mathcal{D}:=\max\{2(D_1+\overline{D}),2(D_1(T(1+A+A_1))+\overline{D})\}.
@@ -4130,19 +4043,19 @@ Y(s-)-X(s-)=Y(s-)-\overline{Y}(s-)+E(s-),
 <p><span class="math display">\[
 \int_0^t \mathbb{E}\Big[|E(s-)|^2\Big]ds\leq \int_0^t \mathbb{E}\Bigg[\sup_{0\leq u\leq s}|E(u)|^2\Bigg]ds
 \]</span></p>
-<p>La <a href="#eq-6.207" class="quarto-xref">Ecuación&nbsp;<span>6.202</span></a> queda de la siguiente forma</p>
+<p>La <a href="#eq-6.207" class="quarto-xref">Ecuación&nbsp;<span>6.197</span></a> queda de la siguiente forma</p>
 <p><span id="eq-6.208"><span class="math display">\[
 \begin{aligned}
   \mathbb{E}\Bigg[ &amp; \sup_{0\leq s\leq t}|E(s)|^2\Bigg]\\
   &amp; \leq \mathcal{D} \int_0^t \mathbb{E}\Bigg[\sup_{0\leq u\leq s}|E(u)|^2\Bigg]ds\\
   &amp; \qquad +\mathcal{D}\Delta t,
 \end{aligned}
-\tag{6.203}\]</span></span></p>
+\tag{6.198}\]</span></span></p>
 <p>esto para toda <span class="math inline">\(t\in[0,T]\)</span>. Haremos uso del <a href="preliminares.html#thm-gronwall" class="quarto-xref">Teorema&nbsp;<span>3.18</span></a>, el cuál establece que si una función no negativa y continua, <span class="math inline">\(u(t)\)</span>, en el intervalo <span class="math inline">\([0,T]\)</span>, y existen constantes no negativas <span class="math inline">\(\alpha\)</span> y <span class="math inline">\(\beta\)</span> tales que</p>
 <p><span class="math display">\[
 u(t)\leq \alpha +\beta\int_0^t u(s)ds, \qquad\forall t\in[0,T],
 \]</span></p>
-<p>entonces se garantiza que <span class="math inline">\(u(t)\leq \alpha e^{\beta t}\)</span>. Con esto, basta tomar a <span class="math inline">\(\alpha = \mathcal{D}\Delta t\)</span>, <span class="math inline">\(\beta= \mathcal{D}\)</span> y <span class="math inline">\(\displaystyle u(t) = \mathbb{E}\Bigg[\sup_{0\leq s\leq t}|E(s)|^2\Bigg]\)</span>, aplicando directamente esta desigualdad a la <a href="#eq-6.208" class="quarto-xref">Ecuación&nbsp;<span>6.203</span></a>, se deduce</p>
+<p>entonces se garantiza que <span class="math inline">\(u(t)\leq \alpha e^{\beta t}\)</span>. Con esto, basta tomar a <span class="math inline">\(\alpha = \mathcal{D}\Delta t\)</span>, <span class="math inline">\(\beta= \mathcal{D}\)</span> y <span class="math inline">\(\displaystyle u(t) = \mathbb{E}\Bigg[\sup_{0\leq s\leq t}|E(s)|^2\Bigg]\)</span>, aplicando directamente esta desigualdad a la <a href="#eq-6.208" class="quarto-xref">Ecuación&nbsp;<span>6.198</span></a>, se deduce</p>
 <p><span class="math display">\[
 \mathbb{E}\Bigg[\sup_{0\leq s\leq t}|E(s)|^2\Bigg]\leq \mathcal{D}e^{\mathcal{D}t}\Delta t.
 \]</span></p>
