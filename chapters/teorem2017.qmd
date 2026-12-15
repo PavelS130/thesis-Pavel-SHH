@@ -3595,19 +3595,20 @@ $$
 
 ## Estimación del error entre la aproximación escalonada y la extensión continua
 
-Usando las hipótesis dada por @eq-6.09 y @eq-6.13, sea $0\leq\theta\leq 1$ y supongamos que $\Delta t$ satisface
+Supongamos que se cumplen las hipótesis  $\textbf{(H1)}-\textbf{(H6)}$, además supongamos que $\Delta t$ satisface
 
 $$
-  0\leq \Delta t\leq \min\{1,\frac{1}{2\theta L_{\lambda}}\}.
+  0\leq \Delta t\leq \min\{1,\frac{1}{4L_{\lambda}}\}.
 $$
 
-Entonces, existe una constante positiva $E$ independiente de $\Delta t$, tal que
+Sean $\overline{Y}$ la extensión continua definida en @eq-6.07 e $Y$ la aproximación escalonada definida en @eq-6.06. Entonces, existen constantes positivas $E_2,\, E_r$, para cada entrero $r\geq 2$, y $E_q^*$, todas independientes de $\Delta t$ y $N_T$, tales que 
 
-$$
-  \mathbb{E}\left[\sup\limits_{0\leq t\leq T}|Y(t)-\overline{Y}(t)|^2\right]\leq E\Delta t,
-$$
+1. $\displaystyle\sup_{0\leq t\leq T}\mathbb{E}\big[|\overline{Y}(t)-Y(t)|^2\big]\leq E_2\Delta t.$
 
-donde $Y(t)$ es la función escalón definida por @eq-6.06 y $\overline{Y}(t)$ es la extensión continua definida en la @eq-6.07
+2. Para cada entero $r\geq 2,$ $\displaystyle\sup_{0\leq t\leq T}\mathbb{E}\big[|\overline{Y}(t)-Y(t)|^r\big]\leq E_r\Delta t.$
+
+3. $\displaystyle\sup_{0\leq t\leq T}\mathbb{E}\big[(1+|\overline{Y}(t)|^q+|Y(t)|^q)|\overline{Y}(t)-Y(t)|^2\big]\leq E_q^*\Delta t$.
+
 :::
 
 ::: {.proof style="text-align: justify"}
@@ -3645,7 +3646,7 @@ Y(t)-\overline{Y}(t) & = f_{\lambda}(Y_n^*)(\theta\Delta t-(t-t_n)) - g(Y_n^*)(W
 & \leq f_{\lambda}(Y_n^*)\Delta t - g(Y_n^*)(W(t)-W(t_n))\\ 
 & \qquad\quad - h(Y_n^*)(\widetilde{N}(t)-\widetilde{N}(t_n)).
 \end{aligned}
-$$
+$$ 
 
 Tomando valor absoluto, aplicando desigualdad triangular y al elevar al cuadrado se tiene
 
@@ -3715,7 +3716,7 @@ u & := q+2,\\
 \end{aligned}
 $$
 
-Con estas manipulaciones es posible acotar de manera uniforme la @eq-6.155 de tal forma que tenemos
+Con estas manipulaciones es posible acotar de manera uniforme la @eq-6.155 obteniendo
 
 $$
 \begin{aligned}
@@ -3726,192 +3727,143 @@ $$
 \end{aligned} 
 $$ {#eq-6.156}
 
-Recordemos que por construcción $N_T$ es el mayor entero tal que $N_T\Delta t\leq T$, por lo que dicho intervalo se descompone en la unión finita de subintervalos, vale decir
-
-$$
-[0,T]=\bigcup_{n=0}^{N_T-1}[t_n,t_{n+1}], 
-$$
-
-donde $t_n=n\Delta t$ y $N_T$ es finito para cualquier $\Delta t>0$ fijo. Aplicando propiedades del supremo sobre uniones finitas es posible afirmar que
-
-$$
-\sup_{0\leq t\leq T}|Y(t)-\overline{Y}(t)|^2=\max_{0\leq n\leq N_T-1}\left(\sup_{t_n\leq t\leq t_{n+1}}|Y(t)-\overline{Y}(t)|^2\right). 
-$$ {#eq-6.157}
-
-Si aplicamos dicha propiedad a la @eq-6.156, además de usar la independencia de los procesos $W(t)$, $\widetilde{N}(t)$ y la variable $Y_n^*$ tenemos
+Al tomar valor esperado y aplicar la linealidad para descomponer en tres términos independientes a la desigualdad anterior, obtenemos
 
 $$
 \begin{aligned}
-\sup_{0\leq t\leq T} & |Y(t) - \overline{Y}(t)|^2\\ 
-& = \max_{0\leq n\leq N_T-1}\left(\sup_{t_n\leq t\leq t_{n+1}}|Y(t)-\overline{Y}(t)|^2\right)\\ 
-& \leq C_0\Bigg(\left(1+\max_{0\leq n\leq N_T-1}\left(\sup_{t_n\leq t\leq t_{n+1}}|Y_n^*|^u\right)\right)\Delta t^2\\ 
-& +\left(1+\max_{0\leq n\leq N_T-1}\left(\sup_{t_n\leq t\leq t_{n+1}}|Y_n^*|^u\right)\right)\max_{0\leq n\leq N_T-1}\left(\sup_{t_n\leq t\leq t_{n+1}}|\Delta W_n(t)|^2\right)\\ 
-& +\left(1+\max_{0\leq n\leq N_T-1}\left(\sup_{t_n\leq t\leq t_{n+1}}|Y_n^*|^u\right)\right)\max_{0\leq n\leq N_T-1}\left(\sup_{t_n\leq t\leq t_{n+1}}|\Delta \widetilde{N}_n(t)|^2\right)\Bigg).
-\end{aligned}
-$$ {#eq-6.158}
-
-La variable $Y_n^*$ se define mediante la @eq-6.04 como una suceción discreta de variables aleatorias, indeada por $n\in\{0,1,\ldots,N_T\}$. Dado que el conjunto de índices $\{0,1,\ldots, N_T\}$ es finito, entonces el supremo sobre este conjunto discreto es exactamente igual al máximo, es decir
-
-$$
-\sup_{0\leq t_n\leq T}|Y_n^*|^u=\max_{0\leq n\leq N_T}|Y_n^*|^u. 
-$$
-
-Por la definición de la función escalonada $Y(t)$, dada por la @eq-6.06, para cualquier tiempo $t$ que pertenezca al subintervalo $[t_n,t_{n+1})$ la función es constante e igual a $Y_n^*$, por lo que
-
-$$
-\sup_{t_n\leq t\leq t_{n+1}}|Y_n^*|^u= |Y_n^*|^u,\qquad \forall t\in [t_n,t_{n+1}). 
-$$
-
-Más aún, tenemos que
-
-$$
-\max_{0\leq n\leq N_T-1}|Y_n^*|^u\leq \max_{0\leq n\leq N_T}|Y_n^*|^u.
-$$
-
-Por lo tanto
-
-$$
-\begin{aligned}
-  \max_{0\leq n\leq N_T-1}\left(\sup_{t_n\leq t\leq t_{n+1}}|Y_n^*|^u\right) & = \max_{0\leq n\leq N_T-1}|Y_n^*|^u\\ 
-  & \leq \max_{0\leq n\leq N_T}|Y_n^*|^u\\ 
-  & = \sup_{0\leq t_n\leq T}|Y_n^*|^u.
-\end{aligned}
-$$
-
-Sustituyendo esto en la @eq-6.158 tenemos
-
-$$
-\begin{aligned}
-\sup_{0\leq t\leq T} & |Y(t) - \overline{Y}(t)|^2\\ 
-& \leq C_0\Bigg(\left(1+\sup_{0\leq t_n\leq T}|Y_n^*|^u\right)\Delta t^2\\ 
-& +\left(1+\sup_{0\leq t_n\leq T}|Y_n^*|^u\right)\max_{0\leq n\leq N_T-1}\left(\sup_{t_n\leq t\leq t_{n+1}}|\Delta W_n(t)|^2\right)\\ 
-& +\left(1+\sup_{0\leq t_n\leq T}|Y_n^*|^u\right)\max_{0\leq n\leq N_T-1}\left(\sup_{t_n\leq t\leq t_{n+1}}|\Delta \widetilde{N}_n(t)|^2\right)\Bigg).
-\end{aligned}
-$$ {#eq-6.159}
-
-Notemos que el máximo de los supremos locales está acotado por la suma de todos los supremos locales, es decir
-
-$$
-\begin{aligned}
-\max_{0\leq n\leq N_T-1}\left(\sup_{t_n\leq t\leq t_{n+1}}|\Delta W_n(t)|^2\right) & \leq \sum_{n=0}^{N_T-1}\left(\sup_{t_n\leq t\leq t_{n+1}}|\Delta W_n(t)|^2\right),\\ 
-\max_{0\leq n\leq N_T-1}\left(\sup_{t_n\leq t\leq t_{n+1}}|\Delta \widetilde{N}_n(t)|^2\right) & \leq \sum_{n=0}^{N_T-1}\left(\sup_{t_n\leq t\leq t_{n+1}}|\Delta \widetilde{N}_n(t)|^2\right).
-\end{aligned}
-$$
-
-Sustituyendo estas desigualdades en la @eq-6.159 tenemos
-
-$$
-\begin{aligned}
-\sup_{0\leq t\leq T}|Y(t) & - \overline{Y}(t)|^2\\ 
-& \leq C_0\Bigg(\left(1+\sup_{0\leq t_n\leq T}|Y_n^*|^u\right)\Delta t^2\\ 
-& +\left(1+\sup_{0\leq t_n\leq T}|Y_n^*|^u\right)\sum_{n=0}^{N_T-1}\left(\sup_{t_n\leq t\leq t_{n+1}}|\Delta W_n(t)|^2\right)\\ 
-& +\left(1+\sup_{0\leq t_n\leq T}|Y_n^*|^u\right)\sum_{n=0}^{N_T-1}\left(\sup_{t_n\leq t\leq t_{n+1}}|\Delta \widetilde{N}_n(t)|^2\right)\Bigg).
-\end{aligned}
-$$ {#eq-6.160}
-
-
-Al tomar valor esperado a la @eq-6.160 y usar las propiedades del valor esperado se tiene
-
-
-$$
-\begin{aligned}
-\mathbb{E} & \left[\sup_{0\leq t\leq T}|Y(t)-\overline{Y}(t)|^2\right]\\
-& \leq C_0\Bigg(\mathbb{E}\left[\left(1+\sup_{0\leq t_n\leq T}|Y_n^*|^u\right)\Delta t^2\right]\\
-& +\mathbb{E}\left[\left(1+\sup_{0\leq t_n\leq T}|Y_n^*|^u\right)\sum_{n=0}^{N_T-1}\left(\sup_{t_n\leq t\leq t_{n+1}}|\Delta W_n(t)|^2\right)\right]\\
-& +\mathbb{E}\left[\left(1+\sup_{0\leq t_n\leq T}|Y_n^*|^u\right)\sum_{n=0}^{N_T-1}\left(\sup_{t_n\leq t\leq t_{n+1}}|\Delta \widetilde{N}_n(t)|^2\right)\right]\Bigg)\\
-& = C_0\Bigg(\left(1+\mathbb{E}\left[\sup_{0\leq t_n\leq T}|Y_n^*|^u\right]\right)\Delta t^2\\
-& +\left(1+\mathbb{E}\left[\sup_{0\leq t_n\leq T}|Y_n^*|^u\right]\right)\sum_{n=0}^{N_T-1}\mathbb{E}\left[\sup_{t_n\leq t\leq t_{n+1}}|\Delta W_n(t)|^2\right]\\
-& +\left(1+\mathbb{E}\left[\sup_{0\leq t_n\leq T}|Y_n^*|^u\right]\right)\sum_{n=0}^{N_T-1}\mathbb{E}\left[\sup_{t_n\leq t\leq t_{n+1}}|\Delta \widetilde{N}_n(t)|^2\right]\Bigg).
-\end{aligned}
-$$ {#eq-6.161}
-
-Recordemos que $u=q+2$, donde $q\in\mathbb{Z}^+$, por lo tanto, es posible encontrar $p\geq 2$ tal que $u\leq 2p$, con esto, por el @lem-6.2, existe una constante positiva $A$, independiente de $\Delta t$ tal que
-
-$$
-\mathbb{E}\left[\sup_{0\leq t_n\leq T}|Y_n^*|^u\right]\leq \mathbb{E}\left[\sup_{0\leq t_n\leq T}|Y_n^*|^{2p}\right]\leq A.
-$$ {#eq-6.162}
-
-Por otro lado, notemos que los términos $\Delta W_n(t)$ y $\Delta \widetilde{N}_n(t)$ son incrementos de los procesos de Wiener y Poisson compensado, respectivamente. Por las propiedades de estos procesos, se tiene que son martingalas continuas respecto a la filtración $(\mathcal{F}_t)_{t\geq t_n}$. Con esto, podemos hacer uso del @thm-maximaldoob, de tal forma que 
-
-$$
-\begin{aligned}
-\mathbb{E}\left[\sup_{t_n\leq t\leq t_{n+1}}|\Delta W_n(t)|^2\right] & \leq 4\mathbb{E}\left[|\Delta W_n(t_{n+1})|^2\right]\\
-& = 4\mathbb{E}\left[|W(t_{n+1})-W(t_n)|^2\right]\\
-& = 4\Delta t,
-\end{aligned}
-$$ {#eq-6.163}
-
-De manera similar, procedemos a usar el @thm-maximaldoob para el proceso de Poisson compensado, obteniendo
-
-$$
-\begin{aligned}
-\mathbb{E}\left[\sup_{t_n\leq t\leq t_{n+1}}|\Delta \widetilde{N}_n(t)|^2\right] & \leq 4\mathbb{E}\left[|\Delta \widetilde{N}_n(t_{n+1})|^2\right]\\
-& = 4\mathbb{E}\left[|\widetilde{N}(t_{n+1})-\widetilde{N}(t_n)|^2\right]. 
-\end{aligned}
-$$
-
-Para calcular el valor esperado del incremento del proceso de Poisson compensado, recordemos que $\widetilde{N}(t)=N(t)-\lambda t$, donde $N(t)$ es un proceso de Poisson con intensidad $\lambda>0$. Por lo tanto, tenemos
-
-$$
-\begin{aligned}
-\mathbb{E} & \left[|\widetilde{N}(t_{n+1})-\widetilde{N}(t_n)|^2\right]\\ 
- & = \mathbb{E}\left[|(N(t_{n+1})-N(t_n))-\lambda(t_{n+1}-t_n)|^2\right]\\ 
- & = \mathbb{E}\left[|(N(t_{n+1})-N(t_n))-\lambda\Delta t|^2\right]\\ 
- & = \mathbb{E}\left[|N(t_{n+1})-N(t_n)|^2\right] - 2\lambda\Delta t\mathbb{E}\left[N(t_{n+1})-N(t_n)\right] + (\lambda\Delta t)^2\\
- & = \mathbb{E}\left[|N(t_{n+1})-N(t_n)|^2\right] - 2\lambda\Delta t(\lambda\Delta t) + (\lambda\Delta t)^2\\
- & = \mathbb{E}\left[|N(t_{n+1})-N(t_n)|^2\right] - (\lambda\Delta t)^2.
+\mathbb{E}\big[|Y(t) & - \overline{Y}(t)|^2\big]\\ 
+& \leq C_0\Bigg(\mathbb{E}\big[(1+|Y_n^*|^u)\big]\Delta t^2\\ 
+& \qquad\qquad\quad +\mathbb{E}\big[(1+|Y_n^*|^u)|\Delta W_n(t)|^2\big]\\ 
+& \qquad\qquad\quad +\mathbb{E}\big[(1+|Y_n^*|^u)|\Delta \widetilde{N}_n(t)|^2\big]\Bigg). 
 \end{aligned} 
 $$
 
-Sabemos que para una variable Poisson con parametro $\lambda\Delta t$, se tiene que 
-
-
-$$
-\mathbb{E}[N(t_{n+1})-N(t_n)]=\lambda\Delta t,
-$$
-
-
-además $\text{Var}(N(t_{n+1})-N(t_n))=\lambda\Delta t$. Por lo tanto, podemos escribir
+Al utilizar la independencia de los incrementos $\Delta W_n(t)$ y $\Delta\widetilde{N}_n(t)$ respecto a $\mathcal{F}_{t_n}$ y en consecuencia también de $Y_n^*$ es posible factorizar la esperanza de los productos correspondientes, con esto tenemos 
 
 $$
 \begin{aligned}
-\mathbb{E}\left[|N(t_{n+1})-N(t_n)|^2\right] & = \text{Var}(N(t_{n+1})-N(t_n)) + (\mathbb{E}[N(t_{n+1})-N(t_n)])^2 \\ 
-& = \lambda\Delta t + (\lambda\Delta t)^2.
+\mathbb{E}\big[|Y(t) & - \overline{Y}(t)|^2\big]\\ 
+& \leq C_0\Bigg(\mathbb{E}\big[(1+|Y_n^*|^u)\big]\Delta t^2\\ 
+& \qquad\qquad\quad +\mathbb{E}\big[(1+|Y_n^*|^u)|\big]\mathbb{E}\big[\Delta W_n(t)|^2\big]\\ 
+& \qquad\qquad\quad +\mathbb{E}\big[(1+|Y_n^*|^u)|\big]\mathbb{E}\big[\Delta \widetilde{N}_n(t)|^2\big]\Bigg). 
+\end{aligned} 
+$$ {#eq-6.157}
+
+Para los términos $\mathbb{E}\big[(1+|Y_n^*|^u)|\big]$ podemos aplicar el @lem-6.2 para acotar el momento de orden $u$ de $Y_n^*$ pues 
+
+$$
+\mathbb{E}\big[|Y_n^*|^u\big]\leq \mathbb{E}\Bigg[\sup_{0\leq n\leq N_T}|Y_n^*|^{2p}\Bigg]\leq A,
+$$
+
+donde $p\geq 2$, el cuál lo podemos elegir tal que $u\leq 2p$, y $A$ es una constante independiente de $\Delta t$ y $N_T$. Con esto 
+
+$$
+\begin{aligned}
+\mathbb{E}\big[(1+|Y_n^*|^u)\big]\Delta t^2 & \leq A\Delta t^2\\
+& \leq (1+A)\Delta t\\ 
+\mathbb{E}\big[(1+|Y_n^*|^u)\big]\mathbb{E}\big[\Delta W_n(t)|^2\big]&\leq  (1+A)\mathbb{E}\big[\Delta W_n(t)|^2\big]\\
+\mathbb{E}\big[(1+|Y_n^*|^u)|\big]\mathbb{E}\big[\Delta \widetilde{N}_n(t)|^2\big]&\leq (1+A)\mathbb{E}\big[\Delta \widetilde{N}_n(t)|^2\big].
 \end{aligned}
 $$
 
-Sustituyendo esto en la expresión anterior, obtenemos
-
-$$
-\mathbb{E}\left[|\widetilde{N}(t_{n+1})-\widetilde{N}(t_n)|^2\right] = \lambda\Delta t + (\lambda\Delta t)^2 - (\lambda\Delta t)^2 = \lambda\Delta t.
-$$
+Haciendo uso de la propiedad de los incrementos del movimiento browniano, tenemos que $\mathbb{E}\big[\Delta W_n(t)|^2\big]=t-t_n\leq s\leq \Delta t$, mientras que para los incrementos del proceso de Poisson compensado $\mathbb{E}\big[\Delta \widetilde{N}_n(t)|^2\big]\leq \lambda(t-t_n)=\lambda s\leq \lambda\Delta t$.
 
 Por lo tanto 
 
 $$
 \begin{aligned}
-\mathbb{E}\left[\sup_{t_n\leq t\leq t_{n+1}}|\Delta \widetilde{N}_n(t)|^2\right] & \leq 4\mathbb{E}\left[|\widetilde{N}(t_{n+1})-\widetilde{N}(t_n)|^2\right]\\ 
-& = 4\lambda\Delta t.
+\mathbb{E}\big[(1+|Y_n^*|^u)\big]\Delta t^2 &\leq (1+A)\Delta t\\ 
+\mathbb{E}\big[(1+|Y_n^*|^u)\big]\mathbb{E}\big[\Delta W_n(t)|^2\big]&\leq  (1+A)\Delta t\\
+\mathbb{E}\big[(1+|Y_n^*|^u)|\big]\mathbb{E}\big[\Delta \widetilde{N}_n(t)|^2\big]&\leq (1+A)\lambda\Delta t.
 \end{aligned}
-$$ {#eq-6.164}
+$$
 
-Dado que $\Delta t<1$ esto implica que $\Delta t^2\leq \Delta t$, además condierando las cotas en la @eq-6.162, @eq-6.163 y @eq-6.164, podemos sustituirlas en la @eq-6.161, obteniendo
+Sustituyendo esto en la @eq-6.157, tenemos 
 
 $$
 \begin{aligned}
-\mathbb{E} & \left[\sup_{0\leq t\leq T}|Y(t)-\overline{Y}(t)|^2\right]\\
-& \leq C_0\Bigg(\left(1+A\right)\Delta t^2 +\left(1+A\right)\sum_{n=0}^{N_T-1}4\Delta t\\
-& \qquad\qquad+\left(1+A\right)\sum_{n=0}^{N_T-1}4\lambda\Delta t\Bigg)\\ 
-& = C_0\Big(\left(1+A\right)\Delta t+\left(1+A\right)4N_T\Delta t\\
-& \qquad\qquad+\left(1+A\right)4N_T\lambda\Delta t\Big)\\ 
-& = C_0\left(1+A\right)\Big(1+4N_T+4N_T\lambda\Big)\Delta t. 
-\end{aligned}
-$$ 
+\mathbb{E}\big[|Y(t) - \overline{Y}(t)|^2\big] & \leq C_0\Big((1+A)\Delta t+(1+A)\Delta t+(1+A)\lambda\Delta t\Big)\\ 
+& \leq C_0(1+A)(2+\lambda)\Delta t.
+\end{aligned} 
+$$ {#eq-6.158}
 
-Basta tomar a $E = C_0\left(1+A\right)\Big(1+4N_T+4N_T\lambda\Big)$, de aquí se sigue que 
+Tomando supremo sobre $t\in[0,T]$. Dado que la @eq-6.158 es uniforme en $t$, es decir, no depende de ningún subintervalo $[t_n,t_{n+1}]$ ni de $s\in[0,\Delta t]$, entonces el supremo preserva la desigualdad 
 
 $$
-\mathbb{E}\Bigg[\sup_{0\leq t\leq T}|\overline{Y}(t)-X(t)|^2\Bigg]\leq E\Delta t.
+\sup_{0\leq t\leq T}\mathbb{E}\big[|Y(t) - \overline{Y}(t)|^2\big] \leq C_0(1+A)(2+\lambda)\Delta t.
+$$ 
+
+Basta definir la constante $E_2:=C_0(1+A)(2+\lambda)$ para afirmar el primer inciso de nuestro lema
+
+$$
+\sup_{0\leq t\leq T}\mathbb{E}\big[|Y(t) - \overline{Y}(t)|^2\big] \leq E_2\Delta t.
+$$ {#eq-6.159}
+
+Dado que $r\geq 2$, entonces la desigualdad dada por la @eq-6.156 se conserva al elevar a la potencia $r/2\geq 1$ 
+
+$$
+\begin{aligned}
+|Y(t) & - \overline{Y}(t)|^r\\ 
+& \leq C_0^{r/2}\Bigg((1+|Y_n^*|^u)\Delta t^2\\ 
+& \qquad\qquad\quad +(1+|Y_n^*|^u)|\Delta W_n(t)|^2\\ 
+& \qquad\qquad\quad +(1+|Y_n^*|^u)|\Delta \widetilde{N}_n(t)|^2\Bigg)^{r/2}. 
+\end{aligned} 
+$$
+
+Aplicando el @lem-desgsumas tenemos que 
+
+$$
+\begin{aligned}
+|Y(t) & - \overline{Y}(t)|^r\\ 
+& \leq C_0^{r/2}\cdot 3^{r/2-1}\Bigg((1+|Y_n^*|^u)^{r/2}\Delta t^r\\ 
+& \qquad\quad\qquad\qquad\quad +(1+|Y_n^*|^u)^{r/2}|\Delta W_n(t)|^r\\ 
+& \qquad\quad\qquad\qquad\quad +(1+|Y_n^*|^u)^{r/2}|\Delta \widetilde{N}_n(t)|^r\Bigg)\\
+& :=C_0^{r/2}\cdot 3^{r/2-1}(T_1(t)+T_2(t)+T_3(t)),  
+\end{aligned}
+$$ {#eq-6.160}
+
+donde 
+
+$$
+\begin{aligned}
+T_1(t) & := (1+|Y_n^*|^u)^{r/2}\Delta t^r\\ 
+T_2(t) & := (1+|Y_n^*|^u)^{r/2}|\Delta W_n(t)|^r\\ 
+T_3(t) & := (1+|Y_n^*|^u)^{r/2}|\Delta \widetilde{N}_n(t)|^r
+\end{aligned}
+$$
+
+Acotemos el término común dado por $(1+|Y_n^*|^u)^{r/2}$. Mediante el @lem-young aplicado de forma iterativa y usando la cota establecida para el término $Y_n^*$ dado por la @eq-6.25 en el @lem-6.2 es posible acotarlo como se sigue
+
+$$
+\begin{aligned}
+(1+|Y_n^*|^u) & \leq (1+(2|Y_n|^2+1)^{u/2})^{r/2}\\ 
+& \leq (1+2^{u/2-1}(2^{u/2}|Y_n|^{u/2}+1))^{r/2}\\ 
+& \leq (1+2^{u-1}|Y_n|^u+2^{u/2-1})^{r/2}\\
+& \leq (2^{u-1}+2^{u-1}|Y_n|^u)\\ 
+& = 2^{(u-1)r/2}(1+|Y_n|^u)^{r/2}\\ 
+& \leq 2^{(u-1)r/2}\cdot 2^{r/2-1}(1+|Y_n|^{ur/2})\\ 
+& = 2^{ur/2-1}(1+|Y_n|^{ur/2})\\ 
+& = C_{u,r}(1+|Y_n|^{ur/2}),
+\end{aligned}
+$$
+
+donde $C_{u,r}:=2^{ur/2-1}$. Por el @lem-6.2, podemos encontrar un $p\geq 2$ tal que $ur/2\leq p$, lo que garantiza que existe una constante $A>0$ independiente de $\Delta t$ tal que 
+
+$$
+\begin{aligned}
+\mathbb{E}[T_1(t)] & = \mathbb{E}[(1+|Y_n^*|^u)^{r/2}\Delta t^r]\\ 
+& = \mathbb{E}[(1+|Y_n^*|^u)^{r/2}]\mathbb{E}[\Delta t^r] \\
+& \leq C_{u,r}\mathbb{E}[1+|Y_n|^{ur/2}]\Delta t^r\\
+& \leq C_{u,r}(1+A)\Delta t^r\\
+\mathbb{E}[T_2(t)] & = \mathbb{E}[(1+|Y_n^*|^u)^{r/2}|\Delta W_n(t)|^r]\\ 
+& = \mathbb{E}[(1+|Y_n^*|^u)^{r/2}]\mathbb{E}[|\Delta W_n(t)|^r] \\
+& \leq C_{u,r}\mathbb{E}[1+|Y_n|^{ur/2}] \mathbb{E}[|\Delta W_n(t)|^r] \\
+& \leq C_{u,r}(1+A)\mathbb{E}[|\Delta W_n(t)|^r]\\
+\mathbb{E}[T_3(t)] & = \mathbb{E}[(1+|Y_n^*|^u)^{r/2}|\Delta \widetilde{N}_n(t)|^r]\\
+& = \mathbb{E}[(1+|Y_n^*|^u)^{r/2}]\mathbb{E}[|\Delta \widetilde{N}_n(t)|^r]\\ 
+& \leq C_{u,r}\mathbb{E}[1+|Y_n|^{ur/2}]\mathbb{E}[|\Delta \widetilde{N}_n(t)|^r] \\
+& \leq C_{u,r}(1+A)\mathbb{E}[|\Delta \widetilde{N}_n(t)|^r]
+\end{aligned}
 $$
 
 :::
