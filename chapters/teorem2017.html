@@ -3311,15 +3311,31 @@ T_3(t) &amp; := (1+|Y_n^*|^u)^{r/2}|\Delta \widetilde{N}_n(t)|^r
 \mathbb{E}[T_1(t)] &amp; = \mathbb{E}[(1+|Y_n^*|^u)^{r/2}\Delta t^r]\\
 &amp; = \mathbb{E}[(1+|Y_n^*|^u)^{r/2}]\mathbb{E}[\Delta t^r] \\
 &amp; \leq C_{u,r}\mathbb{E}[1+|Y_n|^{ur/2}]\Delta t^r\\
-&amp; \leq C_{u,r}(1+A)\Delta t^r\\
+&amp; \leq C_{u,r}(1+A)\Delta t^r,\\
 \mathbb{E}[T_2(t)] &amp; = \mathbb{E}[(1+|Y_n^*|^u)^{r/2}|\Delta W_n(t)|^r]\\
 &amp; = \mathbb{E}[(1+|Y_n^*|^u)^{r/2}]\mathbb{E}[|\Delta W_n(t)|^r] \\
 &amp; \leq C_{u,r}\mathbb{E}[1+|Y_n|^{ur/2}] \mathbb{E}[|\Delta W_n(t)|^r] \\
-&amp; \leq C_{u,r}(1+A)\mathbb{E}[|\Delta W_n(t)|^r]\\
+&amp; \leq C_{u,r}(1+A)\mathbb{E}[|\Delta W_n(t)|^r],\\
 \mathbb{E}[T_3(t)] &amp; = \mathbb{E}[(1+|Y_n^*|^u)^{r/2}|\Delta \widetilde{N}_n(t)|^r]\\
 &amp; = \mathbb{E}[(1+|Y_n^*|^u)^{r/2}]\mathbb{E}[|\Delta \widetilde{N}_n(t)|^r]\\
 &amp; \leq C_{u,r}\mathbb{E}[1+|Y_n|^{ur/2}]\mathbb{E}[|\Delta \widetilde{N}_n(t)|^r] \\
-&amp; \leq C_{u,r}(1+A)\mathbb{E}[|\Delta \widetilde{N}_n(t)|^r]
+&amp; \leq C_{u,r}(1+A)\mathbb{E}[|\Delta \widetilde{N}_n(t)|^r].
+\end{aligned}
+\]</span></p>
+<p>Para el <span class="math inline">\(r\)</span>-ésimo momento del incremento browniano sabemos que <span class="math inline">\(\Delta W_n(t)\sim\mathcal{N}(0,s)\)</span>, con <span class="math inline">\(s=t-t_n\in[0,\Delta t]\)</span>, se tiene <span class="math inline">\(\Delta W_n(t)\overset{d}{=}\sqrt{s}\cdot Z\)</span> con <span class="math inline">\(Z\sim\mathcal{N}(0,1)\)</span>, luego</p>
+<p><span class="math display">\[
+\mathbb{E}\big[|\Delta W_n(t)|^r\big]=s^{r/2}\mathbb{E}\big[|Z|^r\big]\leq c_r\Delta t^{r/2}.
+\]</span></p>
+<p>Por otro lado, por el <a href="preliminares.html#prp-momentoscentrales" class="quarto-xref">Proposición&nbsp;<span>3.2</span></a> garantiza que existe una constante <span class="math inline">\(C_{r,\lambda}&gt;0\)</span> que solo depende de <span class="math inline">\(r\)</span> y <span class="math inline">\(\lambda\)</span> tal que</p>
+<p><span class="math display">\[
+\mathbb{E}\big[|\Delta\widetilde{N}_n(t)|^r\big]\leq C_{r,\lambda}s\leq C_{r,\lambda}\Delta t.
+\]</span></p>
+<p>Con esto, tenemos que los términos <span class="math inline">\(T_1(t),\, T_2(t),\, T_3(t)\)</span> quedan acotamos mediante</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbb{E}[T_1(t)] &amp; \leq C_{u,r}(1+A)\Delta t^r,\\
+\mathbb{E}[T_2(t)] &amp; \leq C_{u,r}c_r(1+A)\Delta t^{r/2},\\
+\mathbb{E}[T_3(t)] &amp; \leq C_{u,r}C_{r,\lambda}(1+A)\Delta t.
 \end{aligned}
 \]</span></p>
 </div>
