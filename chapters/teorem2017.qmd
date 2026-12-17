@@ -3660,7 +3660,7 @@ $$
 \end{aligned}
 $$ {#eq-6.150}
 
-Acotemos los términos de deriva, diusión y salto. Para el coeficiente de deriva, $f_{\lambda }$, usaremos la condición de crecimiento polinomial dada en la @eq-6.13 de la siguiente forma
+Acotemos los términos de deriva, diusión y salto. Para el coeficiente de deriva, $f_{\lambda }$, usaremos la $\textbf{(H5)}$ dada en la @eq-6.13 de la siguiente forma
 
 $$
 \begin{aligned}
@@ -3854,17 +3854,317 @@ $$
 \mathbb{E}[T_1(t)] & = \mathbb{E}[(1+|Y_n^*|^u)^{r/2}\Delta t^r]\\ 
 & = \mathbb{E}[(1+|Y_n^*|^u)^{r/2}]\mathbb{E}[\Delta t^r] \\
 & \leq C_{u,r}\mathbb{E}[1+|Y_n|^{ur/2}]\Delta t^r\\
-& \leq C_{u,r}(1+A)\Delta t^r\\
+& \leq C_{u,r}(1+A)\Delta t^r,\\
 \mathbb{E}[T_2(t)] & = \mathbb{E}[(1+|Y_n^*|^u)^{r/2}|\Delta W_n(t)|^r]\\ 
 & = \mathbb{E}[(1+|Y_n^*|^u)^{r/2}]\mathbb{E}[|\Delta W_n(t)|^r] \\
 & \leq C_{u,r}\mathbb{E}[1+|Y_n|^{ur/2}] \mathbb{E}[|\Delta W_n(t)|^r] \\
-& \leq C_{u,r}(1+A)\mathbb{E}[|\Delta W_n(t)|^r]\\
+& \leq C_{u,r}(1+A)\mathbb{E}[|\Delta W_n(t)|^r],\\
 \mathbb{E}[T_3(t)] & = \mathbb{E}[(1+|Y_n^*|^u)^{r/2}|\Delta \widetilde{N}_n(t)|^r]\\
 & = \mathbb{E}[(1+|Y_n^*|^u)^{r/2}]\mathbb{E}[|\Delta \widetilde{N}_n(t)|^r]\\ 
 & \leq C_{u,r}\mathbb{E}[1+|Y_n|^{ur/2}]\mathbb{E}[|\Delta \widetilde{N}_n(t)|^r] \\
-& \leq C_{u,r}(1+A)\mathbb{E}[|\Delta \widetilde{N}_n(t)|^r]
+& \leq C_{u,r}(1+A)\mathbb{E}[|\Delta \widetilde{N}_n(t)|^r].
 \end{aligned}
 $$
+
+Para el $r$-ésimo momento del incremento browniano sabemos que $\Delta W_n(t)\sim\mathcal{N}(0,s)$, con $s=t-t_n\in[0,\Delta t]$, se tiene $\Delta W_n(t)\overset{d}{=}\sqrt{s}\cdot Z$ con $Z\sim\mathcal{N}(0,1)$, luego 
+
+$$
+\mathbb{E}\big[|\Delta W_n(t)|^r\big]=s^{r/2}\mathbb{E}\big[|Z|^r\big]\leq c_r\Delta t^{r/2}.
+$$
+
+Por otro lado, por el @prp-momentoscentrales garantiza que existe una constante $C_{r,\lambda}>0$ que solo depende de $r$ y $\lambda$ tal que 
+
+$$
+\mathbb{E}\big[|\Delta\widetilde{N}_n(t)|^r\big]\leq C_{r,\lambda}s\leq C_{r,\lambda}\Delta t.
+$$
+
+Con esto, tenemos que los términos $T_1(t),\, T_2(t),\, T_3(t)$ quedan acotamos mediante 
+
+$$
+\begin{aligned}
+\mathbb{E}[T_1(t)] & \leq C_{u,r}(1+A)\Delta t^r,\\
+\mathbb{E}[T_2(t)] & \leq C_{u,r}c_r(1+A)\Delta t^{r/2},\\
+\mathbb{E}[T_3(t)] & \leq C_{u,r}C_{r,\lambda}(1+A)\Delta t.
+\end{aligned}
+$$
+
+Al tomar valor esperado a la @eq-6.160 y aplicar las cotas anteriores tenemos 
+
+$$
+\begin{aligned}
+\mathbb{E}\big[|Y(t) & - \overline{Y}(t)|^r\big]\\ 
+& \leq C_0^{r/2}\cdot 3^{r/2-1}\Big(\mathbb{E}\big[T_1(t)\big]\\
+& \qquad\qquad\qquad\qquad+\mathbb{E}\big[T_2(t)\big]+\mathbb{E}\big[T_3(t)\big]\Big)\\
+& \leq C_0^{r/2}\cdot 3^{r/2-1}\big(C_{u,r}(1+A)\Delta t^r\\ 
+& \qquad\qquad\qquad\qquad +C_{u,r}c_r(1+A)\Delta t^{r/2}\\ 
+& \qquad\qquad\qquad\qquad+C_{u,r}C_{r,\lambda}(1+A)\Delta t\big)\\ 
+& \leq C_0^{r/2}\cdot 3^{r/2-1}C_{u,r}(2+A)(c_r+c_{r,\lambda})\Delta t.
+\end{aligned}
+$$
+
+Al definir la constante $E_r$ como se sigue 
+
+$$
+C_0^{r/2}\cdot 3^{r/2-1}C_{u,r}(2+A)(c_r+c_{r,\lambda}),
+$$
+
+Podemos notar que no depende del subintervalo $[t_n,t_{n+1}]$ ni de $s\in[0,\Delta t]$, por lo tanto, al tomar supremo sobre $t\in[0,T]$ se preserva la desigualdad, es decir, 
+
+$$
+\sup_{0\leq t\leq T} \mathbb{E}\big[|Y(t)- \overline{Y}(t)|^r\big]\leq E_r\Delta t.
+$$ {#eq-6.161}
+
+Para finalizar la prueba, partimos de la @eq-6.156, la cuál recordemos que es válida para todo $t\in_[t_n,t_{n+1}]$ con $s=t-t_n\in[0,\Delta t]$. Multiplicamos ambos lado de dicha desigualdad por el factor $(1+|\overline{Y}(t)|^q+|Y(t)|^q)$ y usando que $|Y_n(t)|=|Y_n^*$ para todo $t\in[t_n,t_{n+1}]$, obetenemos la siguiente descomposición
+
+$$
+\begin{aligned}
+(1+|\overline{Y}(t)|^q & +|Y(t)|^q)|\overline{Y}(t)-Y(t)|^2\\ 
+& \leq C_0(1+|\overline{Y}(t)|^q+|Y_n^*|^q)(1+|Y_n^*|^u)\Delta t^2\\ 
+& \qquad +C_0(1+|\overline{Y}(t)|^q+|Y_n^*|^q)(1+|Y_n^*|^u)|\Delta W_n(t)|^2\\ 
+& \qquad + C_0(1+|\overline{Y}(t)|^q+|Y_n^*|^q)(1+|Y_n^*|^u)|\Delta\widetilde{N}_n(t)|^2\\
+& = P_1(t)+P_2(t)+P_3(t),
+\end{aligned}
+$${#eq-6.162}
+
+donde 
+
+$$
+\begin{aligned}
+P_1(t) & := C_0(1+|\overline{Y}(t)|^q+|Y_n^*|^q)(1+|Y_n^*|^u)\Delta t^2\\ 
+P_2(t) & := C_0(1+|\overline{Y}(t)|^q+|Y_n^*|^q)(1+|Y_n^*|^u)|\Delta W_n(t)|^2\\
+P_3(t) & := C_0(1+|\overline{Y}(t)|^q+|Y_n^*|^q)(1+|Y_n^*|^u)|\Delta\widetilde{N}_n(t)|^2.
+\end{aligned}
+$$
+
+Procederemos a acotar el valor esperado para cada $P_i(t)$, con $i=1,\, 2,\, 3$. 
+
+Notemos para el térmmino $P_1(t)$ ambos factores del producto  tienen segundo momento finito, lo que nos permite sar el @thm-cauchyschwarz mediante 
+
+$$
+\mathbb{E}[P_1(t)] \leq C_0\Delta t^2\left(\mathbb{E}\big[(1+|\overline{Y}(t)|^q+|Y_n^*|^q)^2\big]\right)^{1/2}\Big(\mathbb{E}\big[(1+|Y_n^*|^u)^2\big]\Big)^{1/2}.
+$${#eq-6.163}
+
+Para el primer factor, usamos el @lem-desgsumas y la linealidad del valor esperado, de esta forma tenemos 
+
+$$
+\left(\mathbb{E}\big[(1+|\overline{Y}(t)|^q+|Y_n^*|^q)^2\big]\right)^{1/2} \leq 3\Big(1+\mathbb{E}\big[|\overline{Y}|^{2q}\big]+\mathbb{E}\big[|Y_n^*|^{2q}\big]\Big)^{1/2}. 
+$$
+
+Basta tomar a $p\geq 2$ tal que $\max\{q,u\}\leq 2p$ para aplicar el @lem-6.3 obteniendo  
+
+$$
+\mathbb{E}\big[|\overline{Y}|^{2q}\big]\leq \mathbb{E}\Bigg[\sup_{0\leq t\leq T}|\overline{Y}(t)|\Bigg]\leq A_1.
+$$
+
+Además por el @lem-6.2 se tiene tambien que  
+
+$$
+\mathbb{E}\big[|Y_n^*|^{2q}\big]\leq \mathbb{E}\Bigg[\sup_{0\leq t\leq T}|Y_n^*|^{2p}\Bigg]<A.
+$$
+
+Donde $A_1>0$ y $A>0$ son constantes independientes de $\Delta t$ y $N_T$. Por lo tanto 
+
+$$
+\left(\mathbb{E}\big[(1+|\overline{Y}(t)|^q+|Y_n^*|^q)^2\big]\right)^{1/2} \leq 3\Big(1+A_1+A\Big)^{1/2}
+$$
+
+Sustituyendo en @eq-6.163
+
+$$
+\mathbb{E}[P_1(t)] \leq C_0\Delta t^2\left(1+A_1+A_2\right)^{1/2}\Big(\mathbb{E}\big[(1+|Y_n^*|^u)^2\big]\Big)^{1/2}
+$$
+
+Por ultimo, para el segundo término se aplica nuevamente el @lem-6.2 donde se cumple que 
+
+$$
+\begin{aligned}
+\mathbb{E}\big[(1+|Y_n^*|^u)^2\big] & \leq 2\mathbb{E}\big[1+|Y_n^*|^{2u}\big]\\ 
+& \leq 2+2\mathbb{E}\Bigg[\sup_{0\leq t\leq T}|Y_n^*|^{2p}\Bigg]\\
+& \leq 2+2A.
+\end{aligned}
+$$
+
+Por lo tanto 
+
+$$
+\mathbb{E}[P_1(t)] \leq C_0\left(1+A_1+A_2\right)^{1/2}(2+2A)^{1/2}\Delta t^2
+$$ {#eq-auxiliar009}
+
+Para $P_2(t)$ el factor $\big(1+|\overline{Y}(t)|^q\big)$ depende de $\Delta W_n(t)$ a través de $\overline{Y}(t)$, lo que nos impide factorizar la esperanza de forma directa. Para resolver esto, usaremos expandimos $|\overline{Y}(t)|^q$ usando la representación dada en el @lem-6.3 en la @eq-6.93, usando el @lem-desgsumas obtenemos
+
+$$
+\begin{aligned}
+|\overline{Y}(t)|^q & = 4^{q-1}\Bigg(\Big|1-\frac{a}{\theta}\Big|^q|Y_n|^q+\left(\frac{a}{\theta}\right)^q|Y_n^*|^q\\ 
+& \qquad\qquad\quad + |g(Y_n^*)|^q|\cdot|\Delta W_n(t)|^q\\ 
+& \qquad\qquad\quad + |h(Y_n^*)|^q\cdot |\Delta\widetilde{N}_n(t)|^q\Bigg).
+\end{aligned}
+$$
+
+Dado que $\theta\in[1/2,1]$ y $a=s/\Delta t\in[0,1]$, esto implica que 
+
+$$
+\left|1-\frac{a}{\theta}\right|^q\leq 1\leq 2^q\quad\text{y}\quad \left(\frac{a}{\theta}\right)^q\leq 2^q.
+$$
+
+
+Por lo tanto 
+
+$$
+\begin{aligned}
+|\overline{Y}(t)|^q & = 4^{q-1}\Big(2^q|Y_n|^q+2^q|Y_n^*|^q\Big)\\ 
+& \qquad + 4^{q-1}\Big(|g(Y_n^*)|^q|\cdot|\Delta W_n(t)|^q\\ 
+& \qquad\qquad\quad + |h(Y_n^*)|^q\cdot |\Delta\widetilde{N}_n(t)|^q\Big)\\ 
+& \leq 2^{3q-2}\Big(|Y_n|^q+|Y_n^*|^q\Big)\\ 
+& \qquad+4^{q-1}\Big(|g(Y_n^*)|^q|\cdot|\Delta W_n(t)|^q\\ 
+& \qquad\qquad\quad + |h(Y_n^*)|^q\cdot |\Delta\widetilde{N}_n(t)|^q\Big)\\ 
+& \leq 2^{3q-2}\Bigg(|Y_n|^q+|Y_n^*|^q\\ 
+& \qquad\qquad\quad + |g(Y_n^*)|^q|\cdot|\Delta W_n(t)|^q\\ 
+& \qquad\qquad\quad + |h(Y_n^*)|^q\cdot |\Delta\widetilde{N}_n(t)|^q\Bigg).
+\end{aligned}
+$$
+
+Sustituyendo esto en $P_2(t)$ y definiendo a $C_0':=2^{3q-1}C_0$ entonces
+
+$$
+\begin{aligned}
+P_2(t) & \leq C_0'\Big(1+|Y_n|^q+|Y_n^*|^q\\ 
+& \qquad\qquad + |g(Y_n^*)|^q|\Delta W_n(t)|^q\\ 
+& \qquad\qquad + |h(Y_n^*)|^q|\Delta\widetilde{N}_n(t)|^q(1+|Y_n^*|^u)|\Delta W_n(t)|^2. 
+\end{aligned}
+$$
+
+Al distribuir el factor $(1+|Y_n^*|^u)|\Delta W_n(t)|^2$, agrupar los términos deterministas, los términos con el factor $|\Delta W_n(t)|^{q+2}$ y los términos cruzados $|\Delta W_n(t)|^2|\Delta\widetilde{N}_n(t)|^q$ obtenemos los siguientes sub-términos 
+
+$$
+\begin{aligned}
+P_{2a}(t) & := C_0'(1+|Y_n|^q+|Y_n^*|^q)(1+|Y_n^*|^u)|\Delta W_n(t)|^2\\ 
+P_{2b}(t) & := C_0'|g(Y_n^*)|^q(1+|Y_n^*|^u)|\Delta W_n(t)|^{q+2}\\ 
+P_{2c}(t) & := C_0'|h(Y_n^*)|^q(1+|Y_n^*|^u)|\Delta W_n(t)|^2|\Delta\widetilde{N}_n(t)|^q.
+\end{aligned}
+$$
+
+Por lo tanto, el término a acotar se reduce a 
+
+$$
+P_2(t)\leq P_{2a}(t)+P_{2b}(t)+P_{2c}(t).
+$$
+
+Para $P_{2a}(t)$, dado que los factores $Y_n$, $Y_n^*$ son $\mathcal{F}_{t_n}$-medibles y $\Delta W_n(t)$ es independiente de $\mathcal{F}_{t_n}$. Entonces al tomar valor esperado del producto se puede factorizar de la siguiente manera
+
+$$
+\mathbb{E}[P_{2a}]=C_0'\mathbb{E}\Big[(1+|Y_n|^q+|Y_n^*|^q)(1+|Y_n^*|^u)\Big]\cdot \mathbb{E}\big[|\Delta W_n(t)|^2\big].
+$$
+
+Para el primer término, deberemos multiplicar ambos factores y usar la cota para $|Y_n^*|$ dada en la @eq-6.25, de la siguiente forma 
+
+$$
+\begin{aligned}
+(1 & +|Y_n|^q+|Y_n^*|^q)(1+|Y_n^*|^u)\\ 
+& = 1+|Y_n^*|+|Y_n|^q+|Y_n|^q|Y_n^*|^u+|Y_n^*|^q+|Y_n^*|^{q+u}\\ 
+& \leq 1 + (1+2|Y_n|^2)^{u/2}+|Y_n|^q+|Y_n|^q(1+2|Y_n|^2)^{u/2}\\ 
+& \qquad + (1+2|Y_n|^2)^{q/2}+(1+2|Y_n|^2)^{(q+u)/2}\\ 
+& \leq 1+2^{u/2-1}+2^{u-1}|Y_n|^u+|Y_n|^q\\ 
+& \qquad+|Y_n|^q(2^{u/2-1}+2^{u-1}|Y_n|^u)\\ 
+& \qquad +2^{(q/2)-1}+2^{q-1}|Y_n|^q\\ 
+& \qquad +2^{((q+u)/2)-1} + 2^{q+u-1}|Y_n|^{q+u}\\ 
+& = (1+2^{(q/2)-1}+2^{(u/2)-1}+2^{((q+u)/2)-1})\\ 
+& \qquad + (1+2^{q-1}+2^{u-1})|Y_n|^q\\ 
+& \qquad +2^{u-1}|Y_n|^u+(2^{u-1}+2^{q+u-1})|Y_n|^{q+u}.
+\end{aligned}
+$$
+
+Basta tomar a $p\geq 2$ tal que $q+u\leq 2p$, con ello, el @lem-6.2 garantiza la existencia de una constante $A>0$ independiente de $\Delta t$ tal que 
+
+$$
+\begin{aligned}
+\mathbb{E}\big[|Y_n|^q\big] & \leq \mathbb{E}\Bigg[\sup_{0\leq n\leq N_T}|Y_n|^{2p}\Bigg]\leq A,\\ 
+\mathbb{E}\big[|Y_n|^u\big] & \leq \mathbb{E}\Bigg[\sup_{0\leq n\leq N_T}|Y_n|^{2p}\Bigg]\leq A,\\ 
+\mathbb{E}\big[|Y_n|^{q+u}\big] & \leq \mathbb{E}\Bigg[\sup_{0\leq n\leq N_T}|Y_n|^{2p}\Bigg]\leq A.
+\end{aligned}
+$$
+
+Por lo tanto 
+
+$$
+\mathbb{E}\Big[(1+|Y_n|^q+|Y_n^*|^q)(1+|Y_n^*|^u)\Big]\leq K_{2a}A,
+$$
+
+donde 
+
+$$
+\begin{aligned}
+K_{2a} & :=1+2^{q-1}+2^{u-1}+1+2^{q-1}+2^{u-1}+2^{u-1}+2^{u-1}+2^{q+u-1}\\
+& = 2(1+2^{q-1})(1+2^{u-1}). 
+\end{aligned}
+$$
+
+Por propiedades del movimiento browniano, el segundo momento del incremento es $\mathbb{E}\big[|\Delta W_n(t)|^2\big]=s\leq\Delta t$. Por lo tanto, el término $P_{2a}(t)$ esta acotado por 
+
+$$
+\begin{aligned}
+\mathbb{E}[P_{2a}] & = C_0'\mathbb{E}\Big[(1+|Y_n|^q+|Y_n^*|^q)(1+|Y_n^*|^u)\Big]\cdot \mathbb{E}\big[|\Delta W_n(t)|^2\big]\\ 
+& \leq C_0'K_{2a}A\Delta t
+\end{aligned}
+$$
+
+Para $P_{2b}(t)$ al tomar valor esperado podemos factorizarlo dada la independencia de $\Delta W_n(t)$ respecto a $\mathcal{F}_{t_n}$:
+
+$$
+\mathbb{E}[P_{2b}(t)] = C_0'\mathbb{E}\big[|g(Y_n^*)|^q(1+|Y_n^*|^u)\big]\mathbb{E}\big[|\Delta W_n(t)|^{q+2}\big].
+$$
+
+Para el primer término desarrollamos el producto de los factores, usando la @eq-6.25 y la @eq-6.19 tenemos que 
+
+$$
+\begin{aligned}
+|g(Y_n^*)|^p(1+|Y_n^*|^u) & \leq L_{\lambda}^q(1+|Y_n^*|^2)^{q/2}(1+(1+2|Y_n|^2)^{u/2})\\ 
+& \leq 2^{(q/2)-1}L_{\lambda}^q(1+|Y_n^*|^q)\\ 
+& \qquad \times(1+2^{(u/2)-1}(1+2^{u/2}|Y_n|^2))\\ 
+& \leq 2^{(q/2)-1}L_{\lambda}^q(1+(1+2|Y_n|^2)^{q/2})\\ 
+& \qquad\times (1+2^{(u/2)-1}+2^{u-1}|Y_n|^u)\\ 
+& \leq 2^{(q/2)-1}L_{\lambda}^q(1+2^{(q/2)-1}+2^{q-1}|Y_n|^q)\\ 
+& \times (1+2^{(u/2)-1}+2^{u-1}|Y_n|^u)\\ 
+& = 2^{(q/2)-1}L_{\lambda}^q(1+2^{(q/2)-1})(1+2^{(u/2)-1})\\ 
+& \qquad + 2^{(q/2)-1}2^{u-1}L_{\lambda}^q(1+2^{(q/2)-1})|Y_n|^u\\
+& \qquad + 2^{(q/2)-1}2^{q-1}L_{\lambda}^q(1+2^{(u/2)-1})|Y_n|^q\\
+& \qquad + 2^{(q/2)-1}2^{q+u-2}L_{\lambda}^q|Y_n|^{q+u}.
+\end{aligned}
+$$
+
+De manera similar al término $P_{2a}(t)$, hacemos uso del @lem-6.2 de tal forma que
+
+$$
+\begin{aligned}
+\mathbb{E} & [|g(Y_n^*)|^p(1+|Y_n^*|^u)]\\ 
+& \leq 2^{(q/2)-1}L_{\lambda}^q(1+2^{(q/2)-1})(1+2^{(u/2)-1})\\ 
+& \qquad + 2^{(q/2)-1}2^{u-1}L_{\lambda}^q(1+2^{(q/2)-1})\mathbb{E}\big[|Y_n|^u\big]\\
+& \qquad + 2^{(q/2)-1}2^{q-1}L_{\lambda}^q(1+2^{(u/2)-1})\mathbb{E}\big[|Y_n|^q\big]\\
+& \qquad + 2^{(q/2)-1}2^{q+u-2}L_{\lambda}^q\mathbb{E}\big[|Y_n|^{q+u}\big]\\ 
+& \leq K_{2b}A,
+\end{aligned}
+$$
+
+donde $K_{2b}:=  2^{(q/2)-1}2^{u-1}L_{\lambda}^q+\cdots$, son las constantes que acompañan los valores esperados. Por otro lado, ya establecimos que en el @lem-6.2 que existe una constante $c_{q+2}>0$ independiente de $\Delta t$ tal que 
+
+$$
+\mathbb{E}\big[|\Delta W_n(t)|^{q+2}\big]\leq c_{q+2}\Delta t^{(q+2)/2}\leq c_{q+2}\Delta t.
+$$
+
+Por lo tanto 
+
+$$
+\begin{aligned}
+\mathbb{E}[P_{2b}(t)] & = C_0'\mathbb{E}\big[|g(Y_n^*)|^q(1+|Y_n^*|^u)\big]\mathbb{E}\big[|\Delta W_n(t)|^{q+2}\big]\\
+& \leq C_0'K_{2b}c_{q+2}A\Delta t
+\end{aligned}
+$$
+
+Para el término $P_{2c}$
+
+
+
+
+
 
 :::
 

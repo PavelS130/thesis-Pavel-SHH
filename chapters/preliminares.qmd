@@ -737,7 +737,7 @@ Véase el capítulo dedicado a variables aleatorias y valores esperados de [@bil
 
 ::: {style="text-align: justify"}
 
-Estas desigualdades son el puente fundamental entre los momentos de una variable aleatoria y las probabilidades de cola. En el Capítulo 4, la desigualdad de Markov (con $p=2$) se combina con el Lema de Borel-Cantelli para demostrar que la sucesión de Picard converge casi seguramente, no solo en $L^2$. Específicamente, al acotar $\mathbb{P}(\sup_{0\leq s\leq t}|Z_n(s)-Z_{n-1}(s)|\geq 1/2^n)$, se obtiene una serie convergente que garantiza la convergencia uniforme casi segura.
+Estas desigualdades son el puente fundamental entre los momentos de una variable aleatoria y las probabilidades de cola. En el Capítulo 4, la desigualdad de Markov (con $p=2$) se combina con el Lema de Borel-Cantelli para demostrar que la sucesión de Picard converge casi seguramente, no solo en $L^2$. Específicamente, al acotar $\mathbb{P}(\sup_{0\leq s\leq t}|Z_n(s)-Z_{n-1}(s)|\geq 1/2^n)$, se obtiene una serie convergente que garantiza la convergencia uniforme casi segura. 
 
 :::
 
