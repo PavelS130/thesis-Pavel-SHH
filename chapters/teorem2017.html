@@ -3442,7 +3442,7 @@ P_3(t) &amp; := C_0(1+|\overline{Y}(t)|^q+|Y_n^*|^q)(1+|Y_n^*|^u)|\Delta\widetil
 <p>Sustituyendo esto en <span class="math inline">\(P_2(t)\)</span> y definiendo a <span class="math inline">\(C_0':=2^{3q-1}C_0\)</span> entonces</p>
 <p><span class="math display">\[
 \begin{aligned}
-T_2(t) &amp; \leq C_0'\Big(1+|Y_n|^q+|Y_n^*|^q\\
+P_2(t) &amp; \leq C_0'\Big(1+|Y_n|^q+|Y_n^*|^q\\
 &amp; \qquad\qquad + |g(Y_n^*)|^q|\Delta W_n(t)|^q\\
 &amp; \qquad\qquad + |h(Y_n^*)|^q|\Delta\widetilde{N}_n(t)|^q(1+|Y_n^*|^u)|\Delta W_n(t)|^2.
 \end{aligned}
@@ -3450,15 +3450,104 @@ T_2(t) &amp; \leq C_0'\Big(1+|Y_n|^q+|Y_n^*|^q\\
 <p>Al distribuir el factor <span class="math inline">\((1+|Y_n^*|^u)|\Delta W_n(t)|^2\)</span>, agrupar los términos deterministas, los términos con el factor <span class="math inline">\(|\Delta W_n(t)|^{q+2}\)</span> y los términos cruzados <span class="math inline">\(|\Delta W_n(t)|^2|\Delta\widetilde{N}_n(t)|^q\)</span> obtenemos los siguientes sub-términos</p>
 <p><span class="math display">\[
 \begin{aligned}
-T_{2a} &amp; := C_0'(1+|Y_n|^q+|Y_n^*|^q)(1+|Y_n^*|^u)|\Delta W_n(t)|^2\\
-T_{2b} &amp; := C_0'|g(Y_n^*)|^q(1+|Y_n^*|^u)|\Delta W_n(t)|^{q+2}\\
-T_{2c} &amp; := C_0'|h(Y_n^*)|^q(1+|Y_n^*|^u)|\Delta W_n(t)|^2|\Delta\widetilde{N}_n(t)|^q.
+P_{2a}(t) &amp; := C_0'(1+|Y_n|^q+|Y_n^*|^q)(1+|Y_n^*|^u)|\Delta W_n(t)|^2\\
+P_{2b}(t) &amp; := C_0'|g(Y_n^*)|^q(1+|Y_n^*|^u)|\Delta W_n(t)|^{q+2}\\
+P_{2c}(t) &amp; := C_0'|h(Y_n^*)|^q(1+|Y_n^*|^u)|\Delta W_n(t)|^2|\Delta\widetilde{N}_n(t)|^q.
 \end{aligned}
 \]</span></p>
 <p>Por lo tanto, el término a acotar se reduce a</p>
 <p><span class="math display">\[
-T_2(t)\leq T_{2a}+T_{2b}+T_{2c}.
+P_2(t)\leq P_{2a}(t)+P_{2b}(t)+P_{2c}(t).
 \]</span></p>
+<p>Para <span class="math inline">\(P_{2a}(t)\)</span>, dado que los factores <span class="math inline">\(Y_n\)</span>, <span class="math inline">\(Y_n^*\)</span> son <span class="math inline">\(\mathcal{F}_{t_n}\)</span>-medibles y <span class="math inline">\(\Delta W_n(t)\)</span> es independiente de <span class="math inline">\(\mathcal{F}_{t_n}\)</span>. Entonces al tomar valor esperado del producto se puede factorizar de la siguiente manera</p>
+<p><span class="math display">\[
+\mathbb{E}[P_{2a}]=C_0'\mathbb{E}\Big[(1+|Y_n|^q+|Y_n^*|^q)(1+|Y_n^*|^u)\Big]\cdot \mathbb{E}\big[|\Delta W_n(t)|^2\big].
+\]</span></p>
+<p>Para el primer término, deberemos multiplicar ambos factores y usar la cota para <span class="math inline">\(|Y_n^*|\)</span> dada en la <a href="#eq-6.25" class="quarto-xref">Ecuación&nbsp;<span>6.25</span></a>, de la siguiente forma</p>
+<p><span class="math display">\[
+\begin{aligned}
+(1 &amp; +|Y_n|^q+|Y_n^*|^q)(1+|Y_n^*|^u)\\
+&amp; = 1+|Y_n^*|+|Y_n|^q+|Y_n|^q|Y_n^*|^u+|Y_n^*|^q+|Y_n^*|^{q+u}\\
+&amp; \leq 1 + (1+2|Y_n|^2)^{u/2}+|Y_n|^q+|Y_n|^q(1+2|Y_n|^2)^{u/2}\\
+&amp; \qquad + (1+2|Y_n|^2)^{q/2}+(1+2|Y_n|^2)^{(q+u)/2}\\
+&amp; \leq 1+2^{u/2-1}+2^{u-1}|Y_n|^u+|Y_n|^q\\
+&amp; \qquad+|Y_n|^q(2^{u/2-1}+2^{u-1}|Y_n|^u)\\
+&amp; \qquad +2^{(q/2)-1}+2^{q-1}|Y_n|^q\\
+&amp; \qquad +2^{((q+u)/2)-1} + 2^{q+u-1}|Y_n|^{q+u}\\
+&amp; = (1+2^{(q/2)-1}+2^{(u/2)-1}+2^{((q+u)/2)-1})\\
+&amp; \qquad + (1+2^{q-1}+2^{u-1})|Y_n|^q\\
+&amp; \qquad +2^{u-1}|Y_n|^u+(2^{u-1}+2^{q+u-1})|Y_n|^{q+u}.
+\end{aligned}
+\]</span></p>
+<p>Basta tomar a <span class="math inline">\(p\geq 2\)</span> tal que <span class="math inline">\(q+u\leq 2p\)</span>, con ello, el <a href="#lem-6.2" class="quarto-xref">Lema&nbsp;<span>6.2</span></a> garantiza la existencia de una constante <span class="math inline">\(A&gt;0\)</span> independiente de <span class="math inline">\(\Delta t\)</span> tal que</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbb{E}\big[|Y_n|^q\big] &amp; \leq \mathbb{E}\Bigg[\sup_{0\leq n\leq N_T}|Y_n|^{2p}\Bigg]\leq A,\\
+\mathbb{E}\big[|Y_n|^u\big] &amp; \leq \mathbb{E}\Bigg[\sup_{0\leq n\leq N_T}|Y_n|^{2p}\Bigg]\leq A,\\
+\mathbb{E}\big[|Y_n|^{q+u}\big] &amp; \leq \mathbb{E}\Bigg[\sup_{0\leq n\leq N_T}|Y_n|^{2p}\Bigg]\leq A.
+\end{aligned}
+\]</span></p>
+<p>Por lo tanto</p>
+<p><span class="math display">\[
+\mathbb{E}\Big[(1+|Y_n|^q+|Y_n^*|^q)(1+|Y_n^*|^u)\Big]\leq K_{2a}A,
+\]</span></p>
+<p>donde</p>
+<p><span class="math display">\[
+\begin{aligned}
+K_{2a} &amp; :=1+2^{q-1}+2^{u-1}+1+2^{q-1}+2^{u-1}+2^{u-1}+2^{u-1}+2^{q+u-1}\\
+&amp; = 2(1+2^{q-1})(1+2^{u-1}).
+\end{aligned}
+\]</span></p>
+<p>Por propiedades del movimiento browniano, el segundo momento del incremento es <span class="math inline">\(\mathbb{E}\big[|\Delta W_n(t)|^2\big]=s\leq\Delta t\)</span>. Por lo tanto, el término <span class="math inline">\(P_{2a}(t)\)</span> esta acotado por</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbb{E}[P_{2a}] &amp; = C_0'\mathbb{E}\Big[(1+|Y_n|^q+|Y_n^*|^q)(1+|Y_n^*|^u)\Big]\cdot \mathbb{E}\big[|\Delta W_n(t)|^2\big]\\
+&amp; \leq C_0'K_{2a}A\Delta t
+\end{aligned}
+\]</span></p>
+<p>Para <span class="math inline">\(P_{2b}(t)\)</span> al tomar valor esperado podemos factorizarlo dada la independencia de <span class="math inline">\(\Delta W_n(t)\)</span> respecto a <span class="math inline">\(\mathcal{F}_{t_n}\)</span>:</p>
+<p><span class="math display">\[
+\mathbb{E}[P_{2b}(t)] = C_0'\mathbb{E}\big[|g(Y_n^*)|^q(1+|Y_n^*|^u)\big]\mathbb{E}\big[|\Delta W_n(t)|^{q+2}\big].
+\]</span></p>
+<p>Para el primer término desarrollamos el producto de los factores, usando la <a href="#eq-6.25" class="quarto-xref">Ecuación&nbsp;<span>6.25</span></a> y la <a href="#eq-6.19" class="quarto-xref">Ecuación&nbsp;<span>6.19</span></a> tenemos que</p>
+<p><span class="math display">\[
+\begin{aligned}
+|g(Y_n^*)|^p(1+|Y_n^*|^u) &amp; \leq L_{\lambda}^q(1+|Y_n^*|^2)^{q/2}(1+(1+2|Y_n|^2)^{u/2})\\
+&amp; \leq 2^{(q/2)-1}L_{\lambda}^q(1+|Y_n^*|^q)\\
+&amp; \qquad \times(1+2^{(u/2)-1}(1+2^{u/2}|Y_n|^2))\\
+&amp; \leq 2^{(q/2)-1}L_{\lambda}^q(1+(1+2|Y_n|^2)^{q/2})\\
+&amp; \qquad\times (1+2^{(u/2)-1}+2^{u-1}|Y_n|^u)\\
+&amp; \leq 2^{(q/2)-1}L_{\lambda}^q(1+2^{(q/2)-1}+2^{q-1}|Y_n|^q)\\
+&amp; \times (1+2^{(u/2)-1}+2^{u-1}|Y_n|^u)\\
+&amp; = 2^{(q/2)-1}L_{\lambda}^q(1+2^{(q/2)-1})(1+2^{(u/2)-1})\\
+&amp; \qquad + 2^{(q/2)-1}2^{u-1}L_{\lambda}^q(1+2^{(q/2)-1})|Y_n|^u\\
+&amp; \qquad + 2^{(q/2)-1}2^{q-1}L_{\lambda}^q(1+2^{(u/2)-1})|Y_n|^q\\
+&amp; \qquad + 2^{(q/2)-1}2^{q+u-2}L_{\lambda}^q|Y_n|^{q+u}.
+\end{aligned}
+\]</span></p>
+<p>De manera similar al término <span class="math inline">\(P_{2a}(t)\)</span>, hacemos uso del <a href="#lem-6.2" class="quarto-xref">Lema&nbsp;<span>6.2</span></a> de tal forma que</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbb{E} &amp; [|g(Y_n^*)|^p(1+|Y_n^*|^u)]\\
+&amp; \leq 2^{(q/2)-1}L_{\lambda}^q(1+2^{(q/2)-1})(1+2^{(u/2)-1})\\
+&amp; \qquad + 2^{(q/2)-1}2^{u-1}L_{\lambda}^q(1+2^{(q/2)-1})\mathbb{E}\big[|Y_n|^u\big]\\
+&amp; \qquad + 2^{(q/2)-1}2^{q-1}L_{\lambda}^q(1+2^{(u/2)-1})\mathbb{E}\big[|Y_n|^q\big]\\
+&amp; \qquad + 2^{(q/2)-1}2^{q+u-2}L_{\lambda}^q\mathbb{E}\big[|Y_n|^{q+u}\big]\\
+&amp; \leq K_{2b}A,
+\end{aligned}
+\]</span></p>
+<p>donde <span class="math inline">\(K_{2b}:=  2^{(q/2)-1}2^{u-1}L_{\lambda}^q+\cdots\)</span>, son las constantes que acompañan los valores esperados. Por otro lado, ya establecimos que en el <a href="#lem-6.2" class="quarto-xref">Lema&nbsp;<span>6.2</span></a> que existe una constante <span class="math inline">\(c_{q+2}&gt;0\)</span> independiente de <span class="math inline">\(\Delta t\)</span> tal que</p>
+<p><span class="math display">\[
+\mathbb{E}\big[|\Delta W_n(t)|^{q+2}\big]\leq c_{q+2}\Delta t^{(q+2)/2}\leq c_{q+2}\Delta t.
+\]</span></p>
+<p>Por lo tanto</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbb{E}[P_{2b}(t)] &amp; = C_0'\mathbb{E}\big[|g(Y_n^*)|^q(1+|Y_n^*|^u)\big]\mathbb{E}\big[|\Delta W_n(t)|^{q+2}\big]\\
+&amp; \leq C_0'K_{2b}c_{q+2}A\Delta t
+\end{aligned}
+\]</span></p>
+<p>Para el término <span class="math inline">\(P_{2c}\)</span></p>
 </div>
 <section id="teorema-principal-de-convergencia-fuerte" class="level2" style="text-align: justify" data-number="6.4">
 <h2 data-number="6.4" class="anchored" data-anchor-id="teorema-principal-de-convergencia-fuerte"><span class="header-section-number">6.4</span> Teorema Principal de Convergencia Fuerte</h2>
