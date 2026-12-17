@@ -3413,6 +3413,52 @@ P_3(t) &amp; := C_0(1+|\overline{Y}(t)|^q+|Y_n^*|^q)(1+|Y_n^*|^u)|\Delta\widetil
 <p><span id="eq-auxiliar009"><span class="math display">\[
 \mathbb{E}[P_1(t)] \leq C_0\left(1+A_1+A_2\right)^{1/2}(2+2A)^{1/2}\Delta t^2
 \tag{6.157}\]</span></span></p>
+<p>Para <span class="math inline">\(P_2(t)\)</span> el factor <span class="math inline">\(\big(1+|\overline{Y}(t)|^q\big)\)</span> depende de <span class="math inline">\(\Delta W_n(t)\)</span> a través de <span class="math inline">\(\overline{Y}(t)\)</span>, lo que nos impide factorizar la esperanza de forma directa. Para resolver esto, usaremos expandimos <span class="math inline">\(|\overline{Y}(t)|^q\)</span> usando la representación dada en el <a href="#lem-6.3" class="quarto-xref">Lema&nbsp;<span>6.3</span></a> en la <a href="#eq-6.93" class="quarto-xref">Ecuación&nbsp;<span>6.86</span></a>, usando el <a href="preliminares.html#lem-desgsumas" class="quarto-xref">Lema&nbsp;<span>3.2</span></a> obtenemos</p>
+<p><span class="math display">\[
+\begin{aligned}
+|\overline{Y}(t)|^q &amp; = 4^{q-1}\Bigg(\Big|1-\frac{a}{\theta}\Big|^q|Y_n|^q+\left(\frac{a}{\theta}\right)^q|Y_n^*|^q\\
+&amp; \qquad\qquad\quad + |g(Y_n^*)|^q|\cdot|\Delta W_n(t)|^q\\
+&amp; \qquad\qquad\quad + |h(Y_n^*)|^q\cdot |\Delta\widetilde{N}_n(t)|^q\Bigg).
+\end{aligned}
+\]</span></p>
+<p>Dado que <span class="math inline">\(\theta\in[1/2,1]\)</span> y <span class="math inline">\(a=s/\Delta t\in[0,1]\)</span>, esto implica que</p>
+<p><span class="math display">\[
+\left|1-\frac{a}{\theta}\right|^q\leq 1\leq 2^q\quad\text{y}\quad \left(\frac{a}{\theta}\right)^q\leq 2^q.
+\]</span></p>
+<p>Por lo tanto</p>
+<p><span class="math display">\[
+\begin{aligned}
+|\overline{Y}(t)|^q &amp; = 4^{q-1}\Big(2^q|Y_n|^q+2^q|Y_n^*|^q\Big)\\
+&amp; \qquad + 4^{q-1}\Big(|g(Y_n^*)|^q|\cdot|\Delta W_n(t)|^q\\
+&amp; \qquad\qquad\quad + |h(Y_n^*)|^q\cdot |\Delta\widetilde{N}_n(t)|^q\Big)\\
+&amp; \leq 2^{3q-2}\Big(|Y_n|^q+|Y_n^*|^q\Big)\\
+&amp; \qquad+4^{q-1}\Big(|g(Y_n^*)|^q|\cdot|\Delta W_n(t)|^q\\
+&amp; \qquad\qquad\quad + |h(Y_n^*)|^q\cdot |\Delta\widetilde{N}_n(t)|^q\Big)\\
+&amp; \leq 2^{3q-2}\Bigg(|Y_n|^q+|Y_n^*|^q\\
+&amp; \qquad\qquad\quad + |g(Y_n^*)|^q|\cdot|\Delta W_n(t)|^q\\
+&amp; \qquad\qquad\quad + |h(Y_n^*)|^q\cdot |\Delta\widetilde{N}_n(t)|^q\Bigg).
+\end{aligned}
+\]</span></p>
+<p>Sustituyendo esto en <span class="math inline">\(P_2(t)\)</span> y definiendo a <span class="math inline">\(C_0':=2^{3q-1}C_0\)</span> entonces</p>
+<p><span class="math display">\[
+\begin{aligned}
+T_2(t) &amp; \leq C_0'\Big(1+|Y_n|^q+|Y_n^*|^q\\
+&amp; \qquad\qquad + |g(Y_n^*)|^q|\Delta W_n(t)|^q\\
+&amp; \qquad\qquad + |h(Y_n^*)|^q|\Delta\widetilde{N}_n(t)|^q(1+|Y_n^*|^u)|\Delta W_n(t)|^2.
+\end{aligned}
+\]</span></p>
+<p>Al distribuir el factor <span class="math inline">\((1+|Y_n^*|^u)|\Delta W_n(t)|^2\)</span>, agrupar los términos deterministas, los términos con el factor <span class="math inline">\(|\Delta W_n(t)|^{q+2}\)</span> y los términos cruzados <span class="math inline">\(|\Delta W_n(t)|^2|\Delta\widetilde{N}_n(t)|^q\)</span> obtenemos los siguientes sub-términos</p>
+<p><span class="math display">\[
+\begin{aligned}
+T_{2a} &amp; := C_0'(1+|Y_n|^q+|Y_n^*|^q)(1+|Y_n^*|^u)|\Delta W_n(t)|^2\\
+T_{2b} &amp; := C_0'|g(Y_n^*)|^q(1+|Y_n^*|^u)|\Delta W_n(t)|^{q+2}\\
+T_{2c} &amp; := C_0'|h(Y_n^*)|^q(1+|Y_n^*|^u)|\Delta W_n(t)|^2|\Delta\widetilde{N}_n(t)|^q.
+\end{aligned}
+\]</span></p>
+<p>Por lo tanto, el término a acotar se reduce a</p>
+<p><span class="math display">\[
+T_2(t)\leq T_{2a}+T_{2b}+T_{2c}.
+\]</span></p>
 </div>
 <section id="teorema-principal-de-convergencia-fuerte" class="level2" style="text-align: justify" data-number="6.4">
 <h2 data-number="6.4" class="anchored" data-anchor-id="teorema-principal-de-convergencia-fuerte"><span class="header-section-number">6.4</span> Teorema Principal de Convergencia Fuerte</h2>
