@@ -3914,7 +3914,7 @@ $$
 \sup_{0\leq t\leq T} \mathbb{E}\big[|Y(t)- \overline{Y}(t)|^r\big]\leq E_r\Delta t.
 $$ {#eq-6.161}
 
-Para finalizar la prueba, partimos de la @eq-6.156, la cuál recordemos que es válida para todo $t\in_[t_n,t_{n+1}]$ con $s=t-t_n\in[0,\Delta t]$. Multiplicamos ambos lado de dicha desigualdad por el factor $(1+|\overline{Y}(t)|^q+|Y(t)|^q)$ y usando que $|Y_n(t)|=|Y_n^*$ para todo $t\in[t_n,t_{n+1}]$, obetenemos la siguiente descomposición
+Para finalizar la prueba, partimos de la @eq-6.156, la cuál recordemos que es válida para todo $t\in_[t_n,t_{n+1}]$ con $s=t-t_n\in[0,\Delta t]$. Multiplicamos ambos lado de dicha desigualdad por el factor $(1+|\overline{Y}(t)|^q+|Y(t)|^q)$ y usando que $|Y_n(t)|=|Y_n^*$ para todo $t\in[t_n,t_{n+1}]$, obtenemos la siguiente descomposición
 
 $$
 \begin{aligned}
@@ -3987,7 +3987,10 @@ $$
 Por lo tanto 
 
 $$
-\mathbb{E}[P_1(t)] \leq C_0\left(1+A_1+A_2\right)^{1/2}(2+2A)^{1/2}\Delta t^2
+\begin{aligned}
+\mathbb{E} & [C_0(1+|\overline{Y}(t)|^q+|Y_n^*|^q)(1+|Y_n^*|^u)\Delta t^2]\\
+& \leq C_0\left(1+A_1+A_2\right)^{1/2}(2+2A)^{1/2}\Delta t
+\end{aligned}
 $$ {#eq-auxiliar009}
 
 Para $P_2(t)$ el factor $\big(1+|\overline{Y}(t)|^q\big)$ depende de $\Delta W_n(t)$ a través de $\overline{Y}(t)$, lo que nos impide factorizar la esperanza de forma directa. Para resolver esto, usaremos expandimos $|\overline{Y}(t)|^q$ usando la representación dada en el @lem-6.3 en la @eq-6.93, usando el @lem-desgsumas obtenemos
@@ -4102,7 +4105,7 @@ Por propiedades del movimiento browniano, el segundo momento del incremento es $
 
 $$
 \begin{aligned}
-\mathbb{E}[P_{2a}] & = C_0'\mathbb{E}\Big[(1+|Y_n|^q+|Y_n^*|^q)(1+|Y_n^*|^u)\Big]\cdot \mathbb{E}\big[|\Delta W_n(t)|^2\big]\\ 
+\mathbb{E}[P_{2a}(t)] & = C_0'\mathbb{E}\Big[(1+|Y_n|^q+|Y_n^*|^q)(1+|Y_n^*|^u)\Big]\cdot \mathbb{E}\big[|\Delta W_n(t)|^2\big]\\ 
 & \leq C_0'K_{2a}A\Delta t
 \end{aligned}
 $$
@@ -4123,7 +4126,7 @@ $$
 & \leq 2^{(q/2)-1}L_{\lambda}^q(1+(1+2|Y_n|^2)^{q/2})\\ 
 & \qquad\times (1+2^{(u/2)-1}+2^{u-1}|Y_n|^u)\\ 
 & \leq 2^{(q/2)-1}L_{\lambda}^q(1+2^{(q/2)-1}+2^{q-1}|Y_n|^q)\\ 
-& \times (1+2^{(u/2)-1}+2^{u-1}|Y_n|^u)\\ 
+& \qquad\times (1+2^{(u/2)-1}+2^{u-1}|Y_n|^u)\\ 
 & = 2^{(q/2)-1}L_{\lambda}^q(1+2^{(q/2)-1})(1+2^{(u/2)-1})\\ 
 & \qquad + 2^{(q/2)-1}2^{u-1}L_{\lambda}^q(1+2^{(q/2)-1})|Y_n|^u\\
 & \qquad + 2^{(q/2)-1}2^{q-1}L_{\lambda}^q(1+2^{(u/2)-1})|Y_n|^q\\
@@ -4159,10 +4162,126 @@ $$
 \end{aligned}
 $$
 
-Para el término $P_{2c}$
+Para el término $P_{2c}(t)$ por la independencia entre los procesos browniano y Poisson compensado respecto a $\mathcal{F}_{t_n}$, al tomar valor esperado se factoriza como se sigue 
 
+$$
+\begin{aligned}
+\mathbb{E}\big[P_{2c}(t)\big] & = C_0'\mathbb{E}\big[|h(Y_n^*)|^q(1+|Y_n^*|^u)|\Delta W_n(t)|^2|\Delta\widetilde{N}_n(t)|^q\big]\\
+& = C_0'\mathbb{E}\big[|h(Y_n^*)|^q(1+|Y_n^*|^u)\big]\mathbb{E}\big[|\Delta W_n(t)|^2\big]\mathbb{E}\big[|\Delta\widetilde{N}_n(t)|^q\big]. 
+\end{aligned}
+$$
 
+Para el acotar el factor $\mathbb{E}\big[|h(Y_n^*)|^q(1+|Y_n^*|^u)\big]$ se emplean las mismas técnicas que se usaron para el término $P_{2b}(t)$ ya que es valido usan tanto la @eq-6.19 y la @eq-6.25 para $|h(Y_n^*)|^q$ y $(1+|Y_n^*|^u)$, por lo que se afirma que existe una constante $K_{2c}>0$ tal que 
 
+$$
+\mathbb{E}\big[|h(Y_n^*)|^q(1+|Y_n^*|^u)\big]\leq K_{2c}A.
+$$
+
+Por otro lado tenemos que $\mathbb{E}\big[|\Delta W_n(t)|^2\big]=s\leq\Delta t$. Por la @prp-momentoscentrales tenemos que existe una constante $C_{q,\lambda}>0$ tal que 
+
+$$
+\mathbb{E}\big[|\Delta\widetilde{N}_n(t)|^q\big]\leq C_{q,\lambda}s\leq C_{q,\lambda}\Delta t. 
+$$
+
+Por lo tanto 
+
+$$
+\begin{aligned}
+\mathbb{E}\big[P_{2c}(t)\big] & = C_0'\mathbb{E}\big[|h(Y_n^*)|^q(1+|Y_n^*|^u)\big]\mathbb{E}\big[|\Delta W_n(t)|^2\big]\mathbb{E}\big[|\Delta\widetilde{N}_n(t)|^q\big]\\
+& \leq C_0'K_{2c}A\Delta tC_{q,\lambda}\Delta t\\
+& \leq C_0'C_{q,\lambda}A\Delta t^2\\
+& \leq C_0'C_{q,\lambda}A\Delta t
+\end{aligned}
+$$
+
+Juntando las cotas obtenidas hasta ahora, tenemos que 
+
+$$
+\begin{aligned}
+\mathbb{E} & \big[C_0(1+|\overline{Y}(t)|^q+|Y_n^*|^q)(1+|Y_n^*|^u)|\Delta W_n(t)|^2\big]\\
+& \leq \mathbb{E}[P_{2a}(t)]+\mathbb{E}[P_{2b}(t)]+\mathbb{E}[P_{2c}(t)]\\ 
+& \leq C_0'K_{2a}A\Delta t+ C_0'K_{2b}c_{q+2}A\Delta t+C_0'C_{q,\lambda}A\Delta t\\ 
+& =(C_0'K_{2a}A+C_0'K_{2b}c_{q+2}A+C_0'C_{q,\lambda}A)\Delta t
+\end{aligned}
+$$ {#eq-auxiliar010}
+
+Por último para $P_3(t) = C_0(1+|\overline{Y}(t)|^q+|Y_n^*|^q)(1+|Y_n^*|^u)|\Delta\widetilde{N}_n$, análogamente se realiza el mismo procedimiento que se hizo con $P_2(t)$. Primero se expande el término $\overline{Y}(t)$, realizando el producto de los factores correspondientes obtenemos nuevamente tres sub-terminos de tal forma que 
+
+$$
+P_3(t) = P_{3a}(t)+P_{3b}(t)+P_{3c}(t),
+$$
+
+donde 
+
+$$
+\begin{aligned}
+P_{3a}(t) & := C_0'(1+|Y_n|^q+|Y_n^*|^q)(1+|Y_n^*|^u)|\Delta\widetilde{N}_n(t)|^2\\ 
+P_{3b}(t) & := C_0'|g(Y_n^*)|^q(1+|Y_n^*|^u)|\Delta W_n(t)|^q|\Delta\widetilde{N}_n(t)|^2\\ 
+P_{3c}(t) & := C_0'|h(Y_n^*)|^q(1+|Y_n^*|^u)|\Delta \widetilde{N}_n(t)|^{q+2}.
+\end{aligned}
+$$
+
+Para $P_{3a}(t)$ basta recordar que por propiedad del proceso de Poisson compensado se tiene que $\mathbb{E}\big[|\Delta\widetilde{N}_n(t)|^2\big]=\lambda s\leq \lambda \Delta t$. De manera análoga, existe una constante $K_{3a}$ que se obtiene de aplicar el @lem-6.2 al primer término con lo que se obtiene 
+
+$$
+\mathbb{E}[P_{3a}(t)]\leq K_{3a}\lambda \Delta t.
+$$
+
+Para $P_{3b}(t)$ aplicamos de manera identica la mutua independencia entre el movimiento browniano y el proceso de Poisson compensado respecto a $\mathcal{F}_{t_n}$. Esto implica que 
+
+- $\mathbb{E}\big[|\Delta\widetilde{N}_n(t)|^2\big]=\lambda s\leq \lambda\Delta t$, 
+
+- $\mathbb{E}\big[|\Delta W_n(t)|^p\big]\leq c_q s^{q/2}\leq c_q\Delta t^{q/2}\leq c_p\Delta t$. 
+
+Para el producto $|g(Y_n^*)|^q(1+|Y_n^*|^u)$ se obtiene una constante $K_{3b}$ tal que 
+
+$$
+\mathbb{E}[P_{3b}(t)]\leq K_{3b}\lambda \Delta t.
+$$
+
+Finalmente para $P_{3c}(t)$ el primer factor se acota mediante el @lem-6.2 y técnicas análogas a $P_{2c}$ llamemosle $K_{3c}$. Mientras que para el segundo factor, hacemos uso de la @prp-momentoscentrales, la cuál garantiza la existencia de una constante $C_{q+2,\lambda}>0$ independiente de $\Delta t$ tal que 
+
+$$
+\mathbb{E}\Big[|\Delta\widetilde{N}_n(t)|^{q+2}\Big]\leq C_{q+2,\lambda}s\leq C_{q,\lambda}\Delta t.
+$$
+
+Por lo tanto  
+
+$$
+\mathbb{E}[P_{3c}(t)]\leq K_{3c}C_{q+2,\lambda} \Delta t.
+$$
+
+Con esto se tiene que 
+
+$$
+\begin{aligned}
+\mathbb{E} & \big[C_0(1+|\overline{Y}(t)|^q+|Y_n^*|^q)(1+|Y_n^*|^u)|\Delta \widetilde{N}_n(t)|^2\big]\\
+& \leq \mathbb{E}[P_{3a}(t)]+\mathbb{E}[P_{3b}(t)]+\mathbb{E}[P_{3c}(t)]\\ 
+& \leq K_{3a}A\Delta t+ K_{3b}\lambda \Delta t+C_{q+2,\lambda}\Delta t\\ 
+& =(K_{3a}A+ K_{3b}\lambda +C_{q+2,\lambda})\Delta t
+\end{aligned}
+$$ {#eq-auxiliar011}
+
+Tomando valor esperado a la @eq-6.162 y juntando todas las cotas establecidas por la @eq-auxiliar009, la @eq-auxiliar010 y @eq-auxiliar011 obtenemos 
+
+$$
+\begin{aligned}
+\mathbb{E}\big[(1+|\overline{Y}(t)|^q & +|Y(t)|^q)|\overline{Y}(t)-Y(t)|^2\big]\\ 
+& \leq \mathbb{E}[P_1(t)]+\mathbb{E}[P_2(t)]+\mathbb{E}[P_3(t)]\\
+& \leq C_0\left(1+A_1+A_2\right)^{1/2}(2+2A)^{1/2}\Delta t \\
+& \qquad +(C_0'K_{2a}A+C_0'K_{2b}c_{q+2}A+C_0'C_{q,\lambda}A)\Delta t\\ 
+& \qquad + (K_{3a}A+ K_{3b}\lambda +C_{q+2,\lambda})\Delta t\\ 
+& = E_q^*\Delta t, 
+\end{aligned}
+$$
+
+donde $E_q^*$ es la constante que absorbe las obtenidas en el acotamiento del valor esperado de los términos $P_1(t)$, $P_2(t)$ y $P_3(t)$, es necesario señalar que dicha constante por la forma en la que se construyó es independiente de $\Delta t$. Por lo tanto no depende de ningún subintervalo $[t_n,t_{n+1}]$ ni de $s\in[0,\Delta t]$, por lo que al tomar supremo sobre $[0,T]$ la desigualdad se conserva, es decir,
+
+$$
+\sup_{0\leq t\leq T} \mathbb{E}\big[(1+|\overline{Y}(t)|^q +|Y(t)|^q)|\overline{Y}(t)-Y(t)|^2\big]\leq E_q^*\Delta t.
+$$ {#eq-auxiliar012}
+
+Por la @eq-6.156, la @eq-6.161 y la @eq-auxiliar012 podemos dar por concluido el lema.
 
 
 
