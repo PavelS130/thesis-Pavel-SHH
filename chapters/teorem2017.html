@@ -3515,7 +3515,7 @@ K_{2a} &amp; :=1+2^{q-1}+2^{u-1}+1+2^{q-1}+2^{u-1}+2^{u-1}+2^{u-1}+2^{q+u-1}\\
 <p>Para el primer término desarrollamos el producto de los factores, usando la <a href="#eq-6.25" class="quarto-xref">Ecuación&nbsp;<span>6.25</span></a> y la <a href="#eq-6.19" class="quarto-xref">Ecuación&nbsp;<span>6.19</span></a> tenemos que</p>
 <p><span class="math display">\[
 \begin{aligned}
-|g(Y_n^*)|^p(1+|Y_n^*|^u) &amp; \leq L_{\lambda}^q(1+|Y_n^*|^2)^{q/2}(1+(1+2|Y_n|^2)^{u/2})\\
+|g(Y_n^*)|^q(1+|Y_n^*|^u) &amp; \leq L_{\lambda}^q(1+|Y_n^*|^2)^{q/2}(1+(1+2|Y_n|^2)^{u/2})\\
 &amp; \leq 2^{(q/2)-1}L_{\lambda}^q(1+|Y_n^*|^q)\\
 &amp; \qquad \times(1+2^{(u/2)-1}(1+2^{u/2}|Y_n|^2))\\
 &amp; \leq 2^{(q/2)-1}L_{\lambda}^q(1+(1+2|Y_n|^2)^{q/2})\\
@@ -3531,7 +3531,7 @@ K_{2a} &amp; :=1+2^{q-1}+2^{u-1}+1+2^{q-1}+2^{u-1}+2^{u-1}+2^{u-1}+2^{q+u-1}\\
 <p>De manera similar al término <span class="math inline">\(P_{2a}(t)\)</span>, hacemos uso del <a href="#lem-6.2" class="quarto-xref">Lema&nbsp;<span>6.2</span></a> de tal forma que</p>
 <p><span class="math display">\[
 \begin{aligned}
-\mathbb{E} &amp; [|g(Y_n^*)|^p(1+|Y_n^*|^u)]\\
+\mathbb{E} &amp; [|g(Y_n^*)|^q(1+|Y_n^*|^u)]\\
 &amp; \leq 2^{(q/2)-1}L_{\lambda}^q(1+2^{(q/2)-1})(1+2^{(u/2)-1})\\
 &amp; \qquad + 2^{(q/2)-1}2^{u-1}L_{\lambda}^q(1+2^{(q/2)-1})\mathbb{E}\big[|Y_n|^u\big]\\
 &amp; \qquad + 2^{(q/2)-1}2^{q-1}L_{\lambda}^q(1+2^{(u/2)-1})\mathbb{E}\big[|Y_n|^q\big]\\
@@ -3539,7 +3539,7 @@ K_{2a} &amp; :=1+2^{q-1}+2^{u-1}+1+2^{q-1}+2^{u-1}+2^{u-1}+2^{u-1}+2^{q+u-1}\\
 &amp; \leq K_{2b}A,
 \end{aligned}
 \]</span></p>
-<p>donde <span class="math inline">\(K_{2b}:=  2^{(q/2)-1}2^{u-1}L_{\lambda}^q+\cdots\)</span>, son las constantes que acompañan los valores esperados. Por otro lado, ya establecimos que en el <a href="#lem-6.2" class="quarto-xref">Lema&nbsp;<span>6.2</span></a> que existe una constante <span class="math inline">\(c_{q+2}&gt;0\)</span> independiente de <span class="math inline">\(\Delta t\)</span> tal que</p>
+<p>donde <span class="math inline">\(K_{2b}:=  2^{(q/2)-1}2^{u-1}L_{\lambda}^q+\cdots+ 2^{(q/2)-1}2^{q+u-2}L_{\lambda}^q\)</span>, son las constantes que acompañan los valores esperados. Por otro lado, ya establecimos que en el <a href="#lem-6.2" class="quarto-xref">Lema&nbsp;<span>6.2</span></a> que existe una constante <span class="math inline">\(c_{q+2}&gt;0\)</span> independiente de <span class="math inline">\(\Delta t\)</span> tal que</p>
 <p><span class="math display">\[
 \mathbb{E}\big[|\Delta W_n(t)|^{q+2}\big]\leq c_{q+2}\Delta t^{(q+2)/2}\leq c_{q+2}\Delta t.
 \]</span></p>
@@ -3583,7 +3583,7 @@ K_{2a} &amp; :=1+2^{q-1}+2^{u-1}+1+2^{q-1}+2^{u-1}+2^{u-1}+2^{u-1}+2^{q+u-1}\\
 &amp; =(C_0'K_{2a}A+C_0'K_{2b}c_{q+2}A+C_0'C_{q,\lambda}A)\Delta t
 \end{aligned}
 \tag{6.158}\]</span></span></p>
-<p>Por último para <span class="math inline">\(P_3(t) = C_0(1+|\overline{Y}(t)|^q+|Y_n^*|^q)(1+|Y_n^*|^u)|\Delta\widetilde{N}_n\)</span>, análogamente se realiza el mismo procedimiento que se hizo con <span class="math inline">\(P_2(t)\)</span>. Primero se expande el término <span class="math inline">\(\overline{Y}(t)\)</span>, realizando el producto de los factores correspondientes obtenemos nuevamente tres sub-terminos de tal forma que</p>
+<p>Por último para <span class="math inline">\(P_3(t) = C_0(1+|\overline{Y}(t)|^q+|Y_n^*|^q)(1+|Y_n^*|^u)|\Delta\widetilde{N}_n|\)</span>, análogamente se realiza el mismo procedimiento que se hizo con <span class="math inline">\(P_2(t)\)</span>. Primero se expande el término <span class="math inline">\(\overline{Y}(t)\)</span>, realizando el producto de los factores correspondientes obtenemos nuevamente tres sub-terminos de tal forma que</p>
 <p><span class="math display">\[
 P_3(t) = P_{3a}(t)+P_{3b}(t)+P_{3c}(t),
 \]</span></p>
@@ -3599,7 +3599,7 @@ P_{3c}(t) &amp; := C_0'|h(Y_n^*)|^q(1+|Y_n^*|^u)|\Delta \widetilde{N}_n(t)|^{q+2
 <p><span class="math display">\[
 \mathbb{E}[P_{3a}(t)]\leq K_{3a}\lambda \Delta t.
 \]</span></p>
-<p>Para <span class="math inline">\(P_{3b}(t)\)</span> aplicamos de manera identica la mutua independencia entre el movimiento browniano y el proceso de Poisson compensado respecto a <span class="math inline">\(\mathcal{F}_{t_n}\)</span>. Esto implica que</p>
+<p>Se aplica a <span class="math inline">\(P_{3b}(t)\)</span> la independencia entre los incrementos del movimiento browniano y el proceso de Poisson compensado respecto a <span class="math inline">\(\mathcal{F}_{t_n}\)</span>. Esto implica que</p>
 <ul>
 <li><p><span class="math inline">\(\mathbb{E}\big[|\Delta\widetilde{N}_n(t)|^2\big]=\lambda s\leq \lambda\Delta t\)</span>,</p></li>
 <li><p><span class="math inline">\(\mathbb{E}\big[|\Delta W_n(t)|^p\big]\leq c_q s^{q/2}\leq c_q\Delta t^{q/2}\leq c_p\Delta t\)</span>.</p></li>
