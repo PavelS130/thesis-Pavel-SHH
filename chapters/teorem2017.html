@@ -3241,7 +3241,7 @@ u &amp; := q+2,\\
 \mathbb{E}\big[(1+|Y_n^*|^u)|\big]\mathbb{E}\big[\Delta \widetilde{N}_n(t)|^2\big]&amp;\leq (1+A)\mathbb{E}\big[\Delta \widetilde{N}_n(t)|^2\big].
 \end{aligned}
 \]</span></p>
-<p>Haciendo uso de la propiedad de los incrementos del movimiento browniano, tenemos que <span class="math inline">\(\mathbb{E}\big[\Delta W_n(t)|^2\big]=t-t_n\leq s\leq \Delta t\)</span>, mientras que para los incrementos del proceso de Poisson compensado <span class="math inline">\(\mathbb{E}\big[\Delta \widetilde{N}_n(t)|^2\big]\leq \lambda(t-t_n)=\lambda s\leq \lambda\Delta t\)</span>.</p>
+<p>Haciendo uso de la propiedad de los incrementos del movimiento browniano, tenemos que <span class="math inline">\(\mathbb{E}\big[|\Delta W_n(t)|^2\big]=t-t_n\leq s\leq \Delta t\)</span>, mientras que para los incrementos del proceso de Poisson compensado <span class="math inline">\(\mathbb{E}\big[|\Delta \widetilde{N}_n(t)|^2\big]\leq \lambda(t-t_n)=\lambda s\leq \lambda\Delta t\)</span>.</p>
 <p>Por lo tanto</p>
 <p><span class="math display">\[
 \begin{aligned}
@@ -3326,7 +3326,7 @@ T_3(t) &amp; := (1+|Y_n^*|^u)^{r/2}|\Delta \widetilde{N}_n(t)|^r
 <p><span class="math display">\[
 \mathbb{E}\big[|\Delta W_n(t)|^r\big]=s^{r/2}\mathbb{E}\big[|Z|^r\big]\leq c_r\Delta t^{r/2}.
 \]</span></p>
-<p>Por otro lado, por el <a href="preliminares.html#prp-momentoscentrales" class="quarto-xref">Proposición&nbsp;<span>3.2</span></a> garantiza que existe una constante <span class="math inline">\(C_{r,\lambda}&gt;0\)</span> que solo depende de <span class="math inline">\(r\)</span> y <span class="math inline">\(\lambda\)</span> tal que</p>
+<p>Por otro lado, por la <a href="preliminares.html#prp-momentoscentrales" class="quarto-xref">Proposición&nbsp;<span>3.2</span></a> garantiza que existe una constante <span class="math inline">\(C_{r,\lambda}&gt;0\)</span> que solo depende de <span class="math inline">\(r\)</span> y <span class="math inline">\(\lambda\)</span> tal que</p>
 <p><span class="math display">\[
 \mathbb{E}\big[|\Delta\widetilde{N}_n(t)|^r\big]\leq C_{r,\lambda}s\leq C_{r,\lambda}\Delta t.
 \]</span></p>
@@ -3352,13 +3352,13 @@ T_3(t) &amp; := (1+|Y_n^*|^u)^{r/2}|\Delta \widetilde{N}_n(t)|^r
 \]</span></p>
 <p>Al definir la constante <span class="math inline">\(E_r\)</span> como se sigue</p>
 <p><span class="math display">\[
-C_0^{r/2}\cdot 3^{r/2-1}C_{u,r}(2+A)(c_r+c_{r,\lambda}),
+E_r:=C_0^{r/2}\cdot 3^{r/2-1}C_{u,r}(2+A)(c_r+c_{r,\lambda}),
 \]</span></p>
 <p>Podemos notar que no depende del subintervalo <span class="math inline">\([t_n,t_{n+1}]\)</span> ni de <span class="math inline">\(s\in[0,\Delta t]\)</span>, por lo tanto, al tomar supremo sobre <span class="math inline">\(t\in[0,T]\)</span> se preserva la desigualdad, es decir,</p>
 <p><span id="eq-6.161"><span class="math display">\[
 \sup_{0\leq t\leq T} \mathbb{E}\big[|Y(t)- \overline{Y}(t)|^r\big]\leq E_r\Delta t.
 \tag{6.154}\]</span></span></p>
-<p>Para finalizar la prueba, partimos de la <a href="#eq-6.156" class="quarto-xref">Ecuación&nbsp;<span>6.149</span></a>, la cuál recordemos que es válida para todo <span class="math inline">\(t\in_[t_n,t_{n+1}]\)</span> con <span class="math inline">\(s=t-t_n\in[0,\Delta t]\)</span>. Multiplicamos ambos lado de dicha desigualdad por el factor <span class="math inline">\((1+|\overline{Y}(t)|^q+|Y(t)|^q)\)</span> y usando que <span class="math inline">\(|Y_n(t)|=|Y_n^*\)</span> para todo <span class="math inline">\(t\in[t_n,t_{n+1}]\)</span>, obtenemos la siguiente descomposición</p>
+<p>Para finalizar la prueba, partimos de la <a href="#eq-6.156" class="quarto-xref">Ecuación&nbsp;<span>6.149</span></a>, la cuál recordemos que es válida para todo <span class="math inline">\(t\in_[t_n,t_{n+1}]\)</span> con <span class="math inline">\(s=t-t_n\in[0,\Delta t]\)</span>. Multiplicamos ambos lado de dicha desigualdad por el factor <span class="math inline">\((1+|\overline{Y}(t)|^q+|Y(t)|^q)\)</span> y usando que <span class="math inline">\(|Y_n(t)|=|Y_n^*|\)</span> para todo <span class="math inline">\(t\in[t_n,t_{n+1}]\)</span>, obtenemos la siguiente descomposición</p>
 <p><span id="eq-6.162"><span class="math display">\[
 \begin{aligned}
 (1+|\overline{Y}(t)|^q &amp; +|Y(t)|^q)|\overline{Y}(t)-Y(t)|^2\\
@@ -3377,7 +3377,7 @@ P_3(t) &amp; := C_0(1+|\overline{Y}(t)|^q+|Y_n^*|^q)(1+|Y_n^*|^u)|\Delta\widetil
 \end{aligned}
 \]</span></p>
 <p>Procederemos a acotar el valor esperado para cada <span class="math inline">\(P_i(t)\)</span>, con <span class="math inline">\(i=1,\, 2,\, 3\)</span>.</p>
-<p>Notemos para el térmmino <span class="math inline">\(P_1(t)\)</span> ambos factores del producto tienen segundo momento finito, lo que nos permite sar el <a href="preliminares.html#thm-cauchyschwarz" class="quarto-xref">Teorema&nbsp;<span>3.8</span></a> mediante</p>
+<p>Notemos para el térmmino <span class="math inline">\(P_1(t)\)</span> ambos factores del producto tienen segundo momento finito, lo que nos permite usar el <a href="preliminares.html#thm-cauchyschwarz" class="quarto-xref">Teorema&nbsp;<span>3.8</span></a> mediante</p>
 <p><span id="eq-6.163"><span class="math display">\[
 \mathbb{E}[P_1(t)] \leq C_0\Delta t^2\left(\mathbb{E}\big[(1+|\overline{Y}(t)|^q+|Y_n^*|^q)^2\big]\right)^{1/2}\Big(\mathbb{E}\big[(1+|Y_n^*|^u)^2\big]\Big)^{1/2}.
 \tag{6.156}\]</span></span></p>
@@ -3447,7 +3447,7 @@ P_3(t) &amp; := C_0(1+|\overline{Y}(t)|^q+|Y_n^*|^q)(1+|Y_n^*|^u)|\Delta\widetil
 \begin{aligned}
 P_2(t) &amp; \leq C_0'\Big(1+|Y_n|^q+|Y_n^*|^q\\
 &amp; \qquad\qquad + |g(Y_n^*)|^q|\Delta W_n(t)|^q\\
-&amp; \qquad\qquad + |h(Y_n^*)|^q|\Delta\widetilde{N}_n(t)|^q(1+|Y_n^*|^u)|\Delta W_n(t)|^2.
+&amp; \qquad\qquad + |h(Y_n^*)|^q|\Delta\widetilde{N}_n(t)|^q\Big)(1+|Y_n^*|^u)|\Delta W_n(t)|^2.
 \end{aligned}
 \]</span></p>
 <p>Al distribuir el factor <span class="math inline">\((1+|Y_n^*|^u)|\Delta W_n(t)|^2\)</span>, agrupar los términos deterministas, los términos con el factor <span class="math inline">\(|\Delta W_n(t)|^{q+2}\)</span> y los términos cruzados <span class="math inline">\(|\Delta W_n(t)|^2|\Delta\widetilde{N}_n(t)|^q\)</span> obtenemos los siguientes sub-términos</p>
