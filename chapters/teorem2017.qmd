@@ -3595,7 +3595,7 @@ $$
 
 ## Estimación del error entre la aproximación escalonada y la extensión continua
 
-Supongamos que se cumplen las hipótesis  $\textbf{(H1)}-\textbf{(H6)}$, además supongamos que $\Delta t$ satisface
+Supongamos que se cumplen las hipótesis  $\textbf{(H1)}-\textbf{(H6)}$, sea $\theta\in[1/2,1]$ además supongamos que $\Delta t$ satisface
 
 $$
   0\leq \Delta t\leq \min\{1,\frac{1}{4L_{\lambda}}\}.
@@ -3694,7 +3694,7 @@ $$
 |h(Y_n^*)|^2\leq L_{\lambda}(1+|Y_n^*|^2).
 $$ {#eq-6.154}
 
-Sustituyendo la @eq-6.152, @eq-6.153 y @eq-6.153 en la @eq-6.150 tenemos
+Sustituyendo la @eq-6.152, @eq-6.153 y @eq-6.154 en la @eq-6.150 tenemos
 
 $$
 \begin{aligned}
@@ -4281,7 +4281,7 @@ $$
 \sup_{0\leq t\leq T} \mathbb{E}\big[(1+|\overline{Y}(t)|^q +|Y(t)|^q)|\overline{Y}(t)-Y(t)|^2\big]\leq E_q^*\Delta t.
 $$ {#eq-auxiliar012}
 
-Por la @eq-6.156, la @eq-6.161 y la @eq-auxiliar012 podemos dar por concluido el lema.
+Por la @eq-6.159, la @eq-6.161 y la @eq-auxiliar012 podemos dar por concluido el lema.
 
 
 
