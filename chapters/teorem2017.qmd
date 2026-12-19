@@ -4283,7 +4283,27 @@ $$ {#eq-auxiliar012}
 
 Por la @eq-6.159, la @eq-6.161 y la @eq-auxiliar012 podemos dar por concluido el lema.
 
+:::
 
+:::{#cor-6.1 style="text-align: justify"}
+
+## Estimaciones integrales de los errores en los coeficientes
+
+Bajo las hipótesis del @lem-6.5, existe una constante $C>0$ independiente de $\Delta t$ y $N_T$ tal que 
+
+$$
+\begin{aligned}
+\mathbb{E}\Bigg[\int_0^T |f_{\lambda}(\overline{Y}(u-))-f_{\lambda}(Y(u-))|^2du\Bigg]& \leq C\Delta t\\ 
+\mathbb{E}\Bigg[\int_0^T |g(\overline{Y}(u-))-g(Y(u-))|^2du\Bigg]& \leq C\Delta t\\ 
+\mathbb{E}\Bigg[\int_0^T |h(\overline{Y}(u-))-h(Y(u-))|^2du\Bigg]& \leq C\Delta t.
+\end{aligned}
+$$
+
+:::
+
+::: {.proof style="text-align: justify"}
+
+Hola ahorita lo termino de que regrese
 
 :::
 
@@ -4295,10 +4315,10 @@ Por la @eq-6.159, la @eq-6.161 y la @eq-auxiliar012 podemos dar por concluido el
 
 ::: {#thm-6.6 style="text-align: justify"}
 
-Bajo las hipótesis dadas por la @eq-6.09, @eq-6.010, @eq-6.11 y @eq-6.13, sea $X(t)$ la solución de la @eq-6.01 y $\overline{Y}(t)$ la extensión a tiempo continuo del método $\text{CSS}\theta$ con parámetro $\theta\in[0,1]$ y $\Delta t>0$ el paso de tiempo tal que
+Bajo las hipótesis dadas por la @eq-6.09, @eq-6.010, @eq-6.11 y @eq-6.13, sea $X(t)$ la solución de la @eq-6.01 y $\overline{Y}(t)$ la extensión a tiempo continuo del método $\text{CSS}\theta$ con parámetro $\theta\in[1/2,1]$ y $\Delta t>0$ el paso de tiempo tal que
 
 $$
-\Delta t\leq\min\left\{1,\frac{1}{2\theta L_{\lambda}}\right\}, 
+\Delta t\leq\min\left\{1,\frac{1}{4L_{\lambda}}\right\}, 
 $$
 
 entonces la aproximación $\overline{Y}(t)$ converge a la solución exacta $X(t)$ con un orden fuerte de convergencia de $1/2$. Es decir, existe una constante $C>0$ independiente de $\Delta t$ tal que
