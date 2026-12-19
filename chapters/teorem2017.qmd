@@ -3766,7 +3766,7 @@ $$
 \end{aligned}
 $$
 
-Haciendo uso de la propiedad de los incrementos del movimiento browniano, tenemos que $\mathbb{E}\big[\Delta W_n(t)|^2\big]=t-t_n\leq s\leq \Delta t$, mientras que para los incrementos del proceso de Poisson compensado $\mathbb{E}\big[\Delta \widetilde{N}_n(t)|^2\big]\leq \lambda(t-t_n)=\lambda s\leq \lambda\Delta t$.
+Haciendo uso de la propiedad de los incrementos del movimiento browniano, tenemos que $\mathbb{E}\big[|\Delta W_n(t)|^2\big]=t-t_n\leq s\leq \Delta t$, mientras que para los incrementos del proceso de Poisson compensado $\mathbb{E}\big[|\Delta \widetilde{N}_n(t)|^2\big]\leq \lambda(t-t_n)=\lambda s\leq \lambda\Delta t$.
 
 Por lo tanto 
 
@@ -3872,7 +3872,7 @@ $$
 \mathbb{E}\big[|\Delta W_n(t)|^r\big]=s^{r/2}\mathbb{E}\big[|Z|^r\big]\leq c_r\Delta t^{r/2}.
 $$
 
-Por otro lado, por el @prp-momentoscentrales garantiza que existe una constante $C_{r,\lambda}>0$ que solo depende de $r$ y $\lambda$ tal que 
+Por otro lado, por la @prp-momentoscentrales garantiza que existe una constante $C_{r,\lambda}>0$ que solo depende de $r$ y $\lambda$ tal que 
 
 $$
 \mathbb{E}\big[|\Delta\widetilde{N}_n(t)|^r\big]\leq C_{r,\lambda}s\leq C_{r,\lambda}\Delta t.
@@ -3905,7 +3905,7 @@ $$
 Al definir la constante $E_r$ como se sigue 
 
 $$
-C_0^{r/2}\cdot 3^{r/2-1}C_{u,r}(2+A)(c_r+c_{r,\lambda}),
+E_r:=C_0^{r/2}\cdot 3^{r/2-1}C_{u,r}(2+A)(c_r+c_{r,\lambda}),
 $$
 
 Podemos notar que no depende del subintervalo $[t_n,t_{n+1}]$ ni de $s\in[0,\Delta t]$, por lo tanto, al tomar supremo sobre $t\in[0,T]$ se preserva la desigualdad, es decir, 
@@ -3914,7 +3914,7 @@ $$
 \sup_{0\leq t\leq T} \mathbb{E}\big[|Y(t)- \overline{Y}(t)|^r\big]\leq E_r\Delta t.
 $$ {#eq-6.161}
 
-Para finalizar la prueba, partimos de la @eq-6.156, la cuál recordemos que es válida para todo $t\in_[t_n,t_{n+1}]$ con $s=t-t_n\in[0,\Delta t]$. Multiplicamos ambos lado de dicha desigualdad por el factor $(1+|\overline{Y}(t)|^q+|Y(t)|^q)$ y usando que $|Y_n(t)|=|Y_n^*$ para todo $t\in[t_n,t_{n+1}]$, obtenemos la siguiente descomposición
+Para finalizar la prueba, partimos de la @eq-6.156, la cuál recordemos que es válida para todo $t\in_[t_n,t_{n+1}]$ con $s=t-t_n\in[0,\Delta t]$. Multiplicamos ambos lado de dicha desigualdad por el factor $(1+|\overline{Y}(t)|^q+|Y(t)|^q)$ y usando que $|Y_n(t)|=|Y_n^*|$ para todo $t\in[t_n,t_{n+1}]$, obtenemos la siguiente descomposición
 
 $$
 \begin{aligned}
@@ -3938,7 +3938,7 @@ $$
 
 Procederemos a acotar el valor esperado para cada $P_i(t)$, con $i=1,\, 2,\, 3$. 
 
-Notemos para el térmmino $P_1(t)$ ambos factores del producto  tienen segundo momento finito, lo que nos permite sar el @thm-cauchyschwarz mediante 
+Notemos para el térmmino $P_1(t)$ ambos factores del producto  tienen segundo momento finito, lo que nos permite usar el @thm-cauchyschwarz mediante 
 
 $$
 \mathbb{E}[P_1(t)] \leq C_0\Delta t^2\left(\mathbb{E}\big[(1+|\overline{Y}(t)|^q+|Y_n^*|^q)^2\big]\right)^{1/2}\Big(\mathbb{E}\big[(1+|Y_n^*|^u)^2\big]\Big)^{1/2}.
@@ -4032,7 +4032,7 @@ $$
 \begin{aligned}
 P_2(t) & \leq C_0'\Big(1+|Y_n|^q+|Y_n^*|^q\\ 
 & \qquad\qquad + |g(Y_n^*)|^q|\Delta W_n(t)|^q\\ 
-& \qquad\qquad + |h(Y_n^*)|^q|\Delta\widetilde{N}_n(t)|^q(1+|Y_n^*|^u)|\Delta W_n(t)|^2. 
+& \qquad\qquad + |h(Y_n^*)|^q|\Delta\widetilde{N}_n(t)|^q\Big)(1+|Y_n^*|^u)|\Delta W_n(t)|^2. 
 \end{aligned}
 $$
 
@@ -4120,7 +4120,7 @@ Para el primer término desarrollamos el producto de los factores, usando la @eq
 
 $$
 \begin{aligned}
-|g(Y_n^*)|^p(1+|Y_n^*|^u) & \leq L_{\lambda}^q(1+|Y_n^*|^2)^{q/2}(1+(1+2|Y_n|^2)^{u/2})\\ 
+|g(Y_n^*)|^q(1+|Y_n^*|^u) & \leq L_{\lambda}^q(1+|Y_n^*|^2)^{q/2}(1+(1+2|Y_n|^2)^{u/2})\\ 
 & \leq 2^{(q/2)-1}L_{\lambda}^q(1+|Y_n^*|^q)\\ 
 & \qquad \times(1+2^{(u/2)-1}(1+2^{u/2}|Y_n|^2))\\ 
 & \leq 2^{(q/2)-1}L_{\lambda}^q(1+(1+2|Y_n|^2)^{q/2})\\ 
@@ -4138,7 +4138,7 @@ De manera similar al término $P_{2a}(t)$, hacemos uso del @lem-6.2 de tal forma
 
 $$
 \begin{aligned}
-\mathbb{E} & [|g(Y_n^*)|^p(1+|Y_n^*|^u)]\\ 
+\mathbb{E} & [|g(Y_n^*)|^q(1+|Y_n^*|^u)]\\ 
 & \leq 2^{(q/2)-1}L_{\lambda}^q(1+2^{(q/2)-1})(1+2^{(u/2)-1})\\ 
 & \qquad + 2^{(q/2)-1}2^{u-1}L_{\lambda}^q(1+2^{(q/2)-1})\mathbb{E}\big[|Y_n|^u\big]\\
 & \qquad + 2^{(q/2)-1}2^{q-1}L_{\lambda}^q(1+2^{(u/2)-1})\mathbb{E}\big[|Y_n|^q\big]\\
@@ -4147,7 +4147,7 @@ $$
 \end{aligned}
 $$
 
-donde $K_{2b}:=  2^{(q/2)-1}2^{u-1}L_{\lambda}^q+\cdots$, son las constantes que acompañan los valores esperados. Por otro lado, ya establecimos que en el @lem-6.2 que existe una constante $c_{q+2}>0$ independiente de $\Delta t$ tal que 
+donde $K_{2b}:=  2^{(q/2)-1}2^{u-1}L_{\lambda}^q+\cdots+ 2^{(q/2)-1}2^{q+u-2}L_{\lambda}^q$, son las constantes que acompañan los valores esperados. Por otro lado, ya establecimos que en el @lem-6.2 que existe una constante $c_{q+2}>0$ independiente de $\Delta t$ tal que 
 
 $$
 \mathbb{E}\big[|\Delta W_n(t)|^{q+2}\big]\leq c_{q+2}\Delta t^{(q+2)/2}\leq c_{q+2}\Delta t.
@@ -4205,7 +4205,7 @@ $$
 \end{aligned}
 $$ {#eq-auxiliar010}
 
-Por último para $P_3(t) = C_0(1+|\overline{Y}(t)|^q+|Y_n^*|^q)(1+|Y_n^*|^u)|\Delta\widetilde{N}_n$, análogamente se realiza el mismo procedimiento que se hizo con $P_2(t)$. Primero se expande el término $\overline{Y}(t)$, realizando el producto de los factores correspondientes obtenemos nuevamente tres sub-terminos de tal forma que 
+Por último para $P_3(t) = C_0(1+|\overline{Y}(t)|^q+|Y_n^*|^q)(1+|Y_n^*|^u)|\Delta\widetilde{N}_n|$, análogamente se realiza el mismo procedimiento que se hizo con $P_2(t)$. Primero se expande el término $\overline{Y}(t)$, realizando el producto de los factores correspondientes obtenemos nuevamente tres sub-terminos de tal forma que 
 
 $$
 P_3(t) = P_{3a}(t)+P_{3b}(t)+P_{3c}(t),
@@ -4227,7 +4227,7 @@ $$
 \mathbb{E}[P_{3a}(t)]\leq K_{3a}\lambda \Delta t.
 $$
 
-Para $P_{3b}(t)$ aplicamos de manera identica la mutua independencia entre el movimiento browniano y el proceso de Poisson compensado respecto a $\mathcal{F}_{t_n}$. Esto implica que 
+Se aplica a $P_{3b}(t)$ la independencia entre los incrementos del movimiento browniano y el proceso de Poisson compensado respecto a $\mathcal{F}_{t_n}$. Esto implica que 
 
 - $\mathbb{E}\big[|\Delta\widetilde{N}_n(t)|^2\big]=\lambda s\leq \lambda\Delta t$, 
 
@@ -4295,7 +4295,7 @@ Por la @eq-6.159, la @eq-6.161 y la @eq-auxiliar012 podemos dar por concluido el
 
 ::: {#thm-6.6 style="text-align: justify"}
 
-Bajo las hipótesis dadas por la @eq-6.09, @eq-6.010 y @eq-6.11, sea $X(t)$ la solución de la @eq-6.01 y $\overline{Y}(t)$ la extensión a tiempo continuo del método $\text{CSS}\theta$ con parámetro $\theta\in[0,1]$ y $\Delta t>0$ el paso de tiempo tal que
+Bajo las hipótesis dadas por la @eq-6.09, @eq-6.010, @eq-6.11 y @eq-6.13, sea $X(t)$ la solución de la @eq-6.01 y $\overline{Y}(t)$ la extensión a tiempo continuo del método $\text{CSS}\theta$ con parámetro $\theta\in[0,1]$ y $\Delta t>0$ el paso de tiempo tal que
 
 $$
 \Delta t\leq\min\left\{1,\frac{1}{2\theta L_{\lambda}}\right\}, 
