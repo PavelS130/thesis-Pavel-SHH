@@ -356,7 +356,7 @@ $$
 \mathbb{E}[e^{uZ_\mu}]=\sum_{k=0}^\infty e^{uk}\frac{\mu^k e^{-\mu}}{k!}=e^{-\mu}\sum_{k=0}^\infty \frac{(\mu e^u)^k}{k!}=e^{-\mu}\cdot e^{\mu e^u}=\exp\big(\mu(e^u-1)\big).
 $$
 
-Vease  referencia Privault 2011... (agregar aquí). 
+Vease [@Privault2011]. 
 
 :::
 
@@ -395,7 +395,7 @@ donde $T_k$ denota el $k$-ésimo polinomio de Touchard definido en la @prp-touch
 
 ::: {.proof style="text-align: justify"}
 
-La estructura combinatoria de $P_r(\mu)$ y la @eq-3.01 se establecen en Privault2011 (agregar aquí), donde se demuestra que la función generadora $\exp(\mu(e^u-1-u))$ codifica las particiones de $r$ elementos sin bloques unitarios. La extensión a órdenes reales $r\geq 2$ se obtiene mediante la desigualdad elemental $|x|^r\leq |x|^2+|x|^{2k}$, válida para cualquier entero $k$ con $2k\geq r$.
+La estructura combinatoria de $P_r(\mu)$ y la @eq-3.01 se establecen en Privault2011 (agregar aquí), donde se demuestra que la función generadora $\exp(\mu(e^u-1-u))$ codifica las particiones de $r$ elementos sin bloques unitarios. La extensión a órdenes reales $r\geq 2$ se obtiene mediante la desigualdad elemental $|x|^r\leq |x|^2+|x|^{2k}$, válida para cualquier entero $k$ con $2k\geq r$. Vease [@Privault2011]
 
 :::
 
@@ -1177,12 +1177,17 @@ $$
 \mathbb{E}\max_{k\leq M}\left|\sum_{j<k}D_j\right|^p\leq C\,\Delta t\sum_{j<M}\mathbb{E}|B_j|^p.
 $${#eq-BRlocal}
 
-
 Finalmente, aplicando @eq-BRlocal con $D_j=B_j\xi_j$ y $B_j$ previsible no negativo, y escribiendo $Q_M=\sum_{j<M}B_j|\Delta\widetilde{N}_j|^2=\lambda\,\Delta t\sum_{j<M}B_j+\sum_{j<M}B_j\xi_j$, la desigualdad de Hölder ponderado en la primera parte y @eq-BRlocal en la segunda implican
 
 $$
 \mathbb{E}\,Q_M^p\leq C\,\Delta t\sum_{j<M}\mathbb{E}|B_j|^p.
 $$ {#eq-Q}
+
+:::
+
+::: {.proof style="text-align: justify"}
+
+Vease [@HallHeyde1980], [@Burkholder1973], [@DirksenYaroslavtsev2019].
 
 :::
 
@@ -1203,6 +1208,12 @@ Para todo $r\geq 2$, la estimación de tipo Kunita/Bichteler--Jacod establece la
 $$
 \mathbb{E}\left[\sup_{s\leq t}|M_s|^r\right]\leq C_r\left[\mathbb{E}\left(\lambda\int_0^t |H_u|^2\,du\right)^{r/2}+\lambda\,\mathbb{E}\int_0^t|H_u|^r\,du\right].
 $${#eq-kunita}
+
+:::
+
+::: {.proof style="text-align: justify"}
+
+Vease [@MarinelliRockner2013], [@Hausenblas2011].
 
 :::
 
