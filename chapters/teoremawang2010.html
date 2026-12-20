@@ -645,6 +645,12 @@ window.Quarto = {
 \tag{5.9}\]</span></span></p>
 <p>Con esta formulación, estamos en posición de enunciar y demostrar el resultado principal de esta sección.</p>
 </section>
+<div id="def-Aestabilidad" class="theorem definition" style="text-align: justify">
+<p><span class="theorem-title"><strong>Definición 5.1 (A-estabilidad en media cuadrática)</strong></span> Un método numérico es A-estable en mdia cuadrática respecto a la familia de ecuaciones lineales de prueba <a href="#eq-5.01" class="quarto-xref">Ecuación&nbsp;<span>5.1</span></a> si, para toda elección de parámetros <span class="math inline">\(a,\, b,\, c\in\mathbb{R}\)</span> y <span class="math inline">\(\lambda&gt;0\)</span> para la cual la ecuación es asintóticamente estable en media cuadrática, el método está bien definido para todo tamaño de paso <span class="math inline">\(\Delta t&gt;0\)</span> y sus aproximaciones <span class="math inline">\(Y_n\)</span>, iniciadas en <span class="math inline">\(Y_0=X(0)\in L^2\)</span>, satisfacen</p>
+<p><span class="math display">\[
+\lim_{n\rightarrow\infty}\mathbb{E}\big[|Y_n|^2\big]=0.
+\]</span></p>
+</div>
 <div id="thm-estabilidad" class="theorem" style="text-align: justify">
 <p><span class="theorem-title"><strong>Teorema 5.1 (Estabilidad media cuadrática del método CSTM)</strong></span> Consideremos la ecuación diferencial estocástica lineal con saltos</p>
 <p><span id="eq-5.10"><span class="math display">\[
