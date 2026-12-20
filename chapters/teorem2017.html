@@ -3680,11 +3680,11 @@ P_{3c}(t) &amp; := C_0'|h(Y_n^*)|^q(1+|Y_n^*|^u)|\Delta \widetilde{N}_n(t)|^{q+2
 \int_0^T \mathbb{E} &amp; \Big[|f_{\lambda}(\overline{Y}(u-))-f_{\lambda}(Y(u-))|^2du\Big]\\
 &amp; \leq D\int_0^T \mathbb{E}\Big[(1+|\overline{Y}(u-)|^q+|Y(u-)|^q)|\overline{Y}(u-)-Y(u-)|^2\Big]du\\
 &amp; \leq D\int_0^T E_q^*\Delta t\,  du\\
-&amp; = DTE_q^*\Delta t
-&amp; = C\Delta t.
+&amp; = DTE_q^*\Delta t\\
+&amp; = C\Delta t,
 \end{aligned}
 \tag{6.161}\]</span></span></p>
-<p>Donde <span class="math inline">\(C:=DE_q^*T\)</span>, la cual depende únicamente de <span class="math inline">\(D\)</span>, <span class="math inline">\(E_q^*\)</span> y <span class="math inline">\(T\)</span>, pero es independiente de <span class="math inline">\(\Delta t\)</span> y <span class="math inline">\(N_T\)</span>.</p>
+<p>donde <span class="math inline">\(C:=DE_q^*T\)</span>, la cual depende únicamente de <span class="math inline">\(D\)</span>, <span class="math inline">\(E_q^*\)</span> y <span class="math inline">\(T\)</span>, pero es independiente de <span class="math inline">\(\Delta t\)</span> y <span class="math inline">\(N_T\)</span>.</p>
 <p>Por hipótesis, el coeficiente de difusión <span class="math inline">\(g\)</span> cumple con la condición de Lipschitz dada en la <a href="#eq-6.010" class="quarto-xref">Ecuación&nbsp;<span>6.10</span></a>, al integrar sobre <span class="math inline">\([0,T]\)</span> y tomar valor absoluto obtenemos</p>
 <p><span class="math display">\[
 \mathbb{E}\Bigg[\int_0^T |g(\overline{Y}(u-))-g(Y(u-))|^2du\Bigg]\leq L_g\mathbb{E}\Bigg[\int_0^T |\overline{Y}(u-)-Y(u-)|^2\, du\Bigg].
@@ -3710,7 +3710,7 @@ P_{3c}(t) &amp; := C_0'|h(Y_n^*)|^q(1+|Y_n^*|^u)|\Delta \widetilde{N}_n(t)|^{q+2
 <p>Basta notar que para el coeficiente de salto <span class="math inline">\(h\)</span> al tener una hipótesis similiar de la condición de Lipschitz dada en la <a href="#eq-6.11" class="quarto-xref">Ecuación&nbsp;<span>6.11</span></a>, se realiza el mismo procedimiento y al definir <span class="math inline">\(C:=\max\{DE_q^*T ,L_gE_2T, L_h,E_2T\}\)</span> se satisface</p>
 <p><span id="eq-auxiliar015"><span class="math display">\[
 \begin{aligned}
-\mathbb{E}\Bigg[\int_0^T |h(\overline{Y}(u-))-h(Y(u-))|^2du\Bigg] &amp; C\Delta t.
+\mathbb{E}\Bigg[\int_0^T |h(\overline{Y}(u-))-h(Y(u-))|^2du\Bigg] &amp; \leq C\Delta t.
 \end{aligned}
 \tag{6.163}\]</span></span></p>
 <p>Por lo tanto, por la <a href="#eq-auxiliar013" class="quarto-xref">Ecuación&nbsp;<span>6.161</span></a>, la <a href="#eq-auxiliar014" class="quarto-xref">Ecuación&nbsp;<span>6.162</span></a> y la <a href="#eq-auxiliar015" class="quarto-xref">Ecuación&nbsp;<span>6.163</span></a> damos por concluido el corolario.</p>
