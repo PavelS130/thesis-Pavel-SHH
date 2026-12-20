@@ -66,7 +66,7 @@ Véase el capítulo 2, Basic Topology, de [@rudin1976principles].
 
 ::: {style="text-align: justify"}
 
-Además de asegurar la existencia de subsucesiones convergentes, la compacidad tiene una consecuencia decisiva para las funciones continuas: estas alcanzan sus valores máximo y mínimo sobre conjuntos compactos no vacíos. En el contexto de esta tesis, dicho resultado se traduce en cotas uniformes para los coeficientes $f$, $g$ y $h$ cuando se evalúan sobre trayectorias que han sido truncadas mediante un tiempo de paro; sin esa cota uniforme no sería posible garantizar que los integrandos de las integrales estocásticas permanezcan en $\mathcal{L}^2$, ni que las integrales correspondientes estén bien definidas.
+Además de asegurar la existencia de subsucesiones convergentes, la compacidad tiene una consecuencia decisiva para las funciones continuas: estas alcanzan sus valores máximo y mínimo sobre conjuntos compactos no vacíos. En el contexto de esta tesis, dicho resultado se traduce en cotas uniformes para los coeficientes $f$, $g$ y $h$ cuando se evalúan sobre trayectorias que han sido truncadas mediante un tiempo de paro; sin esa cota uniforme no sería posible garantizar que los integrandos de las integrales estocásticas permanezcan en $L^2$, ni que las integrales correspondientes estén bien definidas.
 
 :::
 

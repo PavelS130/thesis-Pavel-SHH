@@ -306,6 +306,17 @@ $$ {#eq-5.09}
 
 Con esta formulación, estamos en posición de enunciar y demostrar el resultado principal de esta sección.
 
+:::
+
+::: {#def-Aestabilidad style="text-align: justify"}
+
+## A-estabilidad en media cuadrática
+
+Un método numérico es A-estable en mdia cuadrática respecto a la familia de ecuaciones lineales de prueba @eq-5.01 si, para toda elección de parámetros $a,\, b,\, c\in\mathbb{R}$ y $\lambda>0$ para la cual la ecuación es asintóticamente estable en media cuadrática, el método está bien definido para todo tamaño de paso $\Delta t>0$ y sus aproximaciones $Y_n$, iniciadas en $Y_0=X(0)\in L^2$, satisfacen 
+
+$$
+\lim_{n\rightarrow\infty}\mathbb{E}\big[|Y_n|^2\big]=0.
+$$
 
 :::
 
