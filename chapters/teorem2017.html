@@ -1386,7 +1386,7 @@ Y(t) = \sum_{n=0}^{N_T-1} Y_n^{*}1_{[t_n,t_{n+1})}(t),\qquad t\in [0,T],
 <p><span id="eq-auxiliar001"><span class="math display">\[
 \mathbb{E} \Bigg[\sup_{0\leq n\leq M}\Bigg|\sum_{j=0}^{n-1}|h(Y_j^*)\Delta \widetilde{N}_j|^2\Bigg|^p\Bigg] = \mathbb{E}\Bigg[\Bigg|\sum_{j=0}^{M-1}|h(Y_j^*)\Delta \widetilde{N}_j|^2\Bigg|^p\Bigg].
 \tag{6.55}\]</span></span></p>
-<p>Por la desigualdad de Burkholder Rosental (agregar aquí) se define la variable aleatoria</p>
+<p>Por la <a href="preliminares.html#prp-BR" class="quarto-xref">Proposición&nbsp;<span>3.7</span></a> se define la variable aleatoria</p>
 <p><span class="math display">\[
 \xi_j:=|\Delta\widetilde{N}_j|^2-\lambda\Delta t.
 \]</span></p>
@@ -1394,7 +1394,7 @@ Y(t) = \sum_{n=0}^{N_T-1} Y_n^{*}1_{[t_n,t_{n+1})}(t),\qquad t\in [0,T],
 <p><span class="math display">\[
 |\Delta \widetilde{N}_j|^2=\lambda\Delta t+\xi_j.
 \]</span></p>
-<p>Sustituyendo en <a href="#eq-auxiliar001" class="quarto-xref">Ecuación&nbsp;<span>6.55</span></a> y aplicando Young (agregar aquí) obtenemos</p>
+<p>Sustituyendo en <a href="#eq-auxiliar001" class="quarto-xref">Ecuación&nbsp;<span>6.55</span></a> y aplicando el <a href="preliminares.html#lem-young" class="quarto-xref">Lema&nbsp;<span>3.3</span></a> obtenemos</p>
 <p><span id="eq-auxiliar002"><span class="math display">\[
 \begin{aligned}
 \mathbb{E} &amp; \Bigg[\sup_{0\leq n\leq M}\Bigg|\sum_{j=0}^{n-1}|h(Y_j^*)\Delta \widetilde{N}_j|^2\Bigg|^p\Bigg]\\
@@ -1410,7 +1410,7 @@ Y(t) = \sum_{n=0}^{N_T-1} Y_n^{*}1_{[t_n,t_{n+1})}(t),\qquad t\in [0,T],
 &amp; \leq \lambda^p T^{p-1}\Delta t \sum_{j=0}^{M-1}\mathbb{E}[|h(Y_j^*)|^{2p}]
 \end{aligned}
 \tag{6.57}\]</span></span></p>
-<p>Para el segundo término de <a href="#eq-auxiliar002" class="quarto-xref">Ecuación&nbsp;<span>6.56</span></a> haremos uso de Burkholder-Rosenthal (agregar aquí), la cual afirma la existencia de una constante <span class="math inline">\(C_p&gt;0\)</span> tal que</p>
+<p>Para el segundo término de <a href="#eq-auxiliar002" class="quarto-xref">Ecuación&nbsp;<span>6.56</span></a> haremos uso de la <a href="preliminares.html#prp-BR" class="quarto-xref">Proposición&nbsp;<span>3.7</span></a>, la cual afirma la existencia de una constante <span class="math inline">\(C_p&gt;0\)</span> tal que</p>
 <p><span id="eq-auxiliar004"><span class="math display">\[
 \begin{aligned}
 \mathbb{E} &amp; \Bigg[\Bigg|\sum_{j=0}^{M-1}|h(Y_j^*)|^2\xi_j\Bigg|^p\Bigg]\\
@@ -1418,7 +1418,7 @@ Y(t) = \sum_{n=0}^{N_T-1} Y_n^{*}1_{[t_n,t_{n+1})}(t),\qquad t\in [0,T],
 &amp; \qquad\qquad + \sum_{j=0}^{M-1}\mathbb{E}\Big[||h(Y_j^*)|^2\xi_j|^p\Big]\Bigg].
 \end{aligned}
 \tag{6.58}\]</span></span></p>
-<p>Para el primer término de <a href="#eq-auxiliar004" class="quarto-xref">Ecuación&nbsp;<span>6.58</span></a> notemos que <span class="math inline">\(|h(Y_j^*)|^2\)</span> es <span class="math inline">\(\mathcal{F}_{t_j}\)</span>-medible, lo que permite factorizarlo fuera de la espranza condicional. Además por la desigualdad de Burkholder-Rosenthal (agregar aquí), sabemoos que <span class="math inline">\(\mathbb{E}[|\xi_j|^2]\leq c_{\lambda}\Delta t\)</span>, sustituyendo esto, obtenemos</p>
+<p>Para el primer término de <a href="#eq-auxiliar004" class="quarto-xref">Ecuación&nbsp;<span>6.58</span></a> notemos que <span class="math inline">\(|h(Y_j^*)|^2\)</span> es <span class="math inline">\(\mathcal{F}_{t_j}\)</span>-medible, lo que permite factorizarlo fuera de la espranza condicional. Además por la <a href="preliminares.html#prp-BR" class="quarto-xref">Proposición&nbsp;<span>3.7</span></a>, sabemos que <span class="math inline">\(\mathbb{E}[|\xi_j|^2]\leq c_{\lambda}\Delta t\)</span>, sustituyendo esto, obtenemos</p>
 <p><span class="math display">\[
 \begin{aligned}
 \mathbb{E} &amp; \Bigg[\Bigg(\sum_{j=0}^{M-1}\mathbb{E}\Big[||h(Y_j^*)|^2\xi_j|^2|\mathcal{F}_{t_j}\Big]\Bigg)^{p/2}\Bigg]\\
@@ -1655,7 +1655,7 @@ a_j &amp; :=y_j+\Delta tf_{\lambda}(Y_j^*)\\
 <p><span class="math display">\[
   S_n:=\sum\limits_{j=0}^{n-1}Y_jh(Y_j^*)\Delta \widetilde{N}_j,
 \]</span></p>
-<p>es una martingala discreta con respecto a <span class="math inline">\(\mathcal{F}_{t_n}\)</span>. Lo que nos permite hacer uso de la desigualdad maximal de Burkholder-Rosenthal (agregar aquí). Para ello, calculamos la variación cuadrática predecible, mediante</p>
+<p>es una martingala discreta con respecto a <span class="math inline">\(\mathcal{F}_{t_n}\)</span>. Lo que nos permite hacer uso de la <a href="preliminares.html#prp-BR" class="quarto-xref">Proposición&nbsp;<span>3.7</span></a>. Para ello, calculamos la variación cuadrática predecible, mediante</p>
 <p><span class="math display">\[
 \begin{aligned}
 \langle S \rangle _M &amp; = \sum_{j = 0}^{M-1}\mathbb{E}\big[|Y_jh(Y_j^*)\Delta\widetilde{N}_j|^2|\mathcal{F}_{t_j}\big]\\
@@ -1663,7 +1663,7 @@ a_j &amp; :=y_j+\Delta tf_{\lambda}(Y_j^*)\\
 &amp; = \lambda\Delta t\sum_{j=0}^{M-1}|Y_jh(Y_j^*)|^2.
 \end{aligned}
 \]</span></p>
-<p>Recordemos que el proceso de Poisson compensado es independiente de <span class="math inline">\(\mathcal{F}_{t_j}\)</span>, por lo que se sigue el resultado anterior. Así, por la Burkholder-Rossenthal (agregar aquí), existe una constante <span class="math inline">\(C_p'&gt;0\)</span> tal que</p>
+<p>Recordemos que el proceso de Poisson compensado es independiente de <span class="math inline">\(\mathcal{F}_{t_j}\)</span>, por lo que se sigue el resultado anterior. Así, por la <a href="preliminares.html#prp-BR" class="quarto-xref">Proposición&nbsp;<span>3.7</span></a>, existe una constante <span class="math inline">\(C_p'&gt;0\)</span> tal que</p>
 <p><span id="eq-6.71"><span class="math display">\[
 \begin{aligned}
 \mathbb{E} &amp; \Bigg[\sup_{0\leq n\leq M}\Bigg|\sum_{j=0}^{n-1}Y_jh(Y_j^*)\Delta\widetilde{N}_j\Bigg|^p\Bigg]\\
@@ -1686,7 +1686,7 @@ a_j &amp; :=y_j+\Delta tf_{\lambda}(Y_j^*)\\
 \sum_{j=0}^{M-1}\mathbb{E}\Big[|Y_jh(Y_j^*)\Delta\widetilde{N}_j|^p\Big]=\sum_{j=0}^{M-1}\mathbb{E}\big[|Y_jh(Y_j^*)|^p\big]\mathbb{E}\Big[|\Delta\widetilde{N}_j|^p\Big].
 \end{aligned}
 \]</span></p>
-<p>Por la proposición de Momentos centrales (agregar aquí), tenemos que existe una constante <span class="math inline">\(c_{p,\lambda}'\)</span>&gt;0 tal que <span class="math inline">\(\mathbb{E}\big[|\Delta\widetilde{N}_j|^p\big]\leq c_{p,\lambda}'\Delta t\)</span>. Por tanto</p>
+<p>Por la <a href="preliminares.html#prp-momentoscentrales" class="quarto-xref">Proposición&nbsp;<span>3.2</span></a>, tenemos que existe una constante <span class="math inline">\(c_{p,\lambda}'\)</span>&gt;0 tal que <span class="math inline">\(\mathbb{E}\big[|\Delta\widetilde{N}_j|^p\big]\leq c_{p,\lambda}'\Delta t\)</span>. Por tanto</p>
 <p><span class="math display">\[
 \begin{aligned}
 \sum_{j=0}^{M-1}\mathbb{E}\Big[|Y_jh(Y_j^*)\Delta\widetilde{N}_j|^p\Big] &amp; =\sum_{j=0}^{M-1}\mathbb{E}\big[|Y_jh(Y_j^*)|^p\big]\mathbb{E}\Big[|\Delta\widetilde{N}_j|^p\Big]\\
@@ -1795,7 +1795,7 @@ a_j &amp; :=y_j+\Delta tf_{\lambda}(Y_j^*)\\
 <p><span class="math display">\[
 \mathbb{E}\Bigg[\sup_{0\leq n\leq M}\Bigg|\sum_{j=0}^{n-1}Y_j^*h(Y_j^*)\Delta\widetilde{N}_j\Bigg|^p\Bigg],
 \]</span></p>
-<p>de igual forma se asume que es una martingala discreta con respecto a <span class="math inline">\(\mathcal{F}_{t_n}\)</span>. Para ello, hacermos uso de la desigualdad de Burkholder-Rosenthal (agregar aquí). Noatemos que la variación cuadrática predecible viene dada por</p>
+<p>de igual forma se asume que es una martingala discreta con respecto a <span class="math inline">\(\mathcal{F}_{t_n}\)</span>. Para ello, hacermos uso de la <a href="preliminares.html#prp-BR" class="quarto-xref">Proposición&nbsp;<span>3.7</span></a>. Notemos que la variación cuadrática predecible viene dada por</p>
 <p><span class="math display">\[
 \begin{aligned}
 \langle S\rangle _n &amp; =\sum_{j=0}^{n-1}\mathbb{E}\big[|Y_j^*h(Y_j^*)\Delta\widetilde{N}_j|^2|\mathcal{F}_{t_j}\big]\\
@@ -1807,7 +1807,7 @@ a_j &amp; :=y_j+\Delta tf_{\lambda}(Y_j^*)\\
 <p><span class="math display">\[
 S_n:=\sum_{j=0}^{n-1}Y_j^*h(Y_j^*)\Delta\widetilde{N}_j.
 \]</span></p>
-<p>Aplicando Burkholder-Rosenthal (agregar aquí) tenemos</p>
+<p>Aplicando la <a href="preliminares.html#prp-BR" class="quarto-xref">Proposición&nbsp;<span>3.7</span></a> tenemos</p>
 <p><span id="eq-auxiliar008"><span class="math display">\[
 \begin{aligned}
 \mathbb{E} &amp; \Bigg[\sup_{0\leq n\leq M}|S_n|^p\Bigg]\\
