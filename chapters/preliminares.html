@@ -658,7 +658,7 @@ T_r(x):=\sum_{k=0}^{r}\begin{Bmatrix}r\\ k\end{Bmatrix}x^k,\qquad T_0(x)=1,
 <p><span class="math display">\[
 \mathbb{E}[e^{uZ_\mu}]=\sum_{k=0}^\infty e^{uk}\frac{\mu^k e^{-\mu}}{k!}=e^{-\mu}\sum_{k=0}^\infty \frac{(\mu e^u)^k}{k!}=e^{-\mu}\cdot e^{\mu e^u}=\exp\big(\mu(e^u-1)\big).
 \]</span></p>
-<p>Vease referencia Privault 2011… (agregar aquí).</p>
+<p>Vease <span class="citation" data-cites="Privault2011">(<a href="referencias.html#ref-Privault2011" role="doc-biblioref">Privault 2011</a>)</span>.</p>
 </div>
 <div style="text-align: justify">
 <p>A partir de la definición anterior y de los valores conocidos de los números de Stirling de segunda especie, los primeros polinomios de Touchard son:</p>
@@ -681,7 +681,7 @@ P_r(\mu)=\sum_{k=0}^{r}\binom{r}{k}(-\mu)^{r-k}T_k(\mu),
 <p>donde <span class="math inline">\(T_k\)</span> denota el <span class="math inline">\(k\)</span>-ésimo polinomio de Touchard definido en la <a href="#prp-touchard" class="quarto-xref">Proposición&nbsp;<span>3.1</span></a>. La función generadora <span class="math inline">\(\exp(\mu(e^u-1-u))\)</span> muestra que <span class="math inline">\(P_r(\mu)\)</span> cuenta particiones de <span class="math inline">\(r\)</span> elementos sin bloques unitarios, ponderadas por <span class="math inline">\(\mu\)</span> por bloque. En consecuencia, para <span class="math inline">\(r\geq 2\)</span>, el polinomio <span class="math inline">\(P_r(\mu)\)</span> tiene coeficientes no negativos y su término de menor grado es lineal en <span class="math inline">\(\mu\)</span>.</p>
 </div>
 <div class="proof" style="text-align: justify">
-<p><span class="proof-title"><em>Demostración</em>. </span>La estructura combinatoria de <span class="math inline">\(P_r(\mu)\)</span> y la <a href="#eq-3.01" class="quarto-xref">Ecuación&nbsp;<span>3.1</span></a> se establecen en Privault2011 (agregar aquí), donde se demuestra que la función generadora <span class="math inline">\(\exp(\mu(e^u-1-u))\)</span> codifica las particiones de <span class="math inline">\(r\)</span> elementos sin bloques unitarios. La extensión a órdenes reales <span class="math inline">\(r\geq 2\)</span> se obtiene mediante la desigualdad elemental <span class="math inline">\(|x|^r\leq |x|^2+|x|^{2k}\)</span>, válida para cualquier entero <span class="math inline">\(k\)</span> con <span class="math inline">\(2k\geq r\)</span>.</p>
+<p><span class="proof-title"><em>Demostración</em>. </span>La estructura combinatoria de <span class="math inline">\(P_r(\mu)\)</span> y la <a href="#eq-3.01" class="quarto-xref">Ecuación&nbsp;<span>3.1</span></a> se establecen en Privault2011 (agregar aquí), donde se demuestra que la función generadora <span class="math inline">\(\exp(\mu(e^u-1-u))\)</span> codifica las particiones de <span class="math inline">\(r\)</span> elementos sin bloques unitarios. La extensión a órdenes reales <span class="math inline">\(r\geq 2\)</span> se obtiene mediante la desigualdad elemental <span class="math inline">\(|x|^r\leq |x|^2+|x|^{2k}\)</span>, válida para cualquier entero <span class="math inline">\(k\)</span> con <span class="math inline">\(2k\geq r\)</span>. Vease <span class="citation" data-cites="Privault2011">(<a href="referencias.html#ref-Privault2011" role="doc-biblioref">Privault 2011</a>)</span></p>
 </div>
 <div style="text-align: justify">
 <p>A partir de la estructura combinatoria descrita, los primeros polinomios de momento central son:</p>
@@ -1117,6 +1117,9 @@ las condiciones de integrabilidad necesarias. Para <span class="math inline">\(X
 \mathbb{E}\,Q_M^p\leq C\,\Delta t\sum_{j&lt;M}\mathbb{E}|B_j|^p.
 \tag{3.8}\]</span></span></p>
 </div>
+<div class="proof" style="text-align: justify">
+<p><span class="proof-title"><em>Demostración</em>. </span>Vease <span class="citation" data-cites="HallHeyde1980">(<a href="referencias.html#ref-HallHeyde1980" role="doc-biblioref">Hall y Heyde 1980</a>)</span>, <span class="citation" data-cites="Burkholder1973">(<a href="referencias.html#ref-Burkholder1973" role="doc-biblioref">Burkholder 1973</a>)</span>, <span class="citation" data-cites="DirksenYaroslavtsev2019">(<a href="referencias.html#ref-DirksenYaroslavtsev2019" role="doc-biblioref">Dirksen y Yaroslavtsev 2019</a>)</span>.</p>
+</div>
 <div id="prp-variacioncuadraticaintegral" class="theorem proposition" style="text-align: justify">
 <p><span class="theorem-title"><strong>Proposición 3.8 (Variación cuadrática y desigualdad para integrales estocásticas con saltos)</strong></span> Sea <span class="math inline">\(M_t=\int_0^t H_s\,d\widetilde{N}(s)\)</span>, donde <span class="math inline">\(H=(H_s)_{s\geq 0}\)</span> es un proceso predecible tal que las integrales estocásticas correspondientes están bien definidas. Entonces la variación cuadrática opcional <span class="math inline">\([M]_t\)</span> y la variación cuadrática predecible <span class="math inline">\(\langle M\rangle_t\)</span> satisfacen las identidades</p>
 <p><span class="math display">\[
@@ -1127,6 +1130,9 @@ las condiciones de integrabilidad necesarias. Para <span class="math inline">\(X
 <p><span id="eq-kunita"><span class="math display">\[
 \mathbb{E}\left[\sup_{s\leq t}|M_s|^r\right]\leq C_r\left[\mathbb{E}\left(\lambda\int_0^t |H_u|^2\,du\right)^{r/2}+\lambda\,\mathbb{E}\int_0^t|H_u|^r\,du\right].
 \tag{3.9}\]</span></span></p>
+</div>
+<div class="proof" style="text-align: justify">
+<p><span class="proof-title"><em>Demostración</em>. </span>Vease <span class="citation" data-cites="MarinelliRockner2013">(<a href="referencias.html#ref-MarinelliRockner2013" role="doc-biblioref">Marinelli y Röckner 2013</a>)</span>, <span class="citation" data-cites="Hausenblas2011">(<a href="referencias.html#ref-Hausenblas2011" role="doc-biblioref">Hausenblas 2011</a>)</span>.</p>
 </div>
 <div id="thm-BDG" class="theorem" style="text-align: justify">
 <p><span class="theorem-title"><strong>Teorema 3.16 (Desigualdad de Burkholder-Davis-Gundy)</strong></span> Sea <span class="math inline">\(M=(M_t)_{t\geq 0}\)</span> una martingala local càdlàg con <span class="math inline">\(M_0=0\)</span>, y sea <span class="math inline">\([M]_t\)</span> su variación cuadrática, es decir, el proceso creciente asociado a las fluctuaciones cuadráticas de <span class="math inline">\(M\)</span>, que incluye las contribuciones de sus saltos.</p>
@@ -1285,8 +1291,20 @@ Applebaum, David. 2009. <em>L<span>é</span>vy Processes and Stochastic Calculus
 <div id="ref-billingsley1995probability" class="csl-entry" role="listitem">
 Billingsley, Patrick. 1995. <em>Probability and Measure</em>. 3.ª ed. Wiley-Interscience.
 </div>
+<div id="ref-Burkholder1973" class="csl-entry" role="listitem">
+Burkholder, Donald L. 1973. <span>«Distribution Function Inequalities for Martingales»</span>. <em>The Annals of Probability</em> 1 (1): 19-42. <a href="https://doi.org/10.1214/aop/1176997023">https://doi.org/10.1214/aop/1176997023</a>.
+</div>
+<div id="ref-DirksenYaroslavtsev2019" class="csl-entry" role="listitem">
+Dirksen, Sjoerd, y Ivan Yaroslavtsev. 2019. <span>«<span><span class="math inline">\(L^q\)</span></span>-valued <span>B</span>urkholder–<span>R</span>osenthal inequalities and sharp estimates for stochastic integrals»</span>. <em>Proceedings of the London Mathematical Society</em> 119 (6): 1633-93. <a href="https://doi.org/10.1112/plms.12277">https://doi.org/10.1112/plms.12277</a>.
+</div>
 <div id="ref-folland1999real" class="csl-entry" role="listitem">
 Folland, Gerald B. 1999. <em>Real Analysis: Modern Techniques and Their Applications</em>. 2.ª ed. John Wiley &amp; Sons. <a href="https://www.wiley.com/en-us/real-analysis-modern-techniques-and-their-applications-2nd-edition-p-9780471317166">https://www.wiley.com/en-us/real-analysis-modern-techniques-and-their-applications-2nd-edition-p-9780471317166</a>.
+</div>
+<div id="ref-HallHeyde1980" class="csl-entry" role="listitem">
+Hall, Peter, y Christopher C. Heyde. 1980. <em>Martingale Limit Theory and Its Application</em>. Academic Press. <a href="https://doi.org/10.1016/C2013-0-10818-5">https://doi.org/10.1016/C2013-0-10818-5</a>.
+</div>
+<div id="ref-Hausenblas2011" class="csl-entry" role="listitem">
+Hausenblas, Erika. 2011. <span>«Maximal Inequalities of the <span>Itô</span> Integral with Respect to <span>P</span>oisson Random Measures or <span>Lévy</span> Processes on <span>B</span>anach Spaces»</span>. <em>Potential Analysis</em> 35 (2): 223-51. <a href="https://doi.org/10.1007/s11118-010-9210-0">https://doi.org/10.1007/s11118-010-9210-0</a>.
 </div>
 <div id="ref-kallenberg2002foundations" class="csl-entry" role="listitem">
 Kallenberg, Olav. 2002. <em>Foundations of Modern Probability</em>. 2.ª ed. Probability y Its Applications. Springer. <a href="https://doi.org/10.1007/978-1-4757-4015-8">https://doi.org/10.1007/978-1-4757-4015-8</a>.
@@ -1296,6 +1314,12 @@ Kruse, Raphael, y Michael Scheutzow. 2018. <span>«A Discrete Stochastic Gronwal
 </div>
 <div id="ref-mao2007stochastic" class="csl-entry" role="listitem">
 Mao, Xuerong. 2007. <em>Stochastic Differential Equations and Applications</em>. 2.ª ed. Horwood Publishing.
+</div>
+<div id="ref-MarinelliRockner2013" class="csl-entry" role="listitem">
+Marinelli, Carlo, y Michael Röckner. 2013. <em>On Maximal Inequalities for Purely Discontinuous Martingales in Infinite Dimensions</em>. arXiv preprint arXiv:1308.2648. <a href="https://arxiv.org/abs/1308.2648">https://arxiv.org/abs/1308.2648</a>.
+</div>
+<div id="ref-Privault2011" class="csl-entry" role="listitem">
+Privault, Nicolas. 2011. <span>«Generalized <span>B</span>ell Polynomials and the Combinatorics of <span>P</span>oisson Central Moments»</span>. <em>The Electronic Journal of Combinatorics</em> 18 (1): P54. <a href="https://doi.org/10.37236/541">https://doi.org/10.37236/541</a>.
 </div>
 <div id="ref-protter2005stochastic" class="csl-entry" role="listitem">
 Protter, Philip E. 2005. <em>Stochastic Integration and Differential Equations</em>. 2.ª ed. Vol. 21. Stochastic Modelling y Applied Probability. Springer. <a href="https://doi.org/10.1007/978-3-662-10061-5">https://doi.org/10.1007/978-3-662-10061-5</a>.
