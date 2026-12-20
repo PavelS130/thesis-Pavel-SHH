@@ -373,7 +373,7 @@ T_4(x)&=x+7x^2+6x^3+x^4.
 \end{aligned}
 $$
 
-Estas expresiones explícitas proporcionan los momentos ordinarios del proceso de Poisson: por ejemplo, $\mathbb{E}[Z_\mu]=\mu$, $\mathbb{E}[Z_\mu^2]=\mu+\mu^2$, $\mathbb{E}[Z_\mu^3]=\mu+3\mu^2+\mu^3$ y $\mathbb{E}[Z_\mu^4]=\mu+7\mu^2+6\mu^3+\mu^4$. Nótese que el término de menor grado en cada polinomio es siempre lineal en $\mu$, propiedad que resultará fundamental al analizar el orden correcto de los incrementos del proceso de Poisson compensado en la proposición de momentos centrales (agregar aquí)
+Estas expresiones explícitas proporcionan los momentos ordinarios del proceso de Poisson: por ejemplo, $\mathbb{E}[Z_\mu]=\mu$, $\mathbb{E}[Z_\mu^2]=\mu+\mu^2$, $\mathbb{E}[Z_\mu^3]=\mu+3\mu^2+\mu^3$ y $\mathbb{E}[Z_\mu^4]=\mu+7\mu^2+6\mu^3+\mu^4$. Nótese que el término de menor grado en cada polinomio es siempre lineal en $\mu$, propiedad que resultará fundamental al analizar el orden correcto de los incrementos del proceso de Poisson compensado en la @prp-momentoscentrales
 
 Una vez establecidos los momentos ordinarios del proceso de Poisson mediante los polinomios de Touchard, resulta natural estudiar los momentos centrales, es decir, los momentos del proceso centrado $Z_\mu - \mu$. Estos momentos centrales son los que aparecen de forma natural al trabajar con el proceso de Poisson compensado $\widetilde{N}(t) = N(t) - \lambda t$, cuyo análisis será indispensable en los Lemas 6.2 y 6.3 para establecer las tasas correctas de acotamiento de los términos de salto.
 
@@ -395,7 +395,7 @@ donde $T_k$ denota el $k$-ésimo polinomio de Touchard definido en la @prp-touch
 
 ::: {.proof style="text-align: justify"}
 
-La estructura combinatoria de $P_r(\mu)$ y la @eq-3.01 se establecen en Privault2011 (agregar aquí), donde se demuestra que la función generadora $\exp(\mu(e^u-1-u))$ codifica las particiones de $r$ elementos sin bloques unitarios. La extensión a órdenes reales $r\geq 2$ se obtiene mediante la desigualdad elemental $|x|^r\leq |x|^2+|x|^{2k}$, válida para cualquier entero $k$ con $2k\geq r$. Vease [@Privault2011]
+La estructura combinatoria de $P_r(\mu)$ y la @eq-3.01 se establecen en [@Privault2011], donde se demuestra que la función generadora $\exp(\mu(e^u-1-u))$ codifica las particiones de $r$ elementos sin bloques unitarios. La extensión a órdenes reales $r\geq 2$ se obtiene mediante la desigualdad elemental $|x|^r\leq |x|^2+|x|^{2k}$, válida para cualquier entero $k$ con $2k\geq r$.
 
 :::
 
