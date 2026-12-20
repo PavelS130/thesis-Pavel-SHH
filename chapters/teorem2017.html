@@ -4050,43 +4050,31 @@ Y(s-)-X(s-) &amp; =(Y(s-)-\overline{Y}(s-))+(\overline{Y}(s-)-X(s-))\\
 <p><span class="math display">\[
 D_1:= \max\{1+2K_{\lambda}+2(L_g+2\lambda L_h),2(L_g+2\lambda L_h)+D\}.
 \]</span></p>
-<p>Por otro lado, para <span class="math inline">\(s\in[0,t]\)</span> se cumple</p>
-<p><span class="math display">\[
-|Y(s-)-\overline{Y}(s-)|^2\leq \sup_{0\leq u\leq t}|Y(u-)-\overline{Y}(u-)|^2.
-\]</span></p>
-<p>Sustituyendo esto en la <a href="#eq-6.182" class="quarto-xref">Ecuación&nbsp;<span>6.181</span></a> y notando que dicho supremo es independiente al integrando, es posible extraerlo fuera de la integral</p>
-<p><span class="math display">\[
-\begin{aligned}
-  |E(t)|^2 &amp; \leq D_1 \int_0^t |E(s-)|^2ds\\
-  &amp; \qquad + D_1\sup_{0\leq u\leq t}|Y(u-)-\overline{Y}(u-)|^2\int_0^t\left(1+|Y(s-)|^q+|\overline{Y}(s-)|^q\right)ds\\
-  &amp; \qquad + M_1(t)+M_2(t)+M_3(t).
-\end{aligned}
-\]</span></p>
 <p>Ahora bien, tomaremos supremo sobre <span class="math inline">\(0\)</span> a <span class="math inline">\(t\)</span>, por linealidad del supremos</p>
 <p><span id="eq-6.183"><span class="math display">\[
 \begin{aligned}
   \sup_{0\leq s\leq t} &amp; |E(s)|^2\\
   &amp; \leq D_1 \sup_{0\leq s\leq t}\left(\int_0^s |E(r-)|^2dr\right)\\
-  &amp; \qquad + D_1\sup_{0\leq s\leq t}\left(\sup_{0\leq u\leq t}|Y(u-)-\overline{Y}(u-)|^2\int_0^s\left(1+|Y(r-)|^q+|\overline{Y}(r-)|^q\right)dr\right)\\
+  &amp; \qquad + D_1\sup_{0\leq s\leq t}\left(\int_0^s\left(1+|Y(u-)|^q+|\overline{Y}(u-)|^q\right)|Y(u-)-\overline{Y}(u-)|^2du\right)\\
   &amp; \qquad + \sup_{0\leq s\leq t}M_1(s) + \sup_{0\leq s\leq t} M_2(s) + \sup_{0\leq s\leq t} M_3(t).
 \end{aligned}
 \tag{6.182}\]</span></span></p>
-<p>Notemos que la primer integral respecto al error, <span class="math inline">\(E(r-)\)</span> es creciente en <span class="math inline">\(s\)</span> por lo tanto podemos simplificarlo mediante</p>
+<p>Notemos que tanto la primer integral como la segunda son crecientes en <span class="math inline">\(s\)</span> por lo tanto podemos simplificarlas mediante</p>
 <p><span id="eq-6.184"><span class="math display">\[
 \sup_{0\leq s\leq t}\left(\int_0^s |E(r-)|^2dr\right)= \int_0^t |E(s-)|^2ds.
 \tag{6.183}\]</span></span></p>
-<p>De igual forma se tiene que el factor <span class="math inline">\(\displaystyle \left(1+|Y(r-)|^q+|\overline{Y}(r-)|^q\right)\)</span> es creciente, por lo tanto por la propiedad del producto de supremos y la monotonía en funciones crecientes se tiene que</p>
+<p>y</p>
 <p><span id="eq-6.185"><span class="math display">\[
 \begin{aligned}
-  \sup_{0\leq s\leq t} &amp; \Bigg(\sup_{0\leq u\leq t} |Y(u-) - \overline{Y}(u-)|^2 \int_0^s\left(1+|Y(r-)|^q+|\overline{Y}(r-)|^q\right)dr\Bigg)\\
-  &amp; \leq \left(\sup_{0\leq  s\leq t} |Y(s-)-\overline{Y}(s-)|^2\right)\int_0^t (1+|Y(s-)|^q+|\overline{Y}(s-)|^q)ds.
+D_1\sup_{0\leq s\leq t} &amp; \left(\int_0^s\left(1+|Y(u-)|^q+|\overline{Y}(u-)|^q\right)|Y(u-)-\overline{Y}(u-)|^2du\right)\\
+&amp; = D_1 \int_0^t\left(1+|Y(s-)|^q+|\overline{Y}(s-)|^q\right)|Y(s-)-\overline{Y}(s-)|^2ds.
 \end{aligned}
 \tag{6.184}\]</span></span></p>
-<p>Por tanto, sustituyendo <a href="#eq-6.184" class="quarto-xref">Ecuación&nbsp;<span>6.183</span></a> y <a href="#eq-6.185" class="quarto-xref">Ecuación&nbsp;<span>6.184</span></a> en la <a href="#eq-6.183" class="quarto-xref">Ecuación&nbsp;<span>6.182</span></a> tenemos</p>
+<p>Por tanto, sustituyendo la <a href="#eq-6.184" class="quarto-xref">Ecuación&nbsp;<span>6.183</span></a> y la <a href="#eq-6.185" class="quarto-xref">Ecuación&nbsp;<span>6.184</span></a> en la <a href="#eq-6.183" class="quarto-xref">Ecuación&nbsp;<span>6.182</span></a> tenemos</p>
 <p><span class="math display">\[
 \begin{aligned}
   \sup_{0\leq s\leq t}|E(s)|^2 &amp; \leq D_1 \int_0^t |E(s-)|^2ds\\
-  &amp; \qquad + D_1\sup_{0\leq s\leq t}|Y(s-)-\overline{Y}(s-)|^2\int_0^t\left(1+|Y(s-)|^q+|\overline{Y}(s-)|^q\right)ds\\
+  &amp; \qquad + D_1\int_0^t\left(1+|Y(s-)|^q+|\overline{Y}(s-)|^q\right)|Y(s-)-\overline{Y}(s-)|^2ds\\
   &amp; \qquad + \sup_{0\leq s\leq t}M_1(s) + \sup_{0\leq s\leq t} M_2(s) + \sup_{0\leq s\leq t} M_3(t).
 \end{aligned}
 \]</span></p>
@@ -4095,20 +4083,19 @@ D_1:= \max\{1+2K_{\lambda}+2(L_g+2\lambda L_h),2(L_g+2\lambda L_h)+D\}.
 \begin{aligned}
   \mathbb{E} &amp; \Bigg[\sup_{0\leq s\leq t}|E(s)|^2\Bigg]\\
   &amp; \leq D_1 \mathbb{E}\Bigg[\int_0^t |E(s-)|^2ds\Bigg]\\
-  &amp; \qquad + D_1\mathbb{E}\Bigg[\sup_{0\leq s\leq t}|Y(s-)-\overline{Y}(s-)|^2\int_0^t\left(1+|Y(s-)|^q+|\overline{Y}(s-)|^q\right)ds\Bigg]\\
+  &amp; \qquad + D_1\mathbb{E}\Bigg[\int_0^t\left(1+|Y(s-)|^q+|\overline{Y}(s-)|^q\right)|Y(s-)-\overline{Y}(s-)|^2ds\Bigg]\\
   &amp; \qquad + \mathbb{E}\Bigg[\sup_{0\leq s\leq t}M_1(s)\Bigg] + \mathbb{E}\Bigg[\sup_{0\leq s\leq t} M_2(s)\Bigg] + \mathbb{E}\Bigg[\sup_{0\leq s\leq t} M_3(t)\Bigg].
 \end{aligned}
 \tag{6.185}\]</span></span></p>
 <p>Dado que <span class="math inline">\(|E(s-)|^2\geq 0\)</span> y dicho proceso es medible, por el <a href="preliminares.html#thm-fubinotonelli" class="quarto-xref">Teorema&nbsp;<span>3.7</span></a> se cumple</p>
 <p><span class="math display">\[
-\mathbb{E}\Bigg[\int_0^t |E(s-)|^2ds\Bigg] = \int_0^t\mathbb{E}\Big[|E(s-)|^2\Big]ds.
+\mathbb{E}\Bigg[\int_0^t |E(s-)|^2ds\Bigg] = \int_0^t\mathbb{E}\Big[|E(s)|^2\Big]ds.
 \]</span></p>
-<p>Por otro lado, aplicando el <a href="preliminares.html#thm-holder" class="quarto-xref">Teorema&nbsp;<span>3.9</span></a> y nuevamente el <a href="preliminares.html#thm-fubinotonelli" class="quarto-xref">Teorema&nbsp;<span>3.7</span></a>, se puede afirmar</p>
+<p>Por otro lado, para el segundo término de <a href="#eq-6.186" class="quarto-xref">Ecuación&nbsp;<span>6.185</span></a>, basta notar que el integrando es no negativo, lo que nos permite aplicar el <a href="preliminares.html#thm-fubinotonelli" class="quarto-xref">Teorema&nbsp;<span>3.7</span></a>, obteniendo</p>
 <p><span class="math display">\[
 \begin{aligned}
-\mathbb{E} &amp; \Bigg[\sup_{0\leq s\leq t}|Y(s-)-\overline{Y}(s-)|^2 \int_0^t\left(1+|Y(s-)|^q+|\overline{Y}(s-)|^q\right)ds\Bigg]\\
-&amp; \leq  \mathbb{E}\Bigg[\sup_{0\leq s\leq t}|Y(s-)-\overline{Y}(s-)|^2\Bigg]\mathbb{E}\Bigg[\int_0^t\left(1+|Y(s-)|^q+|\overline{Y}(s-)|^q\right)ds\Bigg]\\
-&amp; = \mathbb{E}\Bigg[\sup_{0\leq s\leq t}|Y(s-)-\overline{Y}(s-)|^2\Bigg]\Bigg(\int_0^t\left(1+\mathbb{E}\Big[|Y(s-)|^q\Big]+\mathbb{E}\Big[|\overline{Y}(s-)|^q\Big]\right)ds\Bigg).
+\mathbb{E} &amp; \Bigg[\int_0^t\left(1+|Y(s-)|^q+|\overline{Y}(s-)|^q\right)|Y(s-)-\overline{Y}(s-)|^2ds\Bigg]\\
+&amp; = \int_0^t\mathbb{E}\Bigg[\left(1+|Y(s)|^q+|\overline{Y}(s)|^q\right)|\overline{Y}(s)-Y(s)|^2\Bigg]ds.
 \end{aligned}
 \]</span></p>
 <p>La <a href="#eq-6.186" class="quarto-xref">Ecuación&nbsp;<span>6.185</span></a> queda de acotada mediante</p>
@@ -4116,8 +4103,7 @@ D_1:= \max\{1+2K_{\lambda}+2(L_g+2\lambda L_h),2(L_g+2\lambda L_h)+D\}.
 \begin{aligned}
   \mathbb{E}\Bigg[ &amp; \sup_{0\leq s\leq t}|E(s)|^2\Bigg]\\
   &amp; \leq D_1 \int_0^t\mathbb{E}\Big[|E(s-)|^2\Big]ds\\
-  &amp; \qquad + D_1\mathbb{E}\Bigg[\sup_{0\leq s\leq t}|Y(s-)-\overline{Y}(s-)|^2\Bigg]\Bigg(\int_0^t\Big(1+\mathbb{E}\Big[|Y(s-)|^q\Big]\\
-  &amp; \qquad\qquad\qquad\qquad\qquad\qquad\qquad\qquad\qquad\qquad+\mathbb{E}\Big[|\overline{Y}(s-)|^q\Big]\Big)ds\Bigg)\\
+  &amp; \qquad + D_1\int_0^t\mathbb{E}\Bigg[\left(1+|Y(s)|^q+|\overline{Y}(s)|^q\right)|\overline{Y}(s)-Y(s)|^2\Bigg]ds\\
   &amp; \qquad + \mathbb{E}\Bigg[\sup_{0\leq s\leq t}M_1(s)\Bigg] + \mathbb{E}\Bigg[\sup_{0\leq s\leq t} M_2(s)\Bigg] + \mathbb{E}\Bigg[\sup_{0\leq s\leq t} M_3(t)\Bigg].
 \end{aligned}
 \tag{6.186}\]</span></span></p>
