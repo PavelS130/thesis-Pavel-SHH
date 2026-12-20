@@ -1300,7 +1300,7 @@ $$
 \mathbb{E} \Bigg[\sup_{0\leq n\leq M}\Bigg|\sum_{j=0}^{n-1}|h(Y_j^*)\Delta \widetilde{N}_j|^2\Bigg|^p\Bigg] = \mathbb{E}\Bigg[\Bigg|\sum_{j=0}^{M-1}|h(Y_j^*)\Delta \widetilde{N}_j|^2\Bigg|^p\Bigg]. 
 $$ {#eq-auxiliar001}
 
-Por la desigualdad de Burkholder Rosental (agregar aquí) se define la variable aleatoria 
+Por la @prp-BR se define la variable aleatoria 
 
 $$
 \xi_j:=|\Delta\widetilde{N}_j|^2-\lambda\Delta t.
@@ -1312,7 +1312,7 @@ $$
 |\Delta \widetilde{N}_j|^2=\lambda\Delta t+\xi_j. 
 $$
 
-Sustituyendo en @eq-auxiliar001 y aplicando Young (agregar aquí) obtenemos 
+Sustituyendo en @eq-auxiliar001 y aplicando el @lem-young obtenemos 
 
 $$
 \begin{aligned}
@@ -1332,7 +1332,7 @@ $$
 \end{aligned}
 $$ {#eq-auxiliar003}
 
-Para el segundo término de @eq-auxiliar002 haremos uso de Burkholder-Rosenthal (agregar aquí), la cual afirma la existencia de una constante $C_p>0$ tal que 
+Para el segundo término de @eq-auxiliar002 haremos uso de la @prp-BR, la cual afirma la existencia de una constante $C_p>0$ tal que 
 
 $$
 \begin{aligned}
@@ -1342,7 +1342,7 @@ $$
 \end{aligned}
 $$ {#eq-auxiliar004}
 
-Para el primer término de @eq-auxiliar004 notemos que $|h(Y_j^*)|^2$ es $\mathcal{F}_{t_j}$-medible, lo que permite factorizarlo fuera de la espranza condicional. Además por la desigualdad de Burkholder-Rosenthal (agregar aquí), sabemoos que $\mathbb{E}[|\xi_j|^2]\leq c_{\lambda}\Delta t$, sustituyendo esto, obtenemos 
+Para el primer término de @eq-auxiliar004 notemos que $|h(Y_j^*)|^2$ es $\mathcal{F}_{t_j}$-medible, lo que permite factorizarlo fuera de la espranza condicional. Además por la @prp-BR, sabemos que $\mathbb{E}[|\xi_j|^2]\leq c_{\lambda}\Delta t$, sustituyendo esto, obtenemos 
 
 $$
 \begin{aligned}
@@ -1657,7 +1657,7 @@ $$
   S_n:=\sum\limits_{j=0}^{n-1}Y_jh(Y_j^*)\Delta \widetilde{N}_j,
 $$ 
 
-es una martingala discreta con respecto a $\mathcal{F}_{t_n}$. Lo que nos permite hacer uso de la desigualdad maximal de Burkholder-Rosenthal (agregar aquí). Para ello, calculamos la variación cuadrática predecible, mediante 
+es una martingala discreta con respecto a $\mathcal{F}_{t_n}$. Lo que nos permite hacer uso de la @prp-BR. Para ello, calculamos la variación cuadrática predecible, mediante 
 
 $$
 \begin{aligned}
@@ -1667,7 +1667,7 @@ $$
 \end{aligned}
 $$
 
-Recordemos que el proceso de Poisson compensado es independiente de $\mathcal{F}_{t_j}$, por lo que se sigue el resultado anterior. Así, por la Burkholder-Rossenthal (agregar aquí), existe una constante $C_p'>0$ tal que 
+Recordemos que el proceso de Poisson compensado es independiente de $\mathcal{F}_{t_j}$, por lo que se sigue el resultado anterior. Así, por la @prp-BR, existe una constante $C_p'>0$ tal que 
 
 $$
 \begin{aligned}
@@ -1696,7 +1696,7 @@ $$
 \end{aligned}
 $$
 
-Por la proposición de Momentos centrales (agregar aquí), tenemos que existe una constante $c_{p,\lambda}'$>0 tal que $\mathbb{E}\big[|\Delta\widetilde{N}_j|^p\big]\leq c_{p,\lambda}'\Delta t$. Por tanto 
+Por la @prp-momentoscentrales, tenemos que existe una constante $c_{p,\lambda}'$>0 tal que $\mathbb{E}\big[|\Delta\widetilde{N}_j|^p\big]\leq c_{p,\lambda}'\Delta t$. Por tanto 
 
 $$
 \begin{aligned}
@@ -1835,7 +1835,7 @@ $$
 \mathbb{E}\Bigg[\sup_{0\leq n\leq M}\Bigg|\sum_{j=0}^{n-1}Y_j^*h(Y_j^*)\Delta\widetilde{N}_j\Bigg|^p\Bigg],
 $$
 
-de igual forma se asume que es una martingala discreta con respecto a $\mathcal{F}_{t_n}$. Para ello, hacermos uso de la desigualdad de Burkholder-Rosenthal (agregar aquí). Noatemos que la variación cuadrática predecible viene dada por 
+de igual forma se asume que es una martingala discreta con respecto a $\mathcal{F}_{t_n}$. Para ello, hacermos uso de la @prp-BR. Notemos que la variación cuadrática predecible viene dada por 
 
 $$
 \begin{aligned}
@@ -1851,7 +1851,7 @@ $$
 S_n:=\sum_{j=0}^{n-1}Y_j^*h(Y_j^*)\Delta\widetilde{N}_j.
 $$
 
-Aplicando Burkholder-Rosenthal (agregar aquí) tenemos 
+Aplicando la @prp-BR tenemos 
 
 $$
 \begin{aligned}
@@ -3108,7 +3108,7 @@ $$
   \mathbb{E}[(1+X_0^2)^{p/2}]\leq \mathbb{E}[2^{(p-2)/2}(1+X_0^p)]=2^{(p-2)/2}(1+\mathbb{E}[X_0^p])
 $$
 
-Usando la hipótesis de momentos fiinitos de la condición inicial $\mathbb{E}[X_0^p]<\infty$, definimos la constante $a:=2^{(p-2)/2}(1+\mathbb{E}[X_0^p])\geq 0$. Sustituyendo esto en la @eq-6.130 se obtiene
+Usando la hipótesis de momentos finitos de la condición inicial $\mathbb{E}[X_0^p]<\infty$, definimos la constante $a:=2^{(p-2)/2}(1+\mathbb{E}[X_0^p])\geq 0$. Sustituyendo esto en la @eq-6.130 se obtiene
 
 $$
 \mathbb{E} [1+X(t\wedge\tau_N)^{2}]^{p/2} \leq a + K\int_0^t \mathbb{E}[1+X(s\wedge\tau_N)^2]^{p/2}ds.
@@ -4291,19 +4291,102 @@ Por la @eq-6.159, la @eq-6.161 y la @eq-auxiliar012 podemos dar por concluido el
 
 Bajo las hipótesis del @lem-6.5, existe una constante $C>0$ independiente de $\Delta t$ y $N_T$ tal que 
 
-$$
-\begin{aligned}
-\mathbb{E}\Bigg[\int_0^T |f_{\lambda}(\overline{Y}(u-))-f_{\lambda}(Y(u-))|^2du\Bigg]& \leq C\Delta t\\ 
-\mathbb{E}\Bigg[\int_0^T |g(\overline{Y}(u-))-g(Y(u-))|^2du\Bigg]& \leq C\Delta t\\ 
-\mathbb{E}\Bigg[\int_0^T |h(\overline{Y}(u-))-h(Y(u-))|^2du\Bigg]& \leq C\Delta t.
-\end{aligned}
-$$
+- $\mathbb{E}\Bigg[\int_0^T |f_{\lambda}(\overline{Y}(u-))-f_{\lambda}(Y(u-))|^2du\Bigg]\leq C\Delta t$, 
+
+- $\mathbb{E}\Bigg[\int_0^T |g(\overline{Y}(u-))-g(Y(u-))|^2du\Bigg]\leq C\Delta t$
+
+- $\mathbb{E}\Bigg[\int_0^T |h(\overline{Y}(u-))-h(Y(u-))|^2du\Bigg]\leq C\Delta t$
 
 :::
 
 ::: {.proof style="text-align: justify"}
 
-Hola ahorita lo termino de que regrese
+Usando la hipótesis $\textbf{(H5)}$ dada por la @eq-6.13, garantiza la existencia de las constantes $D>0$ y $q\in\mathbb{Z}_{+}$ tales que para $\overline{Y}(u-)$ y $Y(u-)$
+
+$$
+|f_{\lambda}(\overline{Y}(u-))-f_{\lambda}(Y(u-))|^2\leq D(1+|\overline{Y}(u-)|^q+|Y(u-)|^q)|\overline{Y}(u-)-Y(u-)|^2.
+$$
+
+Integrando sobre $u\in[0,T]$ y tomando valor esperado a ambos lado de la desigualdad obtenemos 
+
+$$
+\begin{aligned}
+\mathbb{E} & \Bigg[\int_0^T |f_{\lambda}(\overline{Y}(u-))-f_{\lambda}(Y(u-))|^2du\Bigg]\\ 
+& \leq D\mathbb{E}\Bigg[\int_0^T (1+|\overline{Y}(u-)|^q+|Y(u-)|^q)|\overline{Y}(u-)-Y(u-)|^2du\Bigg].
+\end{aligned} 
+$$
+
+Dado que el integrando en no negativo, es posible usar el @thm-fubinotonelli para intercambiar el orden de la integral y el valor esperado 
+
+$$
+\begin{aligned}
+\int_0^T \mathbb{E} & \Big[|f_{\lambda}(\overline{Y}(u-))-f_{\lambda}(Y(u-))|^2du\Big]\\ 
+& \leq D\int_0^T \mathbb{E}\Big[(1+|\overline{Y}(u)|^q+|Y(u)|^q)|\overline{Y}(u)-Y(u)|^2du\Big].
+\end{aligned} 
+$$
+
+Para procesos con trayectorias càdlàg, el conjunto de puntos de discontinuidad es a lo sumo numerable y tiene medida de Lebesgue nula, entonces no es necesario considerar el límite por la izquierda $(u-)$ en $\overline{Y}(u)$ y $Y(u)$ dentro de la esperanda.
+
+El @lem-6.5 garantiza la existencia de una contante $E_q^*>0$ independiente de $\Delta t$ tal que 
+
+$$
+\sup_{0\leq t\leq T} \mathbb{E}\Big[(1+|\overline{Y}(t)|^q+|Y(t)|^q)|\overline{Y}(t)-Y(t)|^2\Big]\leq E_q^*\Delta t. 
+$$
+
+Por tanto, como el integrando está acotado uniformemente en $u\in[0,T]$, se tiene 
+
+$$
+\begin{aligned}
+\int_0^T \mathbb{E} & \Big[|f_{\lambda}(\overline{Y}(u-))-f_{\lambda}(Y(u-))|^2du\Big]\\ 
+& \leq D\int_0^T \mathbb{E}\Big[(1+|\overline{Y}(u-)|^q+|Y(u-)|^q)|\overline{Y}(u-)-Y(u-)|^2\Big]du\\ 
+& \leq D\int_0^T E_q^*\Delta t\,  du\\ 
+& = DTE_q^*\Delta t\\
+& = C\Delta t,
+\end{aligned} 
+$$ {#eq-auxiliar013}
+
+donde $C:=DE_q^*T$, la cual depende únicamente de $D$, $E_q^*$ y $T$, pero es independiente de $\Delta t$ y $N_T$. 
+
+Por hipótesis, el coeficiente de difusión $g$ cumple con la condición de Lipschitz dada en la @eq-6.010, al integrar sobre $[0,T]$ y tomar valor absoluto obtenemos 
+
+$$
+\mathbb{E}\Bigg[\int_0^T |g(\overline{Y}(u-))-g(Y(u-))|^2du\Bigg]\leq L_g\mathbb{E}\Bigg[\int_0^T |\overline{Y}(u-)-Y(u-)|^2\, du\Bigg]. 
+$$
+
+Nuevamente, dado que el integrando es no negativo, es posible usar el @thm-fubinotonelli. Además de no considerar el límite por la izquierda, con esto 
+
+$$
+\mathbb{E}\Bigg[\int_0^T |g(\overline{Y}(u-))-g(Y(u-))|^2du\Bigg]\leq L_g\int_0^T\mathbb{E}\Big[|\overline{Y}(u)-Y(u)|^2\Big]du.
+$$
+
+El @lem-6.5 establece que existe una consante tal que 
+
+$$
+\sup_{0\leq t\leq T}\mathbb{E}\Big[|\overline{Y}(t)-Y(t)|^2\Big]\leq E_2\Delta t,
+$$
+
+con $E_2>0$ independiente de $\Delta t$ y $N_T$. Por lo que el integrando está acotado uniformemente sobre $[0,T]$, por lo tanto 
+
+$$
+\begin{aligned}
+\mathbb{E}\Bigg[\int_0^T |g(\overline{Y}(u-))-g(Y(u-))|^2du\Bigg] & \leq L_g\int_0^T\mathbb{E}\Big[|\overline{Y}(u)-Y(u)|^2\Big]du\\ 
+&\leq L_g\int_0^T E_2\Delta t\, du\\ 
+& = L_gE_2T\Delta t\\ 
+& \leq C\Delta t. 
+\end{aligned}
+$$ {#eq-auxiliar014}
+
+Ahora $C:=\max\{DE_q^*T ,L_gE_2T\}$, notemos que $C$ se mantiene como una constante independiente de $\Delta t$ y $N_T$.
+
+Basta notar que para el coeficiente de salto $h$ al tener una hipótesis similiar de la condición de Lipschitz dada en la @eq-6.11, se realiza el mismo procedimiento y al definir $C:=\max\{DE_q^*T ,L_gE_2T, L_h,E_2T\}$ se satisface
+
+$$
+\begin{aligned}
+\mathbb{E}\Bigg[\int_0^T |h(\overline{Y}(u-))-h(Y(u-))|^2du\Bigg] & \leq C\Delta t. 
+\end{aligned}
+$$ {#eq-auxiliar015}
+
+Por lo tanto, por la @eq-auxiliar013, la @eq-auxiliar014 y la @eq-auxiliar015 damos por concluido el corolario. 
 
 :::
 
@@ -4737,54 +4820,38 @@ $$
 D_1:= \max\{1+2K_{\lambda}+2(L_g+2\lambda L_h),2(L_g+2\lambda L_h)+D\}.
 $$
 
-Por otro lado, para $s\in[0,t]$ se cumple
-
-$$
-|Y(s-)-\overline{Y}(s-)|^2\leq \sup_{0\leq u\leq t}|Y(u-)-\overline{Y}(u-)|^2.
-$$
-
-Sustituyendo esto en la @eq-6.182 y notando que dicho supremo es independiente al integrando, es posible extraerlo fuera de la integral
-
-$$
-\begin{aligned}
-  |E(t)|^2 & \leq D_1 \int_0^t |E(s-)|^2ds\\ 
-  & \qquad + D_1\sup_{0\leq u\leq t}|Y(u-)-\overline{Y}(u-)|^2\int_0^t\left(1+|Y(s-)|^q+|\overline{Y}(s-)|^q\right)ds\\ 
-  & \qquad + M_1(t)+M_2(t)+M_3(t).
-\end{aligned}
-$$
-
 Ahora bien, tomaremos supremo sobre $0$ a $t$, por linealidad del supremos
 
 $$
 \begin{aligned}
   \sup_{0\leq s\leq t} & |E(s)|^2\\ 
   & \leq D_1 \sup_{0\leq s\leq t}\left(\int_0^s |E(r-)|^2dr\right)\\ 
-  & \qquad + D_1\sup_{0\leq s\leq t}\left(\sup_{0\leq u\leq t}|Y(u-)-\overline{Y}(u-)|^2\int_0^s\left(1+|Y(r-)|^q+|\overline{Y}(r-)|^q\right)dr\right)\\ 
+  & \qquad + D_1\sup_{0\leq s\leq t}\left(\int_0^s\left(1+|Y(u-)|^q+|\overline{Y}(u-)|^q\right)|Y(u-)-\overline{Y}(u-)|^2du\right)\\ 
   & \qquad + \sup_{0\leq s\leq t}M_1(s) + \sup_{0\leq s\leq t} M_2(s) + \sup_{0\leq s\leq t} M_3(t).
 \end{aligned}
 $$ {#eq-6.183}
 
-Notemos que la primer integral respecto al error, $E(r-)$ es creciente en $s$ por lo tanto podemos simplificarlo mediante
+Notemos que tanto la primer integral como la segunda son crecientes en $s$ por lo tanto podemos simplificarlas mediante
 
 $$
 \sup_{0\leq s\leq t}\left(\int_0^s |E(r-)|^2dr\right)= \int_0^t |E(s-)|^2ds. 
 $$ {#eq-6.184}
 
-De igual forma se tiene que el factor $\displaystyle \left(1+|Y(r-)|^q+|\overline{Y}(r-)|^q\right)$ es creciente, por lo tanto por la propiedad del producto de supremos y la monotonía en funciones crecientes se tiene que
+y 
 
 $$
 \begin{aligned}
-  \sup_{0\leq s\leq t} & \Bigg(\sup_{0\leq u\leq t} |Y(u-) - \overline{Y}(u-)|^2 \int_0^s\left(1+|Y(r-)|^q+|\overline{Y}(r-)|^q\right)dr\Bigg)\\ 
-  & \leq \left(\sup_{0\leq  s\leq t} |Y(s-)-\overline{Y}(s-)|^2\right)\int_0^t (1+|Y(s-)|^q+|\overline{Y}(s-)|^q)ds.
+D_1\sup_{0\leq s\leq t} & \left(\int_0^s\left(1+|Y(u-)|^q+|\overline{Y}(u-)|^q\right)|Y(u-)-\overline{Y}(u-)|^2du\right)\\ 
+& = D_1 \int_0^t\left(1+|Y(s-)|^q+|\overline{Y}(s-)|^q\right)|Y(s-)-\overline{Y}(s-)|^2ds.
 \end{aligned}
 $$ {#eq-6.185}
 
-Por tanto, sustituyendo @eq-6.184 y @eq-6.185 en la @eq-6.183 tenemos
+Por tanto, sustituyendo la @eq-6.184 y la @eq-6.185 en la @eq-6.183 tenemos
 
 $$
 \begin{aligned}
   \sup_{0\leq s\leq t}|E(s)|^2 & \leq D_1 \int_0^t |E(s-)|^2ds\\ 
-  & \qquad + D_1\sup_{0\leq s\leq t}|Y(s-)-\overline{Y}(s-)|^2\int_0^t\left(1+|Y(s-)|^q+|\overline{Y}(s-)|^q\right)ds\\ 
+  & \qquad + D_1\int_0^t\left(1+|Y(s-)|^q+|\overline{Y}(s-)|^q\right)|Y(s-)-\overline{Y}(s-)|^2ds\\ 
   & \qquad + \sup_{0\leq s\leq t}M_1(s) + \sup_{0\leq s\leq t} M_2(s) + \sup_{0\leq s\leq t} M_3(t).
 \end{aligned}
 $$
@@ -4795,7 +4862,7 @@ $$
 \begin{aligned}
   \mathbb{E} & \Bigg[\sup_{0\leq s\leq t}|E(s)|^2\Bigg]\\ 
   & \leq D_1 \mathbb{E}\Bigg[\int_0^t |E(s-)|^2ds\Bigg]\\ 
-  & \qquad + D_1\mathbb{E}\Bigg[\sup_{0\leq s\leq t}|Y(s-)-\overline{Y}(s-)|^2\int_0^t\left(1+|Y(s-)|^q+|\overline{Y}(s-)|^q\right)ds\Bigg]\\ 
+  & \qquad + D_1\mathbb{E}\Bigg[\int_0^t\left(1+|Y(s-)|^q+|\overline{Y}(s-)|^q\right)|Y(s-)-\overline{Y}(s-)|^2ds\Bigg]\\ 
   & \qquad + \mathbb{E}\Bigg[\sup_{0\leq s\leq t}M_1(s)\Bigg] + \mathbb{E}\Bigg[\sup_{0\leq s\leq t} M_2(s)\Bigg] + \mathbb{E}\Bigg[\sup_{0\leq s\leq t} M_3(t)\Bigg].
 \end{aligned}
 $$ {#eq-6.186}
@@ -4803,16 +4870,15 @@ $$ {#eq-6.186}
 Dado que $|E(s-)|^2\geq 0$ y dicho proceso es medible, por el @thm-fubinotonelli se cumple
 
 $$
-\mathbb{E}\Bigg[\int_0^t |E(s-)|^2ds\Bigg] = \int_0^t\mathbb{E}\Big[|E(s-)|^2\Big]ds. 
+\mathbb{E}\Bigg[\int_0^t |E(s-)|^2ds\Bigg] = \int_0^t\mathbb{E}\Big[|E(s)|^2\Big]ds. 
 $$
 
-Por otro lado, aplicando el @thm-holder y nuevamente el @thm-fubinotonelli, se puede afirmar
+Por otro lado, para el segundo término de @eq-6.186, basta notar que el integrando es no negativo, lo que nos permite aplicar el @thm-fubinotonelli, obteniendo
 
 $$
 \begin{aligned}
-\mathbb{E} & \Bigg[\sup_{0\leq s\leq t}|Y(s-)-\overline{Y}(s-)|^2 \int_0^t\left(1+|Y(s-)|^q+|\overline{Y}(s-)|^q\right)ds\Bigg]\\ 
-& \leq  \mathbb{E}\Bigg[\sup_{0\leq s\leq t}|Y(s-)-\overline{Y}(s-)|^2\Bigg]\mathbb{E}\Bigg[\int_0^t\left(1+|Y(s-)|^q+|\overline{Y}(s-)|^q\right)ds\Bigg]\\ 
-& = \mathbb{E}\Bigg[\sup_{0\leq s\leq t}|Y(s-)-\overline{Y}(s-)|^2\Bigg]\Bigg(\int_0^t\left(1+\mathbb{E}\Big[|Y(s-)|^q\Big]+\mathbb{E}\Big[|\overline{Y}(s-)|^q\Big]\right)ds\Bigg).
+\mathbb{E} & \Bigg[\int_0^t\left(1+|Y(s-)|^q+|\overline{Y}(s-)|^q\right)|Y(s-)-\overline{Y}(s-)|^2ds\Bigg]\\ 
+& = \int_0^t\mathbb{E}\Bigg[\left(1+|Y(s)|^q+|\overline{Y}(s)|^q\right)|\overline{Y}(s)-Y(s)|^2\Bigg]ds.
 \end{aligned}
 $$
 
@@ -4822,77 +4888,40 @@ $$
 \begin{aligned}
   \mathbb{E}\Bigg[ & \sup_{0\leq s\leq t}|E(s)|^2\Bigg]\\ 
   & \leq D_1 \int_0^t\mathbb{E}\Big[|E(s-)|^2\Big]ds\\ 
-  & \qquad + D_1\mathbb{E}\Bigg[\sup_{0\leq s\leq t}|Y(s-)-\overline{Y}(s-)|^2\Bigg]\Bigg(\int_0^t\Big(1+\mathbb{E}\Big[|Y(s-)|^q\Big]\\ 
-  & \qquad\qquad\qquad\qquad\qquad\qquad\qquad\qquad\qquad\qquad+\mathbb{E}\Big[|\overline{Y}(s-)|^q\Big]\Big)ds\Bigg)\\ 
+  & \qquad + D_1\int_0^t\mathbb{E}\Bigg[\left(1+|Y(s)|^q+|\overline{Y}(s)|^q\right)|\overline{Y}(s)-Y(s)|^2\Bigg]ds\\ 
   & \qquad + \mathbb{E}\Bigg[\sup_{0\leq s\leq t}M_1(s)\Bigg] + \mathbb{E}\Bigg[\sup_{0\leq s\leq t} M_2(s)\Bigg] + \mathbb{E}\Bigg[\sup_{0\leq s\leq t} M_3(t)\Bigg].
 \end{aligned}
 $$ {#eq-6.187}
 
-Recordemos que la aproximación escalonada $Y(s)$ está definida en la @eq-6.06, para $s\in [t_n,t_{n+1}]$ se tiene que $Y(s)=Y_n^*$ dentro del intérvalo $[0,T]$, por lo tanto, su magnitud está estrictamente acotada por el supremo de las magnitudes de todos los elementos de la secuencia, es decir
+Por el @lem-6.5 podemos afirmar que existe una constante $E_q^*>0$ la cual es independiente de $\Delta t$ y $N_T$ tal que satisface 
 
 $$
-|Y(s-)|\leq \sup_{0\leq t_n\leq T}|Y_n^*|. 
+\mathbb{E}\Bigg[\left(1+|Y(s)|^q+|\overline{Y}(s)|^q\right)|\overline{Y}(s)-Y(s)|^2\Bigg]\leq E_q^*\Delta t. 
 $$
 
-Notemos que esta desigualdad se cumple trayectoria por trayectoria y es válida para cualquier $s\in[0,T]$. Por otro lado, como la función $x\mapsto x^q$ es monótonamente creciente para $x\geq 0$ y $q\in \mathbb{Z}^+$, al elevar a la potencia $q$ y tomar valor esperado a ambos lados la desigualdad se mantiene
-
-$$
-\mathbb{E}\left[|Y(s-)|^q\right]\leq \mathbb{E}\left[\Bigg(\sup_{0\leq t_n\leq T}|Y_n^*|\Bigg)^q\right]=\mathbb{E}\left[\sup_{0\leq t_n\leq T}|Y_n^*|^q\right]. 
-$$
-
-Dado $q\in \mathbb{Z}^+$ es posible encontrar $p_1\geq 1$ tal que $q\leq 2p_1$, con esto
-
-$$
-\mathbb{E}\left[|Y(s-)|^q\right]\leq \mathbb{E}\left[\sup_{0\leq t_n\leq T}|Y_n^*|^q\right]\leq \mathbb{E}\left[\sup_{0\leq t_n\leq T}|Y_n^*|^{2p_1}\right]. 
-$$ {#eq-6.188}
-
-De forma similar, existe $p_2\geq 1$ tal que
-
-$$
-\mathbb{E}\left[|\overline{Y}(s-)|^q\right]\leq \mathbb{E}\left[\sup_{0\leq t\leq T}|\overline{Y}|^q\right]\leq \mathbb{E}\left[\sup_{0\leq t\leq T}|\overline{Y}|^{2p_2}\right]. 
-$$ {#eq-6.189}
-
-Tomando a $p=\max\{p_1,p_2\}$ y aplicando el @lem-6.2 y @lem-6.3 a la @eq-6.188 y @eq-6.189 respectivamente, obtenemos
-
-$$
-\begin{aligned}
-  \mathbb{E}\left[|Y(s-)|^q\right] & \leq \mathbb{E}\left[\sup_{0\leq t_n\leq T}|Y_n^*|^{2p}\right]\leq A,\\ 
-  \mathbb{E}\left[|\overline{Y}(s-)|^q\right] & \leq \mathbb{E}\left[\sup_{0\leq t\leq T}|\overline{Y}|^{2p}\right]\leq A_1,
-\end{aligned}
-$$ {#eq-6.190}
-
-Por el @lem-6.5, para $t\in[0,T]$ se cumple que
-
-$$
-\begin{aligned}
-\mathbb{E}\Bigg[\sup_{0\leq s\leq t}|Y(s-)-\overline{Y}(s-)|^2\Bigg] & \leq \mathbb{E}\Bigg[\sup_{0\leq t\leq T}|Y(t-)-\overline{Y}(t-)|^2\Bigg]\\
-& \leq E\Delta t.   
-\end{aligned}
-$$ {#eq-6.191}
-
-Sustituyendo la @eq-6.190 y @eq-6.191 en la @eq-6.187 tenemos que se reduce
+Por lo tanto la @eq-6.187 se reduce a la forma 
 
 $$
 \begin{aligned}
   \mathbb{E}\Bigg[ & \sup_{0\leq s\leq t}|E(s)|^2\Bigg]\\ 
   & \leq D_1 \int_0^t\mathbb{E}\Big[|E(s-)|^2\Big]ds\\ 
-  & \qquad + D_1\widetilde{E}\Delta t\Bigg(\int_0^t\left(1+A+A_1\right)ds\Bigg)\\ 
+  & \qquad + D_1\int_0^t E\Delta t\\ 
   & \qquad + \mathbb{E}\Bigg[\sup_{0\leq s\leq t}M_1(s)\Bigg] + \mathbb{E}\Bigg[\sup_{0\leq s\leq t} M_2(s)\Bigg] + \mathbb{E}\Bigg[\sup_{0\leq s\leq t} M_3(t)\Bigg]\\ 
   & \leq D_1 \int_0^t\mathbb{E}\Big[|E(s-)|^2\Big]ds\\ 
-  & \qquad + D_1(T(1+A+A_1))E\Delta t\\ 
+  & \qquad + D_1ET \Delta t\\ 
   & \qquad + \mathbb{E}\Bigg[\sup_{0\leq s\leq t}M_1(s)\Bigg] + \mathbb{E}\Bigg[\sup_{0\leq s\leq t} M_2(s)\Bigg] + \mathbb{E}\Bigg[\sup_{0\leq s\leq t} M_3(t)\Bigg]. 
 \end{aligned}
 $$ {#eq-6.192}
 
 Usaremos el @thm-BDG para acotar a los procesos $M_1(t)$, $M_2(t)$ y $M_3(t)$, sin embargo es necesario garantizar que dichos procesos son martingalas. Para ello, basta demostrar que sus integrandos pertenecen al espacio $L^2$. 
 
-Debemos contemplar los métodos en los que aplicaremos el @lem-6.3, @lem-6.4 y @lem-6.5 de la siguiente forma: Para $s\in[0,t]\subset [0,T]$ y $p_1\geq 1$ y $p_2\geq 4$ tal que $4\leq p$ y $4\leq 2p$, donde $p:=\max\{p_1,p_2\}$, se satisface 
+Debemos contemplar los métodos en los que aplicaremos el @lem-6.3, @lem-6.4 y @lem-6.5 de la siguiente forma: Para $s\in[0,t]\subset [0,T]$ y $p_1\geq 2$ y $p_2\geq 4$ tal que $4\leq p$ y $4\leq 2p$, donde $p:=\max\{p_1,p_2\}$, se satisface 
 
 $$
 \begin{aligned}
 \mathbb{E}\Big[|\overline{Y}(s)|^4\Big] & \leq \mathbb{E}\Bigg[\sup_{0\leq t\leq T}|\overline{Y}(t)|^2p\Bigg]\leq A_1,\\
 \mathbb{E}\Big[|X(s)|^4\Big] & \leq \mathbb{E}\Bigg[\sup_{0\leq t\leq T}|X(t)|^p\Bigg]\leq A_2,\\
-\mathbb{E}\Big[|Y(s)-\overline{Y}(s)|^2\Big] & \leq \mathbb{E}\Bigg[\sup_{0\leq t\leq T}|Y(t)-\overline{Y}(t)|^2\Bigg]\leq E\Delta t.
+\mathbb{E}\Big[|Y(s)-\overline{Y}(s)|^2\Big] & \leq \mathbb{E}\Bigg[\sup_{0\leq t\leq T}|Y(t)-\overline{Y}(t)|^2\Bigg]\leq E_2\Delta t.
 \end{aligned}
 $$ {#eq-agregar01}
 
@@ -4942,8 +4971,8 @@ $$
 & \leq 8L_g\Bigg(8\int_0^t\mathbb{E}\Big[|\overline{Y}(s)|^4\Big]\, ds +8\int_0^t \mathbb{E}\Big[|X(s)|^4\Big]\, ds\\ 
 & \qquad\qquad\quad + 8\int_0^t \mathbb{E}\Big[|\overline{Y}(s)|^4\Big] \mathbb{E}\Big[|Y(s)-\overline{Y}(s)|^2\Big]\, ds\\ 
 & \qquad\qquad\quad + 8\int_0^t \mathbb{E}\Big[|X(s)|^4\Big]\mathbb{E}\Big[|Y(s)-\overline{Y}(s)|^2\Big]\, ds\Bigg)\\
-& \leq 64L_g\Bigg(\int_0^t (A_1 + A_2+ A_1\, E\Delta t+ A_2\,E\Delta t)\, ds\Bigg)\\ 
-& \leq 64L_gT(A_1 + A_2+ A_1\, E\Delta t+ A_2\,E\Delta t)<\infty
+& \leq 64L_g\Bigg(\int_0^t (A_1 + A_2+ A_1\, E_2\Delta t+ A_2\,E_2\Delta t)\, ds\Bigg)\\ 
+& \leq 64L_gT(A_1 + A_2+ A_1\, E_2\Delta t+ A_2\,E_2\Delta t)<\infty
 \end{aligned}
 $$
 
@@ -4978,7 +5007,7 @@ $$
 & \leq 16L_h^2\mathbb{E}\Bigg[\int_0^t \Big(|Y(s)|^4+|X(s)|^4\Big)\, ds\Bigg]\\ 
 & = 16L_h^2\int_0^t \mathbb{E}\Big[\Big(|Y(s)|^4+|X(s)|^4\Big)\, ds\Big]\\ 
 & = 16L_h^2\Bigg(\int_0^t \mathbb{E}\Big[|Y(s)|^4\Big]\, ds+ \int_0^t \mathbb{E}\Big[|X(s)|^4\Big]\, ds\Bigg)\\ 
-& \leq 16L_h^2T \Big(A+A_2)<\infty.
+& \leq 16L_h^2T (A+A_2)<\infty.
 \end{aligned}
 $$
 
@@ -5088,7 +5117,7 @@ Al tomar valor esperado, por la monotonía de dicha función, la expresión ante
 $$
 \begin{aligned}
 \mathbb{E}\Big[|Y(s-)-\overline{Y}(s-)|^2\Big] & \leq \mathbb{E}\Big[\sup_{0\leq t\leq T}|Y(t-)-\overline{Y}(t-)|^2\Big]\\ 
-& \leq E\Delta t. 
+& \leq E_2\Delta t. 
 \end{aligned}
 $$ {#eq-6.197}
 
@@ -5099,10 +5128,10 @@ $$
 \mathbb{E} & \left(\sup_{0\leq s\leq t}|M_1(t)|\right)\\  
 & \leq \frac{1}{6}\mathbb{E}\Bigg[\sup_{0\leq s\leq t}|E(s)|^2\Bigg]\\  
 & \qquad\quad + 12C_1^2L_g\int_0^t \mathbb{E}\Big[|E(s)|^2ds\Big]\\ 
-& \qquad\quad + 12C_1^2L_g\int_0^t E\Delta tds\\
+& \qquad\quad + 12C_1^2L_g\int_0^t E_2\Delta tds\\
 & \leq \frac{1}{6}\mathbb{E}\Bigg[\sup_{0\leq s\leq t}|E(s)|^2\Bigg]\\  
 & \qquad\quad + 12C_1^2L_g\int_0^t \mathbb{E}\Big[|E(s)|^2ds\Big]\\ 
-& \qquad\quad + 12C_1^2L_g T E\Delta t.
+& \qquad\quad + 12C_1^2L_g T E_2\Delta t.
 \end{aligned}
 $$ {#eq-6.198}
 
@@ -5153,10 +5182,10 @@ $$
 \begin{aligned}
 \mathbb{E} \Bigg[\sup_{0\leq s\leq t}|M_2(t)|\Bigg] & \leq \frac{1}{6}\mathbb{E}\Bigg[\sup_{0\leq s\leq t}|E(s)|^2\Bigg]\\ 
 & \qquad + 12C_2^2\lambda L_h\int_0^t \mathbb{E}\Big[|E(s-)|^2\Big]ds\\ 
-& \qquad + 12C_2^2\lambda L_h\int_0^t E\Delta t\\ 
+& \qquad + 12C_2^2\lambda L_h\int_0^t E_2\Delta t\\ 
 & \leq  \frac{1}{6}\mathbb{E}\Bigg[\sup_{0\leq s\leq t}|E(s)|^2\Bigg]\\ 
 & \qquad + 12C_2^2\lambda L_h\int_0^t \mathbb{E}\Big[|E(s-)|^2\Big]ds\\ 
-& \qquad + 12C_2^2\lambda L_h T E\Delta t. 
+& \qquad + 12C_2^2\lambda L_h T E_2\Delta t. 
 \end{aligned}
 $$ {#eq-6.201}
 
@@ -5251,7 +5280,7 @@ $$
 \begin{aligned}
 \mathbb{E}\Bigg[\sup_{0\leq s\leq t}|M_3(s)|\Bigg] & \leq \frac{1}{6}\mathbb{E}\Bigg[\sup_{0\leq r\leq t}|E(r)|^2\Bigg]\\ 
 & \qquad\quad+ 12(C_3L_h)^2\lambda\int_0^t \mathbb{E}\Big[|E(s-)|^2\Big]ds\\  
-& \qquad\quad + 2C_3\sqrt{2\lambda T}L_hE\Delta t.
+& \qquad\quad + 2C_3\sqrt{2\lambda T}L_hE_2\Delta t.
 \end{aligned}
 $$ {#eq-6.205}
 
@@ -5260,9 +5289,9 @@ Sumando las cotas de la @eq-6.198, @eq-6.201 y @eq-6.205 tenemos que
 $$
 \begin{aligned}
 \mathbb{E} & \Bigg[\sup_{0\leq s\leq t}|M_1(s)|\Bigg] +\mathbb{E}\Bigg[\sup_{0\leq s\leq t}|M_2(s)|\Bigg]+\mathbb{E}\Bigg[\sup_{0\leq s\leq t}|M_3(s)|\Bigg]\\ 
-& \leq \Bigg(\frac{1}{6}\mathbb{E}\Bigg[\sup_{0\leq s\leq t}|E(s)|^2\Bigg] + 12C_1^2L_g\int_0^t \mathbb{E}\Big[|E(s-)|^2ds\Big]+ 12C_1^2L_g T E\Delta t\Bigg)\\ 
-& \quad + \Bigg(\frac{1}{6}\mathbb{E}\Bigg[\sup_{0\leq s\leq t}|E(s)|^2\Bigg]+ 12C_2^2\lambda L_h\int_0^t \mathbb{E}\Big[|E(s-)|^2\Big]ds + 12C_2^2\lambda L_h T E\Delta t\Bigg)\\ 
-& \quad + \Bigg(\frac{1}{6}\mathbb{E}\Bigg[\sup_{0\leq s\leq t}|E(s)|^2\Bigg] + 12(C_3L_h)^2\lambda\int_0^t \mathbb{E}\Big[|E(s-)|^2\Big]ds+ 2C_3\sqrt{2\lambda T}L_hE\Delta t\Bigg)\\ 
+& \leq \Bigg(\frac{1}{6}\mathbb{E}\Bigg[\sup_{0\leq s\leq t}|E(s)|^2\Bigg] + 12C_1^2L_g\int_0^t \mathbb{E}\Big[|E(s-)|^2ds\Big]+ 12C_1^2L_g T E_2\Delta t\Bigg)\\ 
+& \quad + \Bigg(\frac{1}{6}\mathbb{E}\Bigg[\sup_{0\leq s\leq t}|E(s)|^2\Bigg]+ 12C_2^2\lambda L_h\int_0^t \mathbb{E}\Big[|E(s-)|^2\Big]ds + 12C_2^2\lambda L_h T E_2\Delta t\Bigg)\\ 
+& \quad + \Bigg(\frac{1}{6}\mathbb{E}\Bigg[\sup_{0\leq s\leq t}|E(s)|^2\Bigg] + 12(C_3L_h)^2\lambda\int_0^t \mathbb{E}\Big[|E(s-)|^2\Big]ds+ 2C_3\sqrt{2\lambda T}L_hE_2\Delta t\Bigg)\\ 
 & = \frac{1}{2}\mathbb{E}\Bigg[\sup_{0\leq s\leq t}|E(s)|^2\Bigg] + \overline{A} \int_0^t \mathbb{E}\Big[|E(s-)|^2\Big]ds + \overline{B} \Delta t\\ 
 & \leq \frac{1}{2}\mathbb{E}\Bigg[\sup_{0\leq s\leq t}|E(s)|^2\Bigg] + \overline{D} \int_0^t \mathbb{E}\Big[|E(s-)|^2\Big]ds+ \overline{D} \Delta t, 
 \end{aligned}
@@ -5273,7 +5302,7 @@ donde
 $$
 \begin{aligned}
   \overline{A} & = 12C_1^2L_g+12C_2^2\lambda L_h+12(C_3L_h)^2\lambda, \\ 
-  \overline{B} & = 12C_1^2L_g E T +12C_2^2\lambda L_h E T +C_3\sqrt{8\lambda T}L_h E, \\ 
+  \overline{B} & = 12C_1^2L_g E_2 T +12C_2^2\lambda L_h E_2 T +C_3\sqrt{8\lambda T}L_h E_2, \\ 
   \overline{D} & := \max\{\overline{A},\overline{B}\}. 
 \end{aligned}
 $$
@@ -5284,10 +5313,10 @@ $$
 \begin{aligned}
   \mathbb{E}\Bigg[ & \sup_{0\leq s\leq t}|E(s)|^2\Bigg]\\ 
   & \leq D_1 \int_0^t\mathbb{E}\Big[|E(s-)|^2\Big]ds\\ 
-  & \qquad + D_1(T(1+A+A_1))E\Delta t\\ 
+  & \qquad + D_1ET \Delta t\\ 
   & \qquad + \frac{1}{2}\mathbb{E}\Bigg[\sup_{0\leq s\leq t}|E(s)|^2\Bigg] + \overline{D} \int_0^t \mathbb{E}\Big[|E(s-)|^2\Big]ds+ \overline{D} \Delta t\\ 
   & \leq 2(D_1+\overline{D})\int_0^t\mathbb{E}\Big[|E(s-)|^2\Big]ds\\ 
-  & \qquad +2(D_1(T(1+A+A_1))+\overline{D})\Delta t\\ 
+  & \qquad +2(D_1ET+\overline{D})\Delta t\\ 
   & \leq \mathcal{D}\int_0^t\mathbb{E}\Big[|E(s-)|^2\Big]ds\\ 
   & \qquad +\mathcal{D}\Delta t,
 \end{aligned}
@@ -5296,7 +5325,7 @@ $$ {#eq-6.207}
 donde $\mathcal{D}$ se define como
 
 $$
-\mathcal{D}:=\max\{2(D_1+\overline{D}),2(D_1(T(1+A+A_1))+\overline{D})\}. 
+\mathcal{D}:=\max\{2(D_1+\overline{D}),2(D_1ET+\overline{D})\}. 
 $$
 
 Dado que el límite por la izquierda de un proceso estocástico está acotado por el supremo del proceso en el mismo intenvalo, notemos que para cualquier $r\in [0,s]$, se cumple
