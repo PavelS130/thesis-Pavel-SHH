@@ -1103,14 +1103,14 @@ Y(t) = \sum_{n=0}^{N_T-1} Y_n^{*}1_{[t_n,t_{n+1})}(t),\qquad t\in [0,T],
 <p>Sustituyendo todas las expresiones obtenidas en cada paso anterior, se obtiene</p>
 <p><span id="eq-6.40"><span class="math display">\[
   \begin{aligned}
-    |Y_n|^{2p} &amp; \leq 10^{p-1}\Bigg\{|Y_0|^{2p}+ n^{p-1}(4 L_{\lambda}\Delta t)^p\sum\limits_{j=0}^{n-1}|Y_j|^{2p}\\
+    |Y_n|^{2p} &amp; \leq 10^{p-1}\Bigg(|Y_0|^{2p}+ n^{p-1}(4 L_{\lambda}\Delta t)^p\sum\limits_{j=0}^{n-1}|Y_j|^{2p}\\
     &amp; \quad +(4 L_{\lambda}T)^p + \Bigg|\sum\limits_{j=0}^{n-1}|g(Y_j^*)\Delta W_j|^2\Bigg|^p\\
     &amp; \quad + \Bigg|\sum\limits_{j=0}^{n-1}|h(Y_j^*)\Delta \widetilde{N}_j|^2\Bigg|^{p}\\
     &amp; \quad + 2^p\left(\frac{1}{\theta}-1\right)^p\left|\sum\limits_{j=0}^{n-1}Y_j\,g(Y_j^*)\Delta W_j\right|^p\\
     &amp; \quad + 2^p\left(\frac{1}{\theta}-1\right)^p\left|\sum\limits_{j=0}^{n-1}Y_j\,h(Y_j^*)\Delta\widetilde{N}_j\right|^p\\
     &amp; \quad + \left(\frac{2}{\theta}\right)^p\left|\sum\limits_{j=0}^{n-1}Y_j^*\,g(Y_j^*)\Delta W_j\right|^p\\
     &amp; \quad + \left(\frac{2}{\theta}\right)^p\left|\sum\limits_{j=0}^{n-1}Y_j^*\,h(Y_j^*)\Delta\widetilde{N}_j\right|^p\\
-    &amp; \quad + 2^p\left|\sum\limits_{j=0}^{n-1}g(Y_j^*)\Delta W_j\, h(Y_j^*)\Delta\widetilde{N}_j\right|^p\Bigg\}.
+    &amp; \quad + 2^p\left|\sum\limits_{j=0}^{n-1}g(Y_j^*)\Delta W_j\, h(Y_j^*)\Delta\widetilde{N}_j\right|^p\Bigg).
   \end{aligned}
 \tag{6.40}\]</span></span></p>
 <p>Considerando la propiedad</p>
@@ -2689,7 +2689,7 @@ x^2g(x)^2\leq \frac{(1+L_{\lambda})^2}{4}(1+x^2)^2.
 &amp; \quad + \mathbb{E}\Bigg[\int_0^{t\wedge\tau_N}L_{\lambda}p(1+X(s-)^2)^{p/2}ds\Bigg]\\
 &amp; \quad + \mathbb{E}\Bigg[\int_0^{t\wedge\tau_N}L_{\lambda}p(1+X(s-)^2)^{p/2}ds\Bigg]\\
 &amp; \quad + \mathbb{E}\Bigg[\int_0^{t\wedge\tau_N}\frac{p(p-2)(1+L_{\lambda}^2)}{8}(1+X(s-)^2)^{p/2}ds\Bigg]\\
-&amp; \quad + \mathbb{E}\Bigg[\int_0^{t\wedge\tau_N}(\lambda K 2^{(p-2)/2}(1+x^2)^{p/2}ds\Bigg].
+&amp; \quad + \mathbb{E}\Bigg[\int_0^{t\wedge\tau_N}(\lambda K 2^{(p-2)/2})(1+X(s-)^2)^{p/2}ds\Bigg].
 \end{aligned}
 \tag{6.119}\]</span></span></p>
 <p>Definimos la constante</p>
