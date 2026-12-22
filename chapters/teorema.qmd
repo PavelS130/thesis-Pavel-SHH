@@ -862,7 +862,7 @@ $$
 
 ::: {style="text-align: justify"}
 
-Habiendo establecido que la sucesión de Picard converge a un proceso que resuelve la @eq-4.01, el siguiente paso fundamental es garantizar que esta solución es única. Es decir, debemos demostrar que no existe ningún otro proceso estocástico, distinto a $Z(t)$, que satisfaga la misma ecuación diferencial y la misma condición inicial $Z_0.$ La estrategia para demostrar la unicidad consiste en suponer la existencia de una segunda solución hipotética $Z'(t)$, acotar la diferencia cuadrática media entre ambas soluciones $\mathbb{E}[\sup_{0\leq s\leq t}|Z(s)-Z'(s)|^2]$, y aplicar las herramientas de acotamiento desarrolladas en la @sec-preliminares. Como se verá en la siguiente proposición, la aplicación de la Desigualdad de Gronwall a la desigualdad integral resultante forzará a que la diferencia entre ambas soluciones sea idénticamente cero.
+Habiendo establecido que la sucesión de Picard converge a un proceso que resuelve la @eq-4.01, el siguiente paso fundamental es garantizar que esta solución es única. Es decir, debemos demostrar que no existe ningún otro proceso estocástico, distinto a $Z(t)$, que satisfaga la misma ecuación diferencial y la misma condición inicial $Z_0.$ La estrategia para demostrar la unicidad consiste en suponer la existencia de una segunda solución hipotética $Z'(t)$, acotar la diferencia cuadrática media entre ambas soluciones $\mathbb{E}[\sup_{0\leq s\leq t}|Z(s)-Z'(s)|^2]$, y aplicar las herramientas de acotamiento desarrolladas en el @sec-preliminares. Como se verá en la siguiente proposición, la aplicación de la Desigualdad de Gronwall a la desigualdad integral resultante forzará a que la diferencia entre ambas soluciones sea idénticamente cero.
 
 :::
 
