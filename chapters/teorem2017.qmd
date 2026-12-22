@@ -999,7 +999,7 @@ $$
    & \qquad+ n^{p-1}(4 L_{\lambda}\Delta t)^p\mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}\sum\limits_{j=0}^{n-1}(|Y_j|^{2p})\Bigg]\\ 
   & \qquad\qquad\leq C+C\Delta t \sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big].
 \end{aligned} 
-$$ {#eq-6.44}
+$$ {#eq-6.43}
 
 Es necesario mencionar que dicha constante $C$ solo depende de los parámetros constantes $p$, $T$, $L_{\lambda}$ y $\theta$, su valor cambiará conforme se avance con cada proceso.
 
@@ -1021,7 +1021,7 @@ $$
        & \leq M^{p-1} \sum\limits_{j=0}^{M-1}\mathbb{E} [|g(Y_j^*)|^{2p}\cdot |\Delta W_j|^{2p}] \\ 
        & = M^{p-1}\sum\limits_{j=0}^{M-1}\mathbb{E}[|g(Y_j^*)|^{2p}]\cdot\mathbb{E}[|\Delta W_j|^{2p}]
   \end{aligned}
-$$ {#eq-6.45}
+$$ {#eq-6.44}
 
 Vamos a estudiar $\mathbb{E}[\Delta W_n^{2p}]$, para esto, debemos recordar que al tratarse de un movimiento browniano, este tiene las propiedades de incrementos estacionarios e independientes, es decir, $\Delta W_j \sim \mathbfcal{N}(0,\Delta t)$, así afirmamos que tiene media $0$ y varianza $\Delta t$. Por tanto
 
@@ -1038,7 +1038,7 @@ $$
       & = \mathbb{E}[(\Delta t)^p]\cdot \mathbb{E}[|Z|^{2p}]\\ 
       & = \Delta t^p\cdot \mathbb{E}[|Z|^{2p}].
   \end{aligned}
-$$ {#eq-6.46}
+$$ {#eq-6.45}
 
 Al ser una potencia par, podemos afirmar $\mathbb{E}[|Z|^{2p}]=\mathbb{E}[Z^{2p}]$. Vamos a demostrar que se cumple
 
@@ -1062,7 +1062,7 @@ Supongamos que se cumple para algún entero $p\geq 1$, es decir, la siguiente ig
 
 $$
   \mathbb{E}[Z^{2p}]=(2p-1)!!
-$$ {#eq-6.47}
+$$ {#eq-6.46}
 
 Veamos que se cumple ahora para $p+1$, queremos ver que
 
@@ -1102,7 +1102,7 @@ $$
      & = \Bigg[-z^{2p+1}\cdot \frac{1}{\sqrt{2\pi}}e^{-z^2/2}\Bigg]_{-\infty}^{\infty}\\ 
      &\qquad+(2p+1)\mathbb{E}[Z^{2p}].
   \end{aligned}
-$$ {#eq-6.48}
+$$ {#eq-6.47}
 
 Vamos a estudiar el término $-z^{2p+1}\cdot \frac{1}{\sqrt{2\pi}}e^{-z^2/2}$. Usando la expansión en serie de Taylor de la exponencial, tenemos
 
@@ -1134,7 +1134,7 @@ $$
   \Bigg[-z^{2p+1}\cdot \frac{1}{\sqrt{2\pi}}e^{-z^2/2}\Bigg]_{-\infty}^{\infty}=0.
 $$
 
-Retomando @eq-6.48 se tiene
+Retomando @eq-6.47 se tiene
 
 $$
   \begin{aligned}
@@ -1144,7 +1144,7 @@ $$
   \end{aligned}
 $$
 
-Usando @eq-6.47,
+Usando @eq-6.46,
 
 $$
   \begin{aligned}
@@ -1172,9 +1172,9 @@ Por lo tanto
 
 $$
 \mathbb{E}[|\Delta W_j|^{2p}]=c_p\Delta t^p. 
-$$ {#eq-6.49}
+$$ {#eq-6.48}
 
-Ahora es posible acotar @eq-6.45 de la forma
+Ahora es posible acotar @eq-6.44 de la forma
 
 $$
   \begin{aligned}
@@ -1182,7 +1182,7 @@ $$
   & \leq M^{p-1}\sum\limits_{j=0}^{M-1}\mathbb{E}[|g(Y_j^*)|^{2p}]\cdot \mathbb{E}[|\Delta W_j|^{2p}]\\ 
   & = M^{p-1}\sum\limits_{j=0}^{M-1}\mathbb{E}[|g(Y_j^*)|^{2p}] c_p\Delta t^p.
   \end{aligned}
-$$ {#eq-6.50}
+$$ {#eq-6.49}
 
 Veamos ahora el término $\mathbb{E}[|g(Y_j^*)|^{2p}]$, para esto, elevamos a la potencia $p$ la cota dada por @eq-6.19,
 
@@ -1190,7 +1190,7 @@ $$
   |g(Y_j^*)|^{2p}\leq L_{\lambda}^p(1+|Y_j^*|^2)^p.
 $$
 
-Esto implica que $\mathbb{E}[|g(Y_j^*)|^{2p}]\leq L_{\lambda}^p\mathbb{E}\Big[(1+|Y_j^*|^2)^p\Big]$, por @eq-6.50 tenemos
+Esto implica que $\mathbb{E}[|g(Y_j^*)|^{2p}]\leq L_{\lambda}^p\mathbb{E}\Big[(1+|Y_j^*|^2)^p\Big]$, por @eq-6.49 tenemos
 
 $$
   \begin{aligned}
@@ -1200,7 +1200,7 @@ $$
     & \quad\leq M^{p-1}\sum\limits_{j=0}^{M-1} L_{\lambda}^pc_p\Delta t^p\mathbb{E}\Big[(1+|Y_j^*|^2)^p\Big]\\ 
     & \quad= M^{p-1}L_{\lambda}^pc_p\Delta t^p\sum\limits_{j=0}^{M-1}\mathbb{E}\Big[(1+|Y_j^*|^2)^p\Big].
   \end{aligned}
-$$ {#eq-6.51}
+$$ {#eq-6.50}
 
 Sabemos que $M\Delta t\leq T$, esto implica $M^{p-1}\Delta t^{p-1}\leq T^{p-1}$, luego
 
@@ -1208,13 +1208,13 @@ $$
   M^{p-1}L_{\lambda}^pc_p\Delta t^p \leq T^{p-1}L_{\lambda}^pc_p\Delta t.
 $$
 
-Recordando que tenemos la cota @eq-6.25, elevando al la potencia $p$ el término de la suma de @eq-6.51, tenemos
+Recordando que tenemos la cota @eq-6.25, elevando al la potencia $p$ el término de la suma de @eq-6.50, tenemos
 
 $$
   \mathbb{E}\Big[(1+|Y_j^*|^2)^p\Big]\leq=\mathbb{E}\Big[(1+|Y_j|^2+1)^p\Big] = 2^p\mathbb{E}\Big[(1+|Y_j|^2)^p\Big].
 $$
 
-Por tanto, de la @eq-6.51,
+Por tanto, de la @eq-6.50,
 
 $$
   \begin{aligned}
@@ -1223,7 +1223,7 @@ $$
     & \leq 2^p M^{p-1}L_{\lambda}^pc_p\Delta t^p\sum\limits_{j=0}^{M-1}\mathbb{E}\Big[(1+|Y_j^*|^2)^p\Big]\\ 
     & \leq 2^p T^{p-1}L_{\lambda}^pc_p\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\Big[(1+|Y_j|^2)^p\Big].
   \end{aligned}
-$$ {#eq-6.52}
+$$ {#eq-6.51}
 
 Considerando la siguiente desigualdad para $p\geq 1$ y $a,b\geq 0$,
 
@@ -1231,13 +1231,13 @@ $$
   (a+b)^p\leq 2^{p-1}(a^p+b^p).
 $$
 
-Aplicaremos dicho resultado a la @eq-6.52 de forma iterativa como se sigue
+Aplicaremos dicho resultado a la @eq-6.51 de forma iterativa como se sigue
 
 $$
 (1+|Y_j|^2)^p \leq 2^{p-1}(1+|Y_j|^{2p})
 $$
 
-Retomando @eq-6.52 se tiene
+Retomando @eq-6.51 se tiene
 
 $$
   \begin{aligned}
@@ -1247,7 +1247,7 @@ $$
     & \leq 2^p T^{p-1}L_{\lambda}^pc_p\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[2^{p-1}(1+|Y_j|^{2p})]\\ 
     & \leq 2^{2p-1}T^{p-1}L_{\lambda}^pc_p\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}[1+|Y_j|^{2p}].
   \end{aligned}
-$$ {#eq-6.53}
+$$ {#eq-6.52}
 
 Notemos que
 
@@ -1259,7 +1259,7 @@ $$
   \end{aligned}
 $$ 
 
-De aquí, @eq-6.53 queda de la forma
+De aquí, @eq-6.52 queda de la forma
 
 $$
   \begin{aligned}
@@ -1268,7 +1268,7 @@ $$
     & \leq 2^{2p-1}T^{p-1}L_{\lambda}^pc_p\Delta t \sum\limits_{j=0}^{M-1}\mathbb{E}[1+|Y_j|^{2p}]\\ 
     & = 2^{2p-1}T^{p-1}L_{\lambda}^pc_p\Delta t \Bigg(M+\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]\Bigg). 
   \end{aligned}
-$$ {#eq-6.54}
+$$ {#eq-6.53}
 
 Por hipótesis, sabemos que $M$ es tal que $M\Delta t\leq T$, de aquí se obtiene
 
@@ -1276,7 +1276,7 @@ $$
   2^{2p-1}T^{p-1}L_{\lambda}^pc_p\Delta t M \leq 2^{2p-1}T^p L_{\lambda}^pc_p
 $$
 
-Definiendo a las constante $c_3:=2^{2p-1}T^p L_{\lambda}^pc_p$ y $c_4:= 2^{2p-1}T^{p-1}L_{\lambda}^pc_p$, tomando a $C:=\max\{c_1,c_2,c_3,c_4\}$. Con esta constante, es posible acotar @eq-6.54 de la forma
+Definiendo a las constante $c_3:=2^{2p-1}T^p L_{\lambda}^pc_p$ y $c_4:= 2^{2p-1}T^{p-1}L_{\lambda}^pc_p$, tomando a $C:=\max\{c_1,c_2,c_3,c_4\}$. Con esta constante, es posible acotar @eq-6.53 de la forma
 
 $$
   \begin{aligned}
@@ -1285,7 +1285,7 @@ $$
     & \leq 2^{2p-1}T^{p-1}L_{\lambda}^pc_p\Delta t \Bigg(M+\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]\Bigg)\\ 
     & \leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big].
   \end{aligned}
-$$ {#eq-6.55}
+$$ {#eq-6.54}
 
 Para acotar el quinto término de @eq-6.42, correspondiente a 
 
@@ -1297,7 +1297,7 @@ notemos que los sumandos son no negativos, por lo que la suma parcial es una suc
 
 $$
 \mathbb{E} \Bigg[\sup_{0\leq n\leq M}\Bigg|\sum_{j=0}^{n-1}|h(Y_j^*)\Delta \widetilde{N}_j|^2\Bigg|^p\Bigg] = \mathbb{E}\Bigg[\Bigg|\sum_{j=0}^{M-1}|h(Y_j^*)\Delta \widetilde{N}_j|^2\Bigg|^p\Bigg]. 
-$$ {#eq-auxiliar001}
+$$ {#eq-6.55}
 
 Por la @prp-BR se define la variable aleatoria 
 
@@ -1311,7 +1311,7 @@ $$
 |\Delta \widetilde{N}_j|^2=\lambda\Delta t+\xi_j. 
 $$
 
-Sustituyendo en @eq-auxiliar001 y aplicando el @lem-young obtenemos 
+Sustituyendo en @eq-6.55 y aplicando el @lem-young obtenemos 
 
 $$
 \begin{aligned}
@@ -1320,18 +1320,18 @@ $$
 & \leq 2^{p-1}\Bigg[\mathbb{E}\Bigg[\Bigg|\lambda\Delta t\sum_{j=0}^{M-1}|h(Y_j^*)|^2\Bigg|^p\Bigg]+\mathbb{E}\Bigg[\Bigg|\sum_{j=0}^{M-1}|h(Y_j^*)|^2\xi_j\Bigg|^p\Bigg]\Bigg]\\ 
 & = 2^{p-1}\Bigg[\lambda^p\Delta t^p\mathbb{E}\Bigg[\Bigg|\sum_{j=0}^{M-1}|h(Y_j^*)|^2\Bigg|^p\Bigg]+\mathbb{E}\Bigg[\Bigg|\sum_{j=0}^{M-1}|h(Y_j^*)|^2\xi_j\Bigg|^p\Bigg]\Bigg]
 \end{aligned}
-$$ {#eq-auxiliar002}
+$$ {#eq-6.56}
 
-Para acotar el primer término de @eq-auxiliar002, recordemos que $M$ es tal que $\Delta t M\leq T$, usando @lem-desgsumas se puede llegar a que 
+Para acotar el primer término de @eq-6.56, recordemos que $M$ es tal que $\Delta t M\leq T$, usando @lem-desgsumas se puede llegar a que 
 
 $$
 \begin{aligned}
 \lambda^p\Delta t^p\mathbb{E}\Bigg[\Bigg|\sum_{j=0}^{M-1}|h(Y_j^*)|^2\Bigg|^p\Bigg] & \leq \lambda^p\Delta t^p M^{p-1}\mathbb{E}\Bigg[\sum_{j=0}^{M-1}|h(Y_j^*)|^{2p}\Bigg]\\ 
 & \leq \lambda^p T^{p-1}\Delta t \sum_{j=0}^{M-1}\mathbb{E}[|h(Y_j^*)|^{2p}]
 \end{aligned}
-$$ {#eq-auxiliar003}
+$$ {#eq-6.57}
 
-Para el segundo término de @eq-auxiliar002 haremos uso de la @prp-BR, la cual afirma la existencia de una constante $C_p>0$ tal que 
+Para el segundo término de @eq-6.56 haremos uso de la @prp-BR, la cual afirma la existencia de una constante $C_p>0$ tal que 
 
 $$
 \begin{aligned}
@@ -1339,9 +1339,9 @@ $$
 & \leq C_p\Bigg[\mathbb{E}\Bigg[\Bigg(\sum_{j=0}^{M-1}\mathbb{E}\Big[||h(Y_j^*)|^2\xi_j|^2|\mathcal{F}_{t_j}\Big]\Bigg)^{p/2}\Bigg]\\ 
 & \qquad\qquad + \sum_{j=0}^{M-1}\mathbb{E}\Big[||h(Y_j^*)|^2\xi_j|^p\Big]\Bigg].
 \end{aligned}
-$$ {#eq-auxiliar004}
+$$ {#eq-6.58}
 
-Para el primer término de @eq-auxiliar004 notemos que $|h(Y_j^*)|^2$ es $\mathcal{F}_{t_j}$-medible, lo que permite factorizarlo fuera de la espranza condicional. Además por la @prp-BR, sabemos que $\mathbb{E}[|\xi_j|^2]\leq c_{\lambda}\Delta t$, sustituyendo esto, obtenemos 
+Para el primer término de @eq-6.58 notemos que $|h(Y_j^*)|^2$ es $\mathcal{F}_{t_j}$-medible, lo que permite factorizarlo fuera de la espranza condicional. Además por la @prp-BR, sabemos que $\mathbb{E}[|\xi_j|^2]\leq c_{\lambda}\Delta t$, sustituyendo esto, obtenemos 
 
 $$
 \begin{aligned}
@@ -1361,18 +1361,18 @@ $$
 & \leq c_{\lambda}^{p/2}\Delta t^{p/2} M^{p/2-1}\mathbb{E}\Bigg[\sum_{j=0}^{M-1}|h(Y_j^*)|^{2p}\Bigg]\\
 & \leq c_{\lambda}^{p/2}T^{p/2-1}\Delta t\sum_{j=0}^{M-1}\mathbb{E}[|h(Y_j^*)|^{2p}].
 \end{aligned}
-$$ {#eq-auxiliar005}
+$$ {#eq-6.59}
 
-Para el segundo término de @eq-auxiliar004, usaremos la medibilidad de $|h(Y_j^*)|^2$ para factorizarlo de la esperando 
+Para el segundo término de @eq-6.58, usaremos la medibilidad de $|h(Y_j^*)|^2$ para factorizarlo de la esperando 
 
 $$
 \begin{aligned}
 \sum_{j=0}^{M-1} \mathbb{E}[||h(Y_j^*)|^2\xi_j|^p] & = \sum_{j=0}^{M-1}\mathbb{E}[|h(Y_j^*)|^{2p}]\cdot \mathbb{E}[|\xi_j|^p]\\ 
 & \leq c_{p,\lambda} \Delta t\sum_{j=0}^{M-1}\mathbb{E}[|h(Y_j^*)|^{2p}].  
 \end{aligned}
-$$ {#eq-auxiliar006}
+$$ {#eq-6.60}
 
-Sustituyendo la @eq-auxiliar003, @eq-auxiliar004, @eq-auxiliar005 y @eq-auxiliar006 en @eq-auxiliar002 se obtiene 
+Sustituyendo la @eq-6.57, @eq-6.58, @eq-6.59 y @eq-6.60 en @eq-6.56 se obtiene 
 
 $$
 \begin{aligned}
@@ -1386,7 +1386,7 @@ $$
 & \qquad\qquad\qquad\qquad + c_{p,\lambda} \Delta t\sum_{j=0}^{M-1}\mathbb{E}\big[|h(Y_j^*)|^{2p}\big]\Bigg]\Bigg]\\ 
 & \leq \mathcal{A}_1\Delta t\sum_{j=0}^{M-1}\mathbb{E}\big[|h(Y_j^*)|^{2p}\big],
 \end{aligned}
-$$ {#eq-auxiliar007}
+$$ {#eq-6.61}
 
 donde $\mathcal{A}_1:=2^{p-1}(T^{p-1}\lambda^p+C_p(c_{\lambda}^{p/2}T^{p/2-1}+c_{p,\lambda}))$.
 
@@ -1404,7 +1404,7 @@ $$
 \end{aligned}
 $$
 
-Sustituyendo en @eq-auxiliar007
+Sustituyendo en @eq-6.61
 
 $$
 \begin{aligned}
@@ -1420,7 +1420,7 @@ Las constantes $2^{2p-1}L_{\lambda}^p T \mathcal{A}_1$ y $2^{2p-1}\mathcal{A}_1L
 
 $$
 \mathbb{E} \Bigg[\sup_{0\leq n\leq M}\Bigg|\sum_{j=0}^{n-1}|h(Y_j^*)\Delta \widetilde{N}_j|^2\Bigg|^p\Bigg]\leq C+ C\Delta t\sum_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]
-$$ {#eq-6.56}
+$$ {#eq-6.62}
 
 Retomando la @eq-6.42, estudiaremos el sexto término
 
@@ -1432,7 +1432,7 @@ definimos la siguiente notación
 
 $$
   M_n:=\sum\limits_{j=0}^{n-1}Y_jg(Y_j^*)\Delta W_j. 
-$$ {#eq-6.57}
+$$ {#eq-6.63}
 
 Veamos que el proceso $M_n$ es una martingala discreta, para esto debemos demostrar que es $\mathcal{F}_{t_n}$-medible, integrabilidad y que posee la propiedad de martingala.
 
@@ -1586,7 +1586,7 @@ $$
     & \leq C_pM^{p/2-1}\mathbb{E}\Bigg[\sum\limits_{j=0}^{M-1}|Y_j|^p|g(Y_j^*)|^p|\Delta W_j|^p\Bigg]\\
     & =  C_pM^{p/2-1}\sum\limits_{j=0}^{M-1}\mathbb{E}\Big[|Y_j|^p|g(Y_j^*)|^p|\Delta W_j|^p\Big].
   \end{aligned}
-$$ {#eq-6.66}
+$$ {#eq-6.64}
 
 Por la independencia de $\Delta W_j$ con respecto a $\mathcal{F}_{t_j}$, entonces 
 
@@ -1605,7 +1605,7 @@ $$
     & \leq C_pc_pM^{p/2-1}\Delta t^{p/2}\sum\limits_{j=0}^{M-1}\mathbb{E}\Big[|Y_j|^p|g(Y_j^*)|^p\Big]\\
     & \leq C_pc_pT^{p/2-1}\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\Big[|Y_j|^p|g(Y_j^*)|^p\Big].
   \end{aligned}
-$$ {#eq-6.67}
+$$ {#eq-6.65}
 
 Usando la @eq-6.19 y @eq-6.25 se puede llegar a la siguiente cota  
 
@@ -1626,7 +1626,7 @@ $$
 \end{aligned}
 $$
 
-Sustituyendo en @eq-6.67 y usando el hecho que $|Y_j|^p\leq 1+|Y_j|^{2p}$
+Sustituyendo en @eq-6.65 y usando el hecho que $|Y_j|^p\leq 1+|Y_j|^{2p}$
 
 $$
 \begin{aligned}
@@ -1637,9 +1637,9 @@ $$
     & \leq 2^{p}C_pc_pT^{p/2}L_{\lambda}^{p/2}\\ 
     & \qquad\quad\quad + 2^{p}C_pc_pT^{p/2-1}L_{\lambda}^{p/2}\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]
   \end{aligned}
-$$ {#eq-6.68}
+$$ {#eq-6.66}
 
-Definiendo a $c_5:=2^{p}C_pc_pT^{p/2}L_{\lambda}^{p/2}$ y $c_6:=2^{p}C_pc_pT^{p/2-1}L_{\lambda}^{p/2}$, tomando a $C=\max\{c_1,c_2,c_3,c_4,c_5,c_6\}$, entonces es posible acotar la ecuación anterior, la @eq-6.68 de la forma
+Definiendo a $c_5:=2^{p}C_pc_pT^{p/2}L_{\lambda}^{p/2}$ y $c_6:=2^{p}C_pc_pT^{p/2-1}L_{\lambda}^{p/2}$, tomando a $C=\max\{c_1,c_2,c_3,c_4,c_5,c_6\}$, entonces es posible acotar la ecuación anterior, la @eq-6.66 de la forma
 
 $$
   \begin{aligned}
@@ -1648,7 +1648,7 @@ $$
     & \qquad\quad\quad + 2^{p}C_pc_pT^{p/2-1}L_{\lambda}^{p/2}\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]\\ 
     & \leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]
   \end{aligned}
-$$ {#eq-6.70}
+$$ {#eq-6.67}
 
 Para el séptimo término de la @eq-6.42, se utilizan argumentos similares para afirmar que el proceso 
 
@@ -1675,7 +1675,7 @@ $$
 & = C_p'\Bigg(\lambda^{p/2}\Delta t^{p/2}\mathbb{E}\Bigg[\left(\sum_{j=0}^{M-1}|Y_jh(Y_j^*)|^2\right)^{p/2}\Bigg]\\ 
 & \qquad\quad+\sum_{j=0}^{M-1}\mathbb{E}\Big[|Y_jh(Y_j^*)\Delta\widetilde{N}_j|^p\Big]\Bigg).
 \end{aligned}
-$$ {#eq-6.71}
+$$ {#eq-6.68}
 
 Para el primer término resultante de la variación cuadrática, es pposible usar el @lem-desgsumas mediante 
 
@@ -1704,7 +1704,7 @@ $$
 \end{aligned}
 $$
 
-Por lo tanto, la @eq-6.71 queda de la forma 
+Por lo tanto, la @eq-6.68 queda de la forma 
 
 $$
 \begin{aligned}
@@ -1741,7 +1741,7 @@ $$
 & \qquad +\left(2^pC_p'\lambda^{p/2}T^{p/2-1}L_{\lambda}^{p/2}+2^{p}C_p'c_{p,\lambda}'L_{\lambda}^{p/2}\right)\Delta t\sum_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]\\ 
 & \leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]
 \end{aligned}
-$$ {#eq-6.72}
+$$ {#eq-6.69}
 
 Donde la constante $C$ depende de los términos $(p,T,L_{\lambda},\theta)$.
 
@@ -1749,7 +1749,7 @@ Para el octavo término de la @eq-6.42, dado por
 
 $$
   \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}\Bigg|\sum\limits_{j=0}^{n-1}Y_j^*g(Y_j^*)\Delta W_j\Bigg|^p\Bigg].
-$$ {#eq-6.73}
+$$ {#eq-6.70}
 
 Denotamos el proceso
 
@@ -1757,7 +1757,7 @@ $$
   Z_n:=\sum\limits_{j=0}^{n-1}Y_j^*g(Y_j^*)\Delta W_j.
 $$
 
-La prueba de medibilidad, integrabilidad y la propiedad de martingala se desglosa directamente de la misma forma en que se hizo para el término $M_n$ dado por la @eq-6.57. Por lo que se asume que $Z_n$ es una martingala discreta con respecto a $\mathcal{F}_{t_n}$.
+La prueba de medibilidad, integrabilidad y la propiedad de martingala se desglosa directamente de la misma forma en que se hizo para el término $M_n$ dado por la @eq-6.63. Por lo que se asume que $Z_n$ es una martingala discreta con respecto a $\mathcal{F}_{t_n}$.
 
 Haremos uso del @thm-BDG, por lo que su variación cuadrática viene dada por 
 
@@ -1765,7 +1765,7 @@ $$
 [Z]_n=\sum_{j=0}^{n-1}|Y_j^*|^2|g(Y_j^*)|^2|\Delta W_j|^2.
 $$
 
-Aplicando el @thm-BDG, podemos afirmar que existe una constante $C_p''>0$, la cual depende únicamente de $p$ de tal forma que la @eq-6.73 queda acotada mediante
+Aplicando el @thm-BDG, podemos afirmar que existe una constante $C_p''>0$, la cual depende únicamente de $p$ de tal forma que la @eq-6.70 queda acotada mediante
 
 $$
   \begin{aligned}
@@ -1773,7 +1773,7 @@ $$
   & \leq C_p''M^{p/2-1}\mathbb{E}\Bigg[\sum_{j=0}^{M-1}|Y_j^*|^p|g(Y_j^*)|^p|\Delta W_j|^p\Bigg]\\ 
   & =C_p''M^{p/2-1}\sum_{j=0}^{M-1}\mathbb{E}\big[|Y_j^*|^p|g(Y_j^*)|^p|\Delta W_j|^p\big]
   \end{aligned}
-$$ {#eq-6.74}
+$$ {#eq-6.71}
 
 Dado que $\Delta W_j\sim\mathcal{N}(0,\Delta t)$, ya se demostró previamente que $\mathbb{E}[|\Delta W_j|^p]\leq c_p\Delta t^{p/2}$. Por lo tanto 
 
@@ -1783,7 +1783,7 @@ $$
   & \leq C_p''c_p M^{p/2-1}\Delta t^{p/2}\sum_{j=0}^{M-1}\mathbb{E}\big[|Y_j^*|^p|g(Y_j^*)|^p\big]\\
   & \leq C_p''c_p T^{p/2-1}\Delta t\sum_{j=0}^{M-1}\mathbb{E}\big[|Y_j^*|^p|g(Y_j^*)|^p\big].
   \end{aligned}
-$$ {#eq-6.75}
+$$ {#eq-6.72}
 
 Bajo la misma metodología, usaremos la combinación de la @eq-6.19 y la @eq-6.25 para acotar el término del sumando como se sigue
 
@@ -1795,9 +1795,9 @@ $$
 & \leq 2^{p/2}L_{\lambda}^{p/2}2^{p-1}\mathbb{E}\big[1+2^p|Y_j|^{2p}\big]\\ 
 & \leq 2^{p/2}2^{2p-1}L_{\lambda}^{p/2}\mathbb{E}\big[1+|Y_j|^{2p}\big].
 \end{aligned}
-$$ {#eq-6.76}
+$$ {#eq-6.73}
 
-Sustituyendo esto en la @eq-6.75
+Sustituyendo esto en la @eq-6.72
 
 $$
  \begin{aligned}
@@ -1808,7 +1808,7 @@ $$
   & \leq 2^{p/2}2^{2p-1}L_{\lambda}^{p/2}C_p''c_p T^{p/2}\\ 
   &\qquad\quad + 2^{p/2}2^{2p-1}L_{\lambda}^{p/2}C_p''c_p T^{p/2-1}\Delta t\sum_{j=0}^{M-1} \mathbb{E}\big[|Y_j|^{2p}\big]
   \end{aligned}
-$$ {#eq-6.77}
+$$ {#eq-6.74}
 
 Definimos las constantes
 
@@ -1819,14 +1819,14 @@ $$
   \end{aligned}
 $$
 
-Reconstruyendo nuevamente la constante $C:=\max\{c_1,c_2,c_3,c_4,c_5,c_5,c_7,c_8\}.$ Entonces la @eq-6.77 queda acotada
+Reconstruyendo nuevamente la constante $C:=\max\{c_1,c_2,c_3,c_4,c_5,c_5,c_7,c_8\}.$ Entonces la @eq-6.74 queda acotada
 
 $$
   \begin{aligned}
     \mathbb{E} & \Bigg[\sup\limits_{0\leq n\leq M}\Bigg|\sum\limits_{j=0}^{n-1}Y_j^*g(Y_j^*)\Delta W_j\Bigg|^p\Bigg]\\  
     & \leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big].
   \end{aligned}
-$$ {#eq-6.82}
+$$ {#eq-6.75}
 
 Para el noveno término de la @eq-6.42
 
@@ -1860,8 +1860,8 @@ $$
 & \leq C_p'''\Bigg(\mathbb{E}\Bigg[\Bigg(\lambda\Delta t\sum_{j=0}^{n-1}|Y_j^*|^2|h(Y_j^*)|^2\Bigg)^{p/2}\Bigg]\\ 
 & \qquad\qquad + \sum_{j=0}^{M-1}\mathbb{E}\Big[|Y_j^*h(Y_j^*)\Delta\widetilde{N}_j|^p\Big]\Bigg). 
 \end{aligned}
-$$ {#eq-auxiliar008}
- 
+$$ {#eq-6.76}
+
 Para el primer término aplicamos el @lem-desgsumas con el cuál obtenemos 
 
 $$
@@ -1883,7 +1883,7 @@ $$
 $$
 
 
-Juntando ambas cotas en @eq-auxiliar008
+Juntando ambas cotas en @eq-6.76
 
 $$
 \begin{aligned}
@@ -1896,17 +1896,17 @@ $$
 \end{aligned}
 $$
 
-Dado que las funciones $g$ y $h$ comparten la misma hipótesis dada por la @eq-6.19 entonces el proceso para acotar el término $\mathbb{E}\Big[|Y_j^*|^p\Big]\mathbb{E}\Big[|h(Y_j^*)|^p\Big]$ es análogo al término $\mathbb{E}\Big[|Y_j^*|^p\Big]\mathbb{E}\Big[|g(Y_j^*)|^p\Big]$ abordado en la @eq-6.76. Con ello se asume la siguiente cota
+Dado que las funciones $g$ y $h$ comparten la misma hipótesis dada por la @eq-6.19 entonces el proceso para acotar el término $\mathbb{E}\Big[|Y_j^*|^p\Big]\mathbb{E}\Big[|h(Y_j^*)|^p\Big]$ es análogo al término $\mathbb{E}\Big[|Y_j^*|^p\Big]\mathbb{E}\Big[|g(Y_j^*)|^p\Big]$ abordado en la @eq-6.73. Con ello se asume la siguiente cota
 
 $$
   \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}\Bigg|\sum\limits_{j=0}^{n-1}Y_j^*h(Y_j^*)\Delta\widetilde{N}_j\Bigg|^p\Bigg]\leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big].
-$$ {#eq-6.83}
+$$ {#eq-6.77}
 
 Finalmente para el décimo término dado por 
 
 $$
   \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}\Bigg|\sum\limits_{j=0}^{n-1}g(Y_j^*)\Delta W_jh(Y_j^*)\Delta\widetilde{N}_j\Bigg|^p\Bigg], 
-$$ {#eq-6.84}
+$$ {#eq-6.78}
 
 aplicamos a cada sumando la desigualdad aritmetica-geometrica, obteniendo 
 
@@ -1921,9 +1921,9 @@ $$
 & = \frac{1}{2}\mathbb{E} \Bigg[\Bigg|\sum_{j=0}^{M-1}|g(Y_j^*)\Delta W_j|^2\Bigg|^p+\Bigg|\sum_{j=0}^{M-1}|h(Y_j^*)\Delta\widetilde{N}_j|^2\Bigg|^p\Bigg]\\ 
 & = \frac{1}{2}\Bigg(\mathbb{E} \Bigg[\Bigg|\sum_{j=0}^{M-1}|g(Y_j^*)\Delta W_j|^2\Bigg|^p\Bigg]+\mathbb{E} \Bigg[\Bigg|\sum_{j=0}^{M-1}|h(Y_j^*)\Delta\widetilde{N}_j|^2\Bigg|^p\Bigg]\Bigg).
 \end{aligned}
-$$ {#eq-6.86}
+$$ {#eq-6.79}
 
-Notemos que por la construcción de las cotas para el cuarto y quinto término de la @eq-6.42, la cuales están dadas por la @eq-6.55 y @eq-6.56 respectivamente, tenemos que
+Notemos que por la construcción de las cotas para el cuarto y quinto término de la @eq-6.42, la cuales están dadas por la @eq-6.54 y @eq-6.62 respectivamente, tenemos que
 
 $$
   \begin{aligned}
@@ -1934,7 +1934,7 @@ $$
   \end{aligned}
 $$
 
-Sustituyendo esto en la @eq-6.86 y realizando los ajustes de tal forma que  la constante $C$ se absorba las demás constantes
+Sustituyendo esto en la @eq-6.79 y realizando los ajustes de tal forma que  la constante $C$ se absorba las demás constantes
 
 $$
 \begin{aligned}
@@ -1943,25 +1943,25 @@ $$
 & \leq \frac{1}{2}\Bigg(C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]+ C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]\Bigg)\\ 
 & \leq C+C\Delta t \sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big]
 \end{aligned}
-$$ {#eq-6.87}
+$$ {#eq-6.80}
 
 Usando siguientes ecuaciones
 
-- @eq-6.44 (1°, 2°, 3° término),
+- @eq-6.43 (1°, 2°, 3° término),
 
-- @eq-6.55 (4° término),
+- @eq-6.54 (4° término),
 
-- @eq-6.56 (5° término),
+- @eq-6.62 (5° término),
 
-- @eq-6.70 (6° término),
+- @eq-6.67 (6° término),
 
-- @eq-6.72 (7° término),
+- @eq-6.69 (7° término),
 
-- @eq-6.82 (8° término),
+- @eq-6.75 (8° término),
 
-- @eq-6.83 (9° término),
+- @eq-6.77 (9° término),
 
-- @eq-6.87 (10° término),
+- @eq-6.80 (10° término),
 
 en la @eq-6.42 tenemos
 
@@ -1990,7 +1990,7 @@ Por la forma en la que se ha estado construyendo la constante $C$, es posible re
 
 $$
   \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}|Y_n|^{2p}\Bigg]\leq C+C\Delta t\sum\limits_{j=0}^{M-1}\mathbb{E}\big[|Y_j|^{2p}\big].
-$$ {#eq-6.88}
+$$ {#eq-6.81}
 
 Es claro que para cada $j=0,1,\ldots,M-1$ se cumple
 
@@ -1998,7 +1998,7 @@ $$
 |Y_j|^{2p}\leq \sup\limits_{0\leq k\leq j} |Y_k|^{2p}. 
 $$
 
-Aplicando la esperanza y sustituyendo en la @eq-6.88 tenemos
+Aplicando la esperanza y sustituyendo en la @eq-6.81 tenemos
 
 $$
 \begin{aligned}
@@ -2017,7 +2017,7 @@ Recordando que $M$ es tal que $M\Delta t\leq T$. Entonces
 
 $$
   \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}|Y_n|^{2p}\Bigg]\leq Ce^{CM\Delta t}\leq Ce^{CT}. 
-$$ {#eq-6.89}
+$$ {#eq-6.82}
 
 Por último, recordando la cota para $|Y_n^*|^2$ dada por la @eq-6.25. Elevando a la potencia $p$ obtenemos
 
@@ -2034,11 +2034,11 @@ $$
   \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}|Y_n^*|^{2p}\Bigg]\leq 2^{2p-1}\mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}|Y_n|^{2p}\Bigg]+2^{p-1}.
 $$
 
-Usando la cota dada por la @eq-6.89, se tiene que
+Usando la cota dada por la @eq-6.82, se tiene que
 
 $$
   \mathbb{E}\Bigg[\sup\limits_{0\leq n\leq M}|Y_n^*|^{2p}\Bigg]\leq 2^{2p-1}Ce^{CT}+2^{p-1}.
-$$ {#eq-6.90}
+$$ {#eq-6.83}
 
 Definimos las siguientes constantes
 
@@ -2046,7 +2046,7 @@ $$
   C':= 2^{2p-1}C, \quad C'':= 2^{p-1}.
 $$
 
-Dado que $C>0$ y $T\geq 0$, se puede afirmar que $e^{CT}\geq e^0 = 1$, por lo tanto, de la @eq-6.90 se tiene
+Dado que $C>0$ y $T\geq 0$, se puede afirmar que $e^{CT}\geq e^0 = 1$, por lo tanto, de la @eq-6.83 se tiene
 
 $$
   \begin{aligned}
@@ -2119,15 +2119,15 @@ $$
   \overline{Y}(t_n+s) & = Y_n+f_{\lambda}(Y_n^*)(s)\\ 
   & \quad +g(Y_n^*)\Delta W_n(s)+h(Y_n^*)\Delta\widetilde{N}_n(s).
 \end{aligned}
-$$ {#eq-6.91}
+$$ {#eq-6.84}
 
 Considerando la @eq-6.04 tenemos
 
 $$
   f_{\lambda}(Y_n^*)=\frac{Y_n^*-Y_n}{\theta\Delta t}.
-$$ {#eq-6.92}
+$$ {#eq-6.85}
 
-Definimos $a:=s/\Delta t$, de esta forma $a\in[0,1)$. Sustituyendo la @eq-6.92 en la @eq-6.91, y usando la definición de la variable auxiliar $a$, obtenemos
+Definimos $a:=s/\Delta t$, de esta forma $a\in[0,1)$. Sustituyendo la @eq-6.85 en la @eq-6.84, y usando la definición de la variable auxiliar $a$, obtenemos
 
 $$
 \begin{aligned}
@@ -2135,9 +2135,9 @@ $$
     & = Y_n+\frac{a}{\theta}(Y_n^*-Y_n)+g(Y_n^*)\Delta W_n(s)+h(Y_n^*)\Delta\widetilde{N}_n(s)\\ 
     & = \left(1-\frac{a}{\theta}\right)Y_n+\frac{a}{\theta}Y_n^*+g(Y_n^*)\Delta W_n(s)+h(Y_n^*)\Delta\widetilde{N}_n(s).
   \end{aligned}
-$$ {#eq-6.93}
+$$ {#eq-6.86}
 
-Dado que  $a\in [0,1)$ y $\theta\in[1/2,1]$, se cumple que $a/\theta\leq 1\theta\leq 2$, esto implica directamente $|1-a/\theta|\leq 1$. Aplicando la desigualdad $|x_1+x_2+x_3+x_4|^2\leq 4(|x_1|^2+|x_2|^2+|x_3|^2+|x_4|^2)$, y elevando al cuadrado la @eq-6.93 obtenemos 
+Dado que  $a\in [0,1)$ y $\theta\in[1/2,1]$, se cumple que $a/\theta\leq 1\theta\leq 2$, esto implica directamente $|1-a/\theta|\leq 1$. Aplicando la desigualdad $|x_1+x_2+x_3+x_4|^2\leq 4(|x_1|^2+|x_2|^2+|x_3|^2+|x_4|^2)$, y elevando al cuadrado la @eq-6.86 obtenemos 
 
 $$
 \begin{aligned}
@@ -2155,7 +2155,7 @@ $$
     & \leq 4\Bigg(\frac{1}{\theta^2}|Y_n^*|^2+\left(1+\frac{1}{\theta}\right)^2|Y_n|^2\\ 
     & \qquad\quad + |g(Y_n^*)\Delta W_n(s)|^2+|h(Y_n^*)\Delta\widetilde{N}_n(s)|^2\Bigg).
 \end{aligned}
-$$ {#eq-6.94}
+$$ {#eq-6.87}
 
 Usando las cotas $|1-a/\theta|\leq 1$ y $a/\theta\leq 2$, se tiene $(1-a/\theta)^2\leq 1$ y $(a/\theta)^2\leq 4$. Sustituyendo
 
@@ -2165,7 +2165,7 @@ $$
 \end{aligned}
 $$
 
-Aplicando la cota @eq-6.25 en la @eq-6.94
+Aplicando la cota @eq-6.25 en la @eq-6.87
 
 $$
 \begin{aligned}
@@ -2173,7 +2173,7 @@ $$
   & = 4\Bigg(9|Y_n|^2+4 + |g(Y_n^*)\Delta W_n(s)|^2+|h(Y_n^*)\Delta\widetilde{N}_n(s)|^2\Bigg)\\ 
   & \leq 36\Big[1+|Y_n|^2+|g(Y_n^*)\Delta W_n(s)|^2+|h(Y_n^*)\Delta\widetilde{N}_n(s)|^2\Big].
 \end{aligned}
-$$ {#eq-6.95}
+$$ {#eq-6.88}
 
 Elevando a la potencia $p$ tenemos y aplicando el @lem-desgsumas
 
@@ -2188,7 +2188,7 @@ Definiendo a $C_1:=36^p\cdot 4^{p-1}$, obtenemos la cota
 
 $$
 |\overline{Y}(t_n+s)|^{2p} \leq C_1\Big[1+|Y_n|^{2p}+|g(Y_n^*)\Delta W_n(s)|^{2p}+|h(Y_n^*)\Delta\widetilde{N}_n(s)|^{2p}\Big].
-$$ {#eq-6.96}
+$$ {#eq-6.89}
 
 Recordemos que $t_n=n\Delta t$, luego el intervalo $[0,T]$ se divide en $N_T+1$ subintervalos definidos por la malla de la forma
 
@@ -2202,7 +2202,7 @@ $$
 \sup\limits_{0\leq t\leq T}|\overline{Y}(t)|^{2p}=\sup\limits_{0\leq n\Delta t\leq T}\Bigg(\sup\limits_{0\leq s\leq \Delta t}|\overline{Y}(t_n+s)|^{2p}\Bigg).
 $$
 
-Por tanto, tomando supremo local a la @eq-6.96 tenemos
+Por tanto, tomando supremo local a la @eq-6.89 tenemos
 
 $$
 \begin{aligned}
@@ -2216,16 +2216,16 @@ $$
   & = C_1\sup\limits_{0\leq n\Delta t\leq T}\Bigg(1+|Y_n|^{2p}+ \sup\limits_{0\leq s\leq \Delta t} |g(Y_n^*)\Delta W_n(s)|^{2p}\\
   & \qquad\qquad\qquad\qquad + \sup\limits_{0\leq s\leq \Delta t}|h(Y_n^*)\Delta\widetilde{N}_n(s)|^{2p}\Bigg).
 \end{aligned}
-$$ {#eq-6.97}
+$$ {#eq-6.90}
 
-Consideramos la @prp-intercambiosupremos. Tomando a $F(n,s)=|g(Y_n^*)\Delta W_n(s)|^{2p}$, entonces, al distribuir el segundo supremo de la @eq-6.97, notemos que para el tercer término, tenemos
+Consideramos la @prp-intercambiosupremos. Tomando a $F(n,s)=|g(Y_n^*)\Delta W_n(s)|^{2p}$, entonces, al distribuir el segundo supremo de la @eq-6.90, notemos que para el tercer término, tenemos
 
 $$
 \begin{aligned}
      \sup\limits_{0\leq n\Delta t\leq T}&\Bigg(\sup\limits_{0\leq s\leq \Delta t}|g(Y_n^*)\Delta W_n(s)|^{2p}\Bigg)\\ 
      & =\sup\limits_{0\leq s\leq \Delta t}\Bigg(\sup\limits_{0\leq n\Delta t\leq T}|g(Y_n^*)\Delta W_n(s)|^{2p}\Bigg).
 \end{aligned} 
-$$ {#eq-6.98}
+$$ {#eq-6.91}
 
 De igual forma, aplicamos este mismo resultado para el cuarto término, es decir,
 
@@ -2234,7 +2234,7 @@ $$
   \sup\limits_{0\leq n\Delta t\leq T} & \Bigg(\sup\limits_{0\leq s\leq \Delta t}|h(Y_n^*)\Delta \widetilde{N}_n(s)|^{2p}\Bigg)\\ 
   & =\sup\limits_{0\leq s\leq \Delta t}\Bigg(\sup\limits_{0\leq n\Delta t\leq T}|h(Y_n^*)\Delta \widetilde{N}_n(s)|^{2p}\Bigg).
 \end{aligned} 
-$$ {#eq-6.99}
+$$ {#eq-6.92}
 
 Por definición, tenemos que $N_T=\max\{n\in \mathbb{N}:n\Delta t\leq T\}$, con esto, la condición $0\leq n\Delta t\leq T$ es equivalente para $n\in \{0,1,2,\ldots,N_T\}$. Queremos usar el siguiente resultado el cuál dicta que para cualquier secuencia finita de números reales no negativos $\{a_j\}_{j=0}^N$ se cumple
 
@@ -2254,7 +2254,7 @@ $$
   \sup\limits_{0\leq n\Delta t\leq T}|h(Y_n^*)\Delta \widetilde{N}_n(s)|^{2p}\leq \sum\limits_{j=0}^{N_T-1} |h(Y_j^*)\Delta \widetilde{N}_j(s)|^{2p}.
 $$
 
-Por lo tanto, @eq-6.98 y @eq-6.99 quedan de la forma
+Por lo tanto, @eq-6.91 y @eq-6.92 quedan de la forma
 
 $$
 \begin{aligned}
@@ -2263,7 +2263,7 @@ $$
 \end{aligned}
 $$
 
-De aquí, la @eq-6.97
+De aquí, la @eq-6.90
 
 $$
 \begin{aligned}
@@ -2281,9 +2281,9 @@ $$
 & \qquad + \sum_{j=0}^{N_T-1} \mathbb{E}\Bigg[\sup_{0\leq s\leq \Delta t}|g(Y_j^*)\Delta W_j(s)|^{2p}\Bigg]\\
 & \qquad + \sum_{j=0}^{N_T-1} \mathbb{E}\Bigg[\sup_{0\leq s\leq \Delta t}|h(Y_j^*)\Delta \widetilde{N}_j(s)|^{2p}\Bigg]\Bigg).
 \end{aligned}
-$$ {#eq-6.100}
+$$ {#eq-6.93}
 
-Para acotar los dos últimos sumandos de la @eq-6.100, aplicaremos el @thm-maximaldoob. Dado que ambos procesos son integrales estocásticas locales, es necesario garantizar previamente que satisfacen las condiciones de integrabilidad y la propiedad de martingala respecto de una filtración local. Procederemos primero para el término browniano. 
+Para acotar los dos últimos sumandos de la @eq-6.93, aplicaremos el @thm-maximaldoob. Dado que ambos procesos son integrales estocásticas locales, es necesario garantizar previamente que satisfacen las condiciones de integrabilidad y la propiedad de martingala respecto de una filtración local. Procederemos primero para el término browniano. 
 
 Fijemos un paso discreto mediante $j\in\{0,1,2,\ldots,N_T-1\}$ y definimos la filtración local
 
@@ -2411,7 +2411,7 @@ $$
   \mathbb{E}[g(Y_j^*)\Delta W_j(s)|\mathcal{G}_u]=g(Y_j^*)\mathbb{E}[\Delta W_j(s)|\mathcal{F}_{t_j+u}]=g(Y_j^*)\Delta W_j(u).
 $$
 
-Con esto, queda demostrado que dicho proceso posee la propiedad de martingala continua y cuadrado integrable respecto a la filtración $\{\mathcal{G}_s\}_{s\in[0,\Delta t]}$. Lo que nos permite aplicar el @thm-maximaldoob al tercer término de la @eq-6.100
+Con esto, queda demostrado que dicho proceso posee la propiedad de martingala continua y cuadrado integrable respecto a la filtración $\{\mathcal{G}_s\}_{s\in[0,\Delta t]}$. Lo que nos permite aplicar el @thm-maximaldoob al tercer término de la @eq-6.93
 
 $$
   \mathbb{E}\Bigg[\sup\limits_{0\leq s\leq \Delta t}|g(Y_j^*)\Delta W_j(s)|^{2p}\Bigg]\leq \Bigg(\frac{2p}{2p-1}\Bigg)^{2p}\mathbb{E}[|g(Y_j^*)\Delta W_j(\Delta t)|^{2p}].
@@ -2426,7 +2426,7 @@ $$
 \end{aligned}
 $$
 
-Para el momento del incremento browniano, recordemos que en el @lem-6.2 se abordó que el valor esperado del incremento browniano está acotado por una constante $c_p$ que depende únicamente de $p$, esto en @eq-6.49. 
+Para el momento del incremento browniano, recordemos que en el @lem-6.2 se abordó que el valor esperado del incremento browniano está acotado por una constante $c_p$ que depende únicamente de $p$, esto en @eq-6.48. 
 
 $$
   \mathbb{E}[|\Delta W_j(\Delta t)|^{2p}]\leq c_p(\Delta t)^p. 
@@ -2465,15 +2465,15 @@ $$
 \mathbb{E}\Bigg[\sup\limits_{0\leq s\leq \Delta t}|g(Y_j^*)\Delta W_j(s)|^{2p}\Bigg] & \leq  \Bigg(\frac{2p}{2p-1}\Bigg)^{2p}2^{p-1}L_{\lambda}^pc_p(1+A)\Delta t\\ 
 & \leq C_1\Delta t.
 \end{aligned}
-$$ {#eq-6.101}
+$$ {#eq-6.94}
 
 De forma análoga, afirmamos que $h(Y_j^*)\Delta\widetilde{N}_j(s)$ es una martingala lo que nos permite usar el mismo método previo para obtener
 
 $$
 \mathbb{E}\Bigg[\sup\limits_{0\leq s\leq \Delta t}|h(Y_j^*)\Delta\widetilde{N}_j(s)|^{2p}\Bigg]\leq C_1\Delta t.
-$$ {#eq-6.102}
+$$ {#eq-6.95}
 
-Usando las cotas de la @eq-6.101 y @eq-6.102, además usando el resultado del @lem-6.2, la @eq-6.100 queda de la forma
+Usando las cotas de la @eq-6.94 y @eq-6.95, además usando el resultado del @lem-6.2, la @eq-6.93 queda de la forma
 
 $$
 \begin{aligned}
@@ -2490,7 +2490,7 @@ Dado que $N_T$ es tal que $N_T\Delta t\leq T$, basta tomar a $A_1= C_1(1+A+C_1T 
 
 $$
 \mathbb{E}\Bigg[\sup\limits_{0\leq t\leq T}|\overline{Y}(t)|^{2p}\Bigg]\leq A_1. 
-$$ {#eq-6.103}
+$$ {#eq-6.96}
 
 :::
 
@@ -2512,6 +2512,7 @@ $$
 $$
 
 donde $X(t)$ es la solución exacta de la @eq-6.01.
+
 :::
 
 
@@ -2530,7 +2531,7 @@ $$
   & \qquad +\int_0^t U'(X(s-))g(X(s-))dW(s)\\ 
   & \qquad +\int_0^t [U(X(s-)+h(X(s-)))-U(X(s-))]dN(s), 
 \end{aligned}
-$$ {#eq-6.104}
+$$ {#eq-6.97}
 
 donde $\mathcal{L}$ es el operador infinitesimal para la parte de difusión, dado que estamos abordando el caso particular unidimensional dicho operador se reduce a
 
@@ -2546,9 +2547,9 @@ U'(x) & = \frac{p}{2}(1+x^2)^{p/2-1} \cdot 2x = p(1+x^2)^{(p-2)/2}x, \\
 U''(x) & = p\left[\frac{p-2}{2}(1+x^2)^{(p-4)/2} \cdot 2x \cdot x + (1+x^2)^{(p-2)/2} \cdot 1\right] \\ 
 & = p(p-2)(1+x^2)^{(p-4)/2}x^2 + p(1+x^2)^{(p-2)/2}.
 \end{aligned}
-$$ {#eq-6.105}
+$$ {#eq-6.98}
 
-Con esto, el segundo término de la @eq-6.104 queda
+Con esto, el segundo término de la @eq-6.97 queda
 
 $$
 \begin{aligned}
@@ -2564,16 +2565,16 @@ $$
 & \qquad + \frac{p(p-2)}{2}\int_0^t(1+(X(s-))^2)^{(p-4)/2}(X(s-))^2g(X(s-))^2ds\\ 
 & \qquad + \frac{p}{2}\int_0^t(1+(X(s-))^2)^{(p-2)/2}g(X(s-))^2ds.
 \end{aligned}
-$$ {#eq-6.106}
+$$ {#eq-6.99}
 
-Para el tercer término de la @eq-6.104 que corresponde a la integral estocástica respecto al movimiento browniano basta con sustituir la primera derivada de la función $U$ dada en la @eq-6.105, de aquí
+Para el tercer término de la @eq-6.97 que corresponde a la integral estocástica respecto al movimiento browniano basta con sustituir la primera derivada de la función $U$ dada en la @eq-6.98, de aquí
 
 $$
 \begin{aligned}
 \int_0^t & U'(X(s-))g(X(s-))dW(s) \\ 
 & = p\int_0^t (1+(X(s-))^2)^{(p-2)/2}X(s-)g(X(s-)) dW(s).
 \end{aligned}
-$$ {#eq-6.107}
+$$ {#eq-6.100}
 
 Finalmente para el cuarto y último término tenemos
 
@@ -2582,9 +2583,9 @@ $$
 \int_0^t & \Big[U(X(s-)+h(X(s-))) - U(X(s-))\Big]\,dN(s) \\ 
 & = \int_0^t \Bigg[ \Big(1+(X(s-)+h(X(s-)))^2\Big)^{p/2} - (1+(X(s-))^2)^{p/2} \Bigg]\,dN(s).
 \end{aligned}
-$$ {#eq-6.108}
+$$ {#eq-6.101}
 
-Juntando la @eq-6.106, @eq-6.107 y @eq-6.108 en la @eq-6.104 tenemos
+Juntando la @eq-6.99, @eq-6.100 y @eq-6.101 en la @eq-6.97 tenemos
 
 $$
 \begin{aligned}
@@ -2598,7 +2599,7 @@ $$
   & \qquad + p\int_0^t (1+(X(s-))^2)^{(p-2)/2}X(s-)g(X(s-)) dW(s)\\ 
   & \qquad + \int_0^t\Bigg[(1+(X(s-)+h(X(s-)))^2)^{p/2}-(1+(X(s-))^2)^{p/2}\Bigg]dN(s).
 \end{aligned}
-$$ {#eq-6.109}
+$$ {#eq-6.102}
 
 Haremos uso de la desigualdad dada por la @eq-6.19, sabemos que para números no negativos se cumple la desigualdad $(a+b)^2\leq 2a^2+2b^2$. Para acotar superiormente el término de salto de la fórmula de Itô, aplicamos la desigualdad triangular $|x+h(x)|\leq |x|+|h(x)|$ lo que implica que
 
@@ -2639,13 +2640,13 @@ $$
 & = (2^{(p-2)/2}(K_1^{p/2}-1))(1+|x|^p)\\ 
 & = K(1+|x|^p).
 \end{aligned} 
-$$ {#eq-6.110}
+$$ {#eq-6.103}
 
 Necesitamos definir los siguientes tiempos de paro mediante
 
 $$
 \tau_N:= \min\{T,\inf\{t\in[0,T]:|X(t)|\geq N\}\}. 
-$$ {#eq-6.111}
+$$ {#eq-6.104}
 
 Nuestro objetivo es demostrar que $\tau_N\rightarrow T$ casi seguramente cuando $N\rightarrow\infty$, sin embargo, es necesario contar previamente con la validez de los siguientes resultados
 
@@ -2714,7 +2715,7 @@ $$
 |X(t,\omega)|\leq M_{\omega}, \qquad\forall t\in[0,T]. 
 $$
 
-Sea $N\in\mathbb{N}$ tal que $N>M_{\omega}$. La definición de tiempos de paro dada en la @eq-6.111 indica que
+Sea $N\in\mathbb{N}$ tal que $N>M_{\omega}$. La definición de tiempos de paro dada en la @eq-6.104 indica que
 
 $$
   \tau_N(\omega)=\min\{T,\inf\{t\in[0,T]:|X(t,\omega)|\geq N\}\}. 
@@ -2764,7 +2765,7 @@ X(t\wedge\tau_N):=X(\min\{t,\tau_N\}) =
             X(t) & \text{si}\quad t<\tau_N,\\ 
             X(\tau_N) & \text{si}\quad t\geq\tau_N.
             \end{cases}
-$$ {#eq-6.112}
+$$ {#eq-6.105}
 
 Afirmamos que existe una constante $K_N<\infty$ tal que depende de $N$ y cumple
 
@@ -2805,7 +2806,7 @@ $$
 
 casi seguramente.
 
-Ya definidos estos resultados, evaluamos la @eq-6.109 en el tiempo de paro y tomamos esperanza
+Ya definidos estos resultados, evaluamos la @eq-6.102 en el tiempo de paro y tomamos esperanza
 
 $$
 \begin{aligned}
@@ -2817,19 +2818,19 @@ $$
  & \quad + p\mathbb{E}\Bigg[\int_0^{t\wedge\tau_N} (1+(X(s-))^2)^{(p-2)/2}X(s-)g(X(s-)) dW(s)\Bigg]\\ 
  & \quad + \mathbb{E}\Bigg[\int_0^{t\wedge\tau_N}\Bigg((1+(X(s-)+h(X(s-)))^2)^{p/2}-(1+(X(s-))^2)^{p/2}\Bigg)dN(s)\Bigg].
 \end{aligned}
-$$ {#eq-6.113}
+$$ {#eq-6.106}
 
 Comenzaremos estudiando el término correspondiente al movimiento browniano dado por
 
 $$
   M_W(t):=\int_0^{t\wedge\tau_N} (1+(X(s-))^2)^{(p-2)/2}X(s-)g(X(s-)) dW(s). 
-$$ {#eq-6.114}
+$$ {#eq-6.107}
 
 Demostraremos que esta integral estocástica es una martingala, lo cual garantiza que su esperanza sea cero. Para ello, es suficiente probar que el integrando pertenece al espacio $L^2$, es decir, que su norma cuadrada tiene esperanza finita:
 
 $$
 \mathbb{E}\Bigg[\int_0^{t\wedge\tau_N} |(1+X(s-))^{(p-2)/2}X(s-)g(X(s-))|^2\Bigg]<\infty,\quad s\in[0,t\wedge\tau_N]. 
-$$ {#eq-6.115}
+$$ {#eq-6.108}
 
 Si esto se cumple, entonces la propiedad de martingala nos asegura que $\mathbb{E}[M_W(t)]=0$. Desarrollando el integrando, notemos que
 
@@ -2847,9 +2848,9 @@ $$
 |(1+X(s-))^{(p-2)/2}&X(s-)g(X(s-))|^2\\ 
 & \leq L_{\lambda}(1+X(s-))^{p-1}X(s-)^2.
 \end{aligned}
-$$ {#eq-6.116}
+$$ {#eq-6.109}
 
-Por la definición del tiempo de paro dado en la @eq-6.111, sabemos que para cualquier $s\leq\tau_N$ el proceso satisface $|X(s-)|\leq N$ casi seguramente. Esto implica que $X(s-)^2\leq N^2$ y $(1+(X(s-))^2)\leq (1+N^2)$. Recordemos que para $p\geq 4$, la función $u\mapsto u^{p-1}$ es creciente para $u\geq 1$. Por tanto de la @eq-6.116 obtenemos 
+Por la definición del tiempo de paro dado en la @eq-6.104, sabemos que para cualquier $s\leq\tau_N$ el proceso satisface $|X(s-)|\leq N$ casi seguramente. Esto implica que $X(s-)^2\leq N^2$ y $(1+(X(s-))^2)\leq (1+N^2)$. Recordemos que para $p\geq 4$, la función $u\mapsto u^{p-1}$ es creciente para $u\geq 1$. Por tanto de la @eq-6.109 obtenemos 
 
 $$
 \begin{aligned}
@@ -2872,13 +2873,13 @@ Con esto, queda demostrado que el integrando pertenece al espacio $L^2$, por lo 
 
 $$
 \mathbb{E}\Bigg[\int_0^{t\wedge\tau_N} (1+(X(s-))^2)^{(p-2)/2}X(s-)g(X(s-)) dW(s)\Bigg]ds=0.
-$$ {#eq-6.117}
+$$ {#eq-6.110}
 
-Analizaremos el último término de la @eq-6.113 dado por
+Analizaremos el último término de la @eq-6.106 dado por
 
 $$
 \mathbb{E}\Bigg[\int_0^{t\wedge\tau_N}\Big((1+(X(s-)+h(X(s-)))^2)^{p/2}-(1+(X(s-))^2)^{p/2}\Big)dN(s)\Bigg].
-$$ {#eq-6.118}
+$$ {#eq-6.111}
 
 Recordemos que el proceso de Poisson compensado está definido mediante
 
@@ -2886,7 +2887,7 @@ $$
 \widetilde{N}(t)=N(t)-\lambda t. 
 $$
 
-Esto implica $dN(s)=d\widetilde{N}(s)+\lambda ds$, sustituyendo en la integral de la @eq-6.118 se tiene
+Esto implica $dN(s)=d\widetilde{N}(s)+\lambda ds$, sustituyendo en la integral de la @eq-6.111 se tiene
 
 $$
 \begin{aligned}
@@ -2894,7 +2895,7 @@ $$
 & = \int_0^{t\wedge\tau_N}\Bigg((1+(X(s-)+h(X(s-)))^2)^{p/2}-(1+(X(s-))^2)^{p/2}\Bigg)d\widetilde{N}(s)\\ 
 & \qquad\quad + \lambda \int_0^{t\wedge\tau_N}\Bigg((1+(X(s-)+h(X(s-)))^2)^{p/2}-(1+(X(s-))^2)^{p/2}\Bigg)ds.
 \end{aligned}
-$$ {#eq-6.119}
+$$ {#eq-6.112}
 
 Bajo el mismo razonamiento que para el término browniano, demostraremos que la integral respecto a la martingala compensada $d\widetilde{N}(s)$ es una martingala cuadrado-integrable, garantizando así que su esperanza sea cero. Para ello, debemos probar que el integrando pertenece al espacio $L^2$, es decir, que cumple
 
@@ -2946,7 +2947,7 @@ $$
 \mathbb{E}\Bigg[\int_0^{t\wedge\tau_N}\Bigg((1+(X(s-)+h(X(s-)))^2)^{p/2}-(1+(X(s-))^2)^{p/2}\Bigg)d\widetilde{N}(s)\Bigg]=0.
 $$
 
-Tomando valor esperado a la @eq-6.119 y considerando lo anterior, tenemos
+Tomando valor esperado a la @eq-6.112 y considerando lo anterior, tenemos
 
 $$
 \begin{aligned}
@@ -2955,9 +2956,9 @@ $$
 & \qquad\quad + \mathbb{E}\Bigg[\lambda \int_0^{t\wedge\tau_N}\Bigg((1+(X(s-)+h(X(s-)))^2)^{p/2}-(1+(X(s-))^2)^{p/2}\Bigg)ds\Bigg]\\ 
 & = \lambda \mathbb{E}\Bigg[\int_0^{t\wedge\tau_N}\Bigg((1+(X(s-)+h(X(s-)))^2)^{p/2}-(1+(X(s-))^2)^{p/2}\Bigg)ds\Bigg].
 \end{aligned}
-$$ {#eq-6.120}
+$$ {#eq-6.113}
 
-Sustituyendo la @eq-6.117 y la @eq-6.120 en la @eq-6.113 se obtiene
+Sustituyendo la @eq-6.110 y la @eq-6.113 en la @eq-6.106 se obtiene
 
 $$
 \begin{aligned}
@@ -2968,16 +2969,16 @@ $$
  & \quad + \frac{p(p-2)}{2}\mathbb{E}\Bigg[\int_0^{t\wedge\tau_N}(1+(X(s-))^2)^{(p-4)/2}(X(s-))^2g(X(s-))^2ds\Bigg]\\ 
  & \quad +  \lambda \mathbb{E}\Bigg[\int_0^{t\wedge\tau_N}\Bigg((1+(X(s-)+h(X(s-)))^2)^{p/2}-(1+(X(s-))^2)^{p/2}\Bigg)ds\Bigg].
 \end{aligned}
-$$ {#eq-6.121}
+$$ {#eq-6.114}
 
-Para facilitar la notación en lo que resta, usaremos $x=X(s-)$. Acotaremos término a término de la @eq-6.121 haciendo uso de las cotas de crecimiento lineal. Para las siguientes manipulaciones, haremos uso de la @eq-6.19. Comenzando con el segundo término de la @eq-6.121 tenemos 
+Para facilitar la notación en lo que resta, usaremos $x=X(s-)$. Acotaremos término a término de la @eq-6.114 haciendo uso de las cotas de crecimiento lineal. Para las siguientes manipulaciones, haremos uso de la @eq-6.19. Comenzando con el segundo término de la @eq-6.114 tenemos 
 
 $$
 \begin{aligned}
 p(1+x^2)^{(p-2)/2}xf(x) & \leq p(1+x^2)^{(p-2)/2}L_{\lambda}(1+x^2)\\ 
 & = L_{\lambda}p(1+x^2)^{p/2}. 
 \end{aligned}
-$$ {#eq-6.122}
+$$ {#eq-6.115}
 
 Para el tercer término, contemplamos que $g(x)^2\leq |g(x)|^2$ para poder hacer uso de la @eq-6.19, con esto
 
@@ -2986,7 +2987,7 @@ $$
 \frac{p}{2}(1+x^2)^{(p-2)/2}g(x)^2 & \leq \frac{p}{2}(1+x^2)^{(p-2)/2}L_{\lambda}(1+x^2)\\ 
 & = \frac{pL_{\lambda}}{2}(1+x^2)^{p/2}.
 \end{aligned}
-$$ {#eq-6.123}
+$$ {#eq-6.116}
 
 El producto $xg(x)$ se puede acotar mediante el @lem-young, de esta forma
 
@@ -3014,9 +3015,9 @@ $$
 & \leq \frac{p(p-2)}{2}(1+x^2)^{(p-4)/2}\frac{(1+L_{\lambda})^2}{4}(1+x^2)^2\\ 
 & = \frac{p(p-2)(1+L_{\lambda}^2)}{8}(1+x^2)^{p/2}.
 \end{aligned}
-$$ {#eq-6.124}
+$$ {#eq-6.117}
 
-Finalmente, para el quinto término de la @eq-6.121. Recordemos la cota derivada en la @eq-6.110, donde demostramos que la diferencia de saltos está cotada por $K(1+|x|^p)$. Dado que $(1+|x|^p)\leq 2^{(p-2)/2}(1+x^2)^{p/2}$, podemos acotar este término directamente como 
+Finalmente, para el quinto término de la @eq-6.114. Recordemos la cota derivada en la @eq-6.103, donde demostramos que la diferencia de saltos está cotada por $K(1+|x|^p)$. Dado que $(1+|x|^p)\leq 2^{(p-2)/2}(1+x^2)^{p/2}$, podemos acotar este término directamente como 
 
 $$
 \begin{aligned}
@@ -3024,9 +3025,9 @@ $$
 & \leq \lambda K(1+|x|^p)\\
 & \leq \lambda K 2^{(p-2)/2}(1+x^2)^{p/2}.
 \end{aligned}
-$$ {#eq-6.125}
+$$ {#eq-6.118}
 
-Sustituyendo la @eq-6.122, @eq-6.123, @eq-6.124 y @eq-6.125 en la @eq-6.121
+Sustituyendo la @eq-6.115, @eq-6.116, @eq-6.117 y @eq-6.118 en la @eq-6.114
 
 $$
 \begin{aligned}
@@ -3037,7 +3038,7 @@ $$
  & \quad + \mathbb{E}\Bigg[\int_0^{t\wedge\tau_N}\frac{p(p-2)(1+L_{\lambda}^2)}{8}(1+X(s-)^2)^{p/2}ds\Bigg]\\ 
  & \quad + \mathbb{E}\Bigg[\int_0^{t\wedge\tau_N}(\lambda K 2^{(p-2)/2})(1+X(s-)^2)^{p/2}ds\Bigg].
 \end{aligned}
-$$ {#eq-6.126}
+$$ {#eq-6.119}
 
 Definimos la constante
 
@@ -3045,17 +3046,17 @@ $$
 \overline{K}:= L_{\lambda}p + \frac{L_{\lambda}p}{2} + \frac{p(p-2)(1+L_{\lambda}^2)}{8} + (2^{(p-2)/2}\lambda K),  
 $$
 
-la cual es independiente de $N$ y $t$. De esta forma, la @eq-6.126 queda
+la cual es independiente de $N$ y $t$. De esta forma, la @eq-6.119 queda
 
 $$
 \mathbb{E} [1+X(t\wedge\tau_N)^{2}]^{p/2}\leq \mathbb{E}[1+X_0^2]^{p/2} + \overline{K}\mathbb{E}\Bigg[\int_{0}^{t\wedge\tau_N}(1+X(s-)^2)^{p/2}ds\Bigg]. 
 $$
 
-Dado que la solución $X(t)$ es un proceso càdlàg, su conjunto de puntos de discontinuidad es a lo más numerable y, por tanto,  tiene medida de Lebesgue cero. Esto implica que $X(s-)=X(s)$ para casi todo $s\in[0,t]$ , casi seguramente. En términos de la medida de Lebesgue $ds$ podemos reescribir la @eq-6.126 como
+Dado que la solución $X(t)$ es un proceso càdlàg, su conjunto de puntos de discontinuidad es a lo más numerable y, por tanto,  tiene medida de Lebesgue cero. Esto implica que $X(s-)=X(s)$ para casi todo $s\in[0,t]$ , casi seguramente. En términos de la medida de Lebesgue $ds$ podemos reescribir la @eq-6.119 como
 
 $$
 \mathbb{E} [1+X(t\wedge\tau_N)^{2}]^{p/2}\leq \mathbb{E} \Big[(1+X_0^2)^{p/2}\Big] + \overline{K}\mathbb{E}\Bigg[\int_{0}^{t\wedge\tau_N}(1+X(s)^2)^{p/2}ds\Bigg]. 
-$$ {#eq-6.127}
+$$ {#eq-6.120}
 
 Para poder aplicar el @thm-gronwall, necesitamos cambiar el límite superior de integración de $t\wedge\tau_N$ a $t$. Haremos uso de la función indicadora definida por
 
@@ -3067,14 +3068,14 @@ $$
 \end{cases}
 $$
 
-Con esto, podemos reescribir la integral de la @eq-6.127 y aplicamos el @thm-fubinotonelli, dado que el integrando es no negativo, para intercambiar el orden de la integral y la esperanza, obteniendo
+Con esto, podemos reescribir la integral de la @eq-6.120 y aplicamos el @thm-fubinotonelli, dado que el integrando es no negativo, para intercambiar el orden de la integral y la esperanza, obteniendo
 
 $$
 \begin{aligned}
 \mathbb{E}\Bigg[\int_{0}^{t\wedge\tau_N}(1+X(s)^2)^{p/2}ds\Bigg] & = \mathbb{E}\Bigg[\int_0^t (1+X(s)^2)^{p/2}1_{s\leq\tau_N}ds\Bigg]\\ 
 & = \int_0^t \mathbb{E}\Big[(1+X(s)^2)^{p/2}1_{s\leq\tau_N}\Big]ds. 
 \end{aligned}
-$$ {#eq-6.128}
+$$ {#eq-6.121}
 
 Dentro de la esperanza, estamos evaluando la función en el evento $\{s\leq\tau_N\}$. Por la definición del tiempo de paro, en este evento se cumple que $s\wedge \tau_N = s$, por lo que $X(s)=X(s\wedge\tau_N)$. Además, como la función indicadora satisface $1_{s\leq\tau_N}\leq 1$, podemos eliminarla para obtener una cota superior
 
@@ -3083,16 +3084,16 @@ $$
 \mathbb{E}\Bigg[\int_{0}^{t\wedge\tau_N}(1+X(s)^2)^{p/2}ds\Bigg] & =  \int_0^t \mathbb{E}[(1+X(s\wedge\tau_N)^2)^{p/2}1_{s\leq\tau_N}]ds\\ 
 & \leq  \int_0^t \mathbb{E}\Big[\Big(1+X(s\wedge\tau_N)^2\Big)^{p/2}\Big]ds.
 \end{aligned}
-$$ {#eq-6.129}
+$$ {#eq-6.122}
 
-Sustituyendo la @eq-6.129 en la @eq-6.127 obtenemos
+Sustituyendo la @eq-6.122 en la @eq-6.120 obtenemos
 
 $$
 \begin{aligned}
 \mathbb{E} [1+X(t\wedge\tau_N)^{2}]^{p/2} & \leq \mathbb{E}\Big[(1+X_0^2)^{p/2}\Big] + \overline{K}\mathbb{E}\Bigg[\int_{0}^{t\wedge\tau_N}(1+X(s)^2)^{p/2}ds\Bigg]\\ 
 & \leq \mathbb{E}\Big[(1+X_0^2)^{p/2}\Big] + \overline{K}\int_0^t \mathbb{E}\Big[\Big(1+X(s\wedge\tau_N)^2\Big)^{p/2}\Big]ds.
 \end{aligned}
-$$ {#eq-6.130}
+$$ {#eq-6.123}
 
 Para acotar el término inicial, aplicamos la desigualdad $(a+b)^r\leq 2^{r-1}(a^r+b^r)$, con $r=p/2>2$
 
@@ -3106,7 +3107,7 @@ $$
   \mathbb{E}[(1+X_0^2)^{p/2}]\leq \mathbb{E}[2^{(p-2)/2}(1+X_0^p)]=2^{(p-2)/2}(1+\mathbb{E}[X_0^p])
 $$
 
-Usando la hipótesis de momentos finitos de la condición inicial $\mathbb{E}[X_0^p]<\infty$, definimos la constante $a:=2^{(p-2)/2}(1+\mathbb{E}[X_0^p])\geq 0$. Sustituyendo esto en la @eq-6.130 se obtiene
+Usando la hipótesis de momentos finitos de la condición inicial $\mathbb{E}[X_0^p]<\infty$, definimos la constante $a:=2^{(p-2)/2}(1+\mathbb{E}[X_0^p])\geq 0$. Sustituyendo esto en la @eq-6.123 se obtiene
 
 $$
 \mathbb{E} [1+X(t\wedge\tau_N)^{2}]^{p/2} \leq a + K\int_0^t \mathbb{E}[1+X(s\wedge\tau_N)^2]^{p/2}ds.
@@ -3122,27 +3123,27 @@ Al escribir explícitamente $u(t)$
 
 $$
 \mathbb{E}[1+X(t\wedge\tau_N)]^{p/2}\leq 2^{(p-2)/2}(1+\mathbb{E}[X_0^p])e^{KT}. 
-$$ {#eq-6.131}
+$$ {#eq-6.124}
 
 Recordemos que $\tau_N \rightarrow T$ casi seguramente cuando $N\rightarrow\infty$. Al ser $X(t)$ un proceso càdlàg, entonces por la continuidad por la derecha de sus trayectorias, se cumple $X(t\wedge\tau_N)\rightarrow X(t)$ casi seguramente cuando $N\rightarrow\infty$. Por la continuidad de la función $x\mapsto(1+x^2)^{p/2}$ podemos afirmar que
 
 $$
 \lim_{N\rightarrow\infty}(1+X(t\wedge\tau_N)^2)^{p/2}=(1+X(t)^2)^{p/2},\quad \text{c.s.}
-$$ {#eq-6.132}
+$$ {#eq-6.125}
 
 Como dicho límite existe, entonces el límite inferior coincide, es decir
 
 $$
 \liminf_{N \to \infty} \left( 1 + X(t \wedge \tau_N)^2 \right)^{p/2} = \lim_{N\rightarrow\infty}(1+X(t\wedge\tau_N)^2)^{p/2}
-$$ {#eq-6.133}
+$$ {#eq-6.126}
 
 Consideremos la sucesión de variables aleatorias $Y_N:=(1+X(t\wedge\tau_N)^2)^{p/2}$, la cual es una sucesión de términos no negativos. Lo que nos permite usar el @lem-fatou, obteniendo
 
 $$
 \mathbb{E}\left[\liminf_{N\rightarrow\infty}(1+X(t\wedge\tau_N)^2)^{p/2}\right]\leq \liminf_{N\rightarrow\infty}\mathbb{E}[1+X(t\wedge\tau_N)^2]^{p/2}
-$$ {#eq-6.134}
+$$ {#eq-6.127}
 
-Por tanto, de la @eq-6.131, @eq-6.132, @eq-6.133 y @eq-6.134 se tiene
+Por tanto, de la @eq-6.124, @eq-6.125, @eq-6.126 y @eq-6.127 se tiene
 
 $$
 \begin{aligned}
@@ -3152,13 +3153,13 @@ $$
 & \leq \liminf_{N\rightarrow\infty}2^{(p-2)/2}(1+\mathbb{E}[X_0^p])e^{KT}\\ 
 & = 2^{(p-2)/2}(1+\mathbb{E}[X_0^p])e^{KT}.
 \end{aligned}
-$$ {#eq-6.135}
+$$ {#eq-6.128}
 
-Definimos la siguiente constante $\widehat{C}:=2^{(p-2)/2}e^{KT}$, la cual es independiente de $N$ y $t$. Notemos que para $x\in\mathbb{R}$ y $p\geq 4$ se cumple $|x|^p\leq (1+x^2)^{p/2}$, por tanto de la @eq-6.135 se obtiene la cota final para el momento $p$-ésimo de la solución $X(t)$
+Definimos la siguiente constante $\widehat{C}:=2^{(p-2)/2}e^{KT}$, la cual es independiente de $N$ y $t$. Notemos que para $x\in\mathbb{R}$ y $p\geq 4$ se cumple $|x|^p\leq (1+x^2)^{p/2}$, por tanto de la @eq-6.128 se obtiene la cota final para el momento $p$-ésimo de la solución $X(t)$
 
 $$
 \mathbb{E}[|X(t)|^p]\leq \mathbb{E}[(1+X(t)^2)^{p/2}]\leq \widehat{C}(1+\mathbb{E}[X_0^p]).
-$$ {#eq-6.136}
+$$ {#eq-6.129}
 
 Haremos uso de las mismas técnicas para encontrar una cota para el término
 
@@ -3166,13 +3167,13 @@ $$
 \mathbb{E}\Bigg[\sup_{0\leq t\leq T}|X(t)|^p\Bigg]. 
 $$
 
-Considerando la función $u(x)=x^2$. A dicha función aplicaremos el @thm-formulaito para $u\in C^2(\mathbb{R})$ dada en la @eq-6.104. Nuevamente para facilitar la notación, haremos uso de $x=X(s-)$. Es claro que la primera y  segunda derivada de la función $u$ están dadas por
+Considerando la función $u(x)=x^2$. A dicha función aplicaremos el @thm-formulaito para $u\in C^2(\mathbb{R})$ dada en la @eq-6.97. Nuevamente para facilitar la notación, haremos uso de $x=X(s-)$. Es claro que la primera y  segunda derivada de la función $u$ están dadas por
 
 $$
 u'(x)=2x,\quad  u''(x)=2, 
 $$
 
-respectivamente. Procedemos a calcular los términos de cada integrando de la @eq-6.104. Para el operador de la parte de difusión se tiene
+respectivamente. Procedemos a calcular los términos de cada integrando de la @eq-6.97. Para el operador de la parte de difusión se tiene
 
 $$
 \begin{aligned}
@@ -3197,7 +3198,7 @@ u(x+h(x))-u(x) & = (x+h(x))^2-x^2\\
 \end{aligned}
 $$
 
-Sustituyendo todo lo anterior en la @eq-6.104 se tiene
+Sustituyendo todo lo anterior en la @eq-6.97 se tiene
 
 $$
 \begin{aligned}
@@ -3206,7 +3207,7 @@ u(X(t)) & = X(t)^2 \\
 & \qquad\quad + \int_0^t  2X(s-)g(X(s-))dW(s)\\ 
 & \qquad\quad + \int_0^t (2X(s-)h(X(s-))+h(X(s-))^2)dN(s). 
 \end{aligned}
-$$ {#eq-6.137}
+$$ {#eq-6.130}
 
 Recordemos que el proceso de Poisson compensado está definido por $N(t)=\widetilde{N}(t)+\lambda t$. Entonces, la integral con respecto a dicho proceso queda de la forma
 
@@ -3219,7 +3220,7 @@ $$
 \end{aligned}
 $$
 
-Sustituyendo esto en la @eq-6.137 tenemos
+Sustituyendo esto en la @eq-6.130 tenemos
 
 $$
 \begin{aligned}
@@ -3240,9 +3241,9 @@ X(t)^2 & = X_0^2 + \int_0^t \Big(2X(s-)f(X(s-))+g(X(s-))^2\\
 & \qquad\quad + 2\int_0^t X(s-)h(X(s-))d\widetilde{N}(s)\\ 
 & \qquad\quad + \int_0^t h(X(s-))^2d\widetilde{N}(s). 
 \end{aligned}
-$$ {#eq-6.138}
+$$ {#eq-6.131}
 
-Considerando la función $f_\lambda$ definida en @eq-6.03 podemos reescribir la integral determinista de la @eq-6.138 como
+Considerando la función $f_\lambda$ definida en @eq-6.03 podemos reescribir la integral determinista de la @eq-6.131 como
 
 $$
 \begin{aligned}
@@ -3261,7 +3262,7 @@ $$
 \end{aligned}
 $$
 
-Entonces la @eq-6.138 se reduce a
+Entonces la @eq-6.131 se reduce a
 
 $$
 \begin{aligned}
@@ -3270,11 +3271,11 @@ X(t)^2 & \leq X_0^2 +(3+\lambda)L_{\lambda}\int_0^t(1+X(s-)^2)ds\\
 & \qquad\quad + 2\int_0^t X(s-)h(X(s-))d\widetilde{N}(s)\\ 
 & \qquad\quad + \int_0^t h(X(s-))^2d\widetilde{N}(s). 
 \end{aligned}
-$$ {#eq-6.139}
+$$ {#eq-6.132}
 
 Notemos que en la integral determinista, es decir, la integral respecto a $ds$, se cumple $X(s)=X(s-)$, para casi todo $s$. Esto se debe a que el conjunto de tiempos de salto del proceso de Poisson tiene medida de Lebesgue cero. Por otro lado, en las integrales estocásticas es necesario usar $X(s-)$, esto para garantizar que el integrando sea predecible y que la integral preserve las propiedades de martingala. 
 
-Partiendo  de la @eq-6.139, tomaremos valor absoluto y aplicando la desigualdad triangular se tiene
+Partiendo  de la @eq-6.132, tomaremos valor absoluto y aplicando la desigualdad triangular se tiene
 
 $$
 \begin{aligned}
@@ -3320,7 +3321,7 @@ $$
 & \qquad\quad + 2^{p/2}\sup_{0\leq\tau\leq t}\Bigg|\int_0^{\tau} X(s-)h(X(s-))d\widetilde{N}(s)\Bigg|^{p/2}\\ 
 & \qquad\quad + \sup_{0\leq\tau\leq t}\Bigg|\int_0^{\tau} h(X(s-))^2d\widetilde{N}(s)\Bigg|^{p/2}\Bigg).
 \end{aligned}
-$$ {#eq-6.140}
+$$ {#eq-6.133}
 
 Para reducir la expresión anterior, definimos la siguiente constante
 
@@ -3334,7 +3335,7 @@ $$
 \Big(\sup_{0\leq\tau\leq t}|X(\tau)|^2\Big)^{p/2} = \sup_{0\leq\tau\leq t}|X(\tau)|^p,
 $$
 
-la @eq-6.140 se reescribe de la forma
+la @eq-6.133 se reescribe de la forma
 
 $$
 \begin{aligned}
@@ -3356,7 +3357,7 @@ $$
 & \quad + \widehat{K}\,\mathbb{E}\left[\sup_{0\leq\tau\leq t}\left|\int_0^{\tau} X(s-)h(X(s-))\,d\widetilde{N}(s)\right|^{p/2}\right] \\ 
 & \quad + \widehat{K}\,\mathbb{E}\left[\sup_{0\leq\tau\leq t}\left|\int_0^{\tau} h(X(s-))^2\,d\widetilde{N}(s)\right|^{p/2}\right].
 \end{aligned}
-$$ {#eq-6.141}
+$$ {#eq-6.134}
 
 Nos enfocamos ahora en acotar el término determinista, es decir, la esperanza de la integral respecto a $ds$. Para ello, aplicamos el @thm-holder para integrales o equivalentemente, el @thm-jensen para la medida de Lebesgue normalizada. Dado que $p\geq 4$, el exponente $q=p/2$ satisface $q\geq 2>1$. Por lo tanto, para cualquier función medible y no negativa $F(s)$, se cumple la desiguldad
 
@@ -3371,9 +3372,9 @@ $$
 \mathbb{E}\left[\left(\int_0^{t} (1+X(s)^2)\,ds\right)^{p/2}\right] & \leq T^{(p/2)-1}\mathbb{E}\left[\int_0^{t} (1+X(s)^2)^{p/2}\,ds\right]\\ 
 & = T^{(p/2)-1}\int_0^{t} \mathbb{E}\left[(1+X(s)^2)^{p/2}\right]ds,
 \end{aligned}
-$$ {#eq-6.142}
+$$ {#eq-6.135}
 
-Sustituyendo esto en la @eq-6.141, obtenemos
+Sustituyendo esto en la @eq-6.134, obtenemos
 
 $$
 \begin{aligned}
@@ -3384,7 +3385,7 @@ $$
 & \quad + \widehat{K}\,\mathbb{E}\left[\sup_{0\leq\tau\leq t}\left|M_{\widetilde{N},1}(\tau)\right|^{p/2}\right] \\ 
 & \quad + \widehat{K}\,\mathbb{E}\left[\sup_{0\leq\tau\leq t}\left|M_{\widetilde{N},2}(\tau)\right|^{p/2}\right], 
 \end{aligned}
-$$ {#eq-6.143}
+$$ {#eq-6.136}
 
 donde
 
@@ -3412,7 +3413,7 @@ $$
 (1+|x|^2)^2\leq 4(1+|x|^4). 
 $$
 
-Dado que se establece por hipótesis que $p\geq 4$, en la @eq-6.136 garantizamos que para momentos de orden $q\leq p$ de la solución exacta están uniformemente acotados. En particular para $q=4$, se cumple 
+Dado que se establece por hipótesis que $p\geq 4$, en la @eq-6.129 garantizamos que para momentos de orden $q\leq p$ de la solución exacta están uniformemente acotados. En particular para $q=4$, se cumple 
 
 $$
 \mathbb{E}\Big[|X(t)|^4\Big]\leq \sup_{0\leq \tau\leq T}\mathbb{E}\Big[|X(\tau)|^4\Big]\leq \widehat{C}(1+\mathbb{E}[X_0^4])\leq \infty. 
@@ -3465,7 +3466,7 @@ Aplicando el @thm-BDG con $q=p/2$, nos indica que existe una constante $C_{p/2,W
 
 $$
 \mathbb{E}\Bigg[\sup_{0\leq\tau\leq t}|M_W(\tau)|^{p/2}\Bigg]\leq C_{p/2,W}\mathbb{E}\Bigg[\Bigg(\int_0^t |X(s)g(X(s))|^2\, ds\Bigg)^{p/4}\Bigg]. 
-$$ {#eq-6.144}
+$$ {#eq-6.137}
 
 Para acotar el lado derecho, haremos uso del @thm-holder para integrales con el exponente $r=p/4\leq 1$
 
@@ -3476,7 +3477,7 @@ $$
 \end{aligned}
 $$
 
-Tomando esperanza y usando el @thm-fubinotonelli, ya que el integrando es no negativo, podemos obtener de la @eq-6.144
+Tomando esperanza y usando el @thm-fubinotonelli, ya que el integrando es no negativo, podemos obtener de la @eq-6.137
 
 $$
 \mathbb{E}\Bigg[\sup_{0\leq\tau\leq t}|M_W(\tau)|^{p/2}\Bigg]\leq C_{p/2,W}T^{p/4 - 1} \int_0^t |X(s-)g(X(s-))|^{p/2}\,ds..
@@ -3492,7 +3493,7 @@ al elevar a la potencia $p/4$, se tiene $|xg(x)|^{p/2}\leq L_{\lambda}^{p/4}(1+|
 
 $$
 \mathbb{E}\left[\sup_{0\leq\tau\leq t} \left|\int_0^{\tau} X(s-)g(X(s-))\,dW(s)\right|^{p/2}\right] \leq K_1 \int_0^t \mathbb{E}\left[(1+X(s)^2)^{p/2}\right]\,ds,
-$$ {#eq-6.145}
+$$ {#eq-6.138}
 
 donde $K_1 = C_{p/2,W}\, T^{p/4 - 1} \, L_\lambda^{p/4}$.
 
@@ -3506,7 +3507,7 @@ Notemos que dicho término difiere de la constante $\lambda>0$ a la variación c
 
 $$
 \mathbb{E}\left[\sup_{0\leq\tau\leq t} \left|\int_0^{\tau} X(s-)h(X(s-))\,d\widetilde{N}(s)\right|^{p/2}\right] \leq K_2 \int_0^t \mathbb{E}\left[(1+X(s)^2)^{p/2}\right]\,ds,
-$$ {#eq-6.146}
+$$ {#eq-6.139}
 
 donde $K_2 = C_{p/2,\widetilde{N},1} \, \lambda^{p/4} \, T^{p/4 - 1} \, L_\lambda^{p/4}$.
 
@@ -3533,10 +3534,10 @@ Usando la cota de la @eq-6.19 se tiene que $|h(x)|^p\leq L_{\lambda}^{p/2}(1+|x|
 
 $$
 \mathbb{E}\left[\sup_{0\leq\tau\leq t} \left|\int_0^{\tau} h(X(s-))^2\,d\widetilde{N}(s)\right|^{p/2}\right] \leq K_3 \int_0^t \mathbb{E}\left[(1+X(s)^2)^{p/2}\right]\,ds,
-$$ {#eq-6.147}
+$$ {#eq-6.140}
 
 
-donde $K_3 = C_{p/2,\widetilde{N},2} \, \lambda^{p/4} \, T^{p/4 - 1} \, L_\lambda^{p/2}$ es una constante positiva. Sustituyendo la @eq-6.145, @eq-6.146 y @eq-6.147 en la @eq-6.143 tenemos 
+donde $K_3 = C_{p/2,\widetilde{N},2} \, \lambda^{p/4} \, T^{p/4 - 1} \, L_\lambda^{p/2}$ es una constante positiva. Sustituyendo la @eq-6.138, @eq-6.139 y @eq-6.140 en la @eq-6.136 tenemos 
 
 $$
 \begin{aligned}
@@ -3549,7 +3550,7 @@ $$
 & \leq  \widehat{K}\,\mathbb{E}\left[|X_0|^p\right] \\  
 & \quad + K_M  \int_0^t \mathbb{E}\left[(1+X(s)^2)^{p/2}\right]\,ds,
 \end{aligned}
-$$ {#eq-6.148}
+$$ {#eq-6.141}
 
 donde $K_M:=4\widehat{K}\max\{K_1,K_2,K_3,\,T^{(p/2)-1}\}$. Usando el @lem-young podemos obtener la siguiente cota para el integrando 
 
@@ -3561,7 +3562,7 @@ $$
 \end{aligned}
 $$
 
-Sustituyendo esta cota en la @eq-6.148, y definiendo la constante $\widetilde{K}:=2^{(p-2)/2}\, K_M$, la expresión se reorganiza de la siguiente manera  
+Sustituyendo esta cota en la @eq-6.141, y definiendo la constante $\widetilde{K}:=2^{(p-2)/2}\, K_M$, la expresión se reorganiza de la siguiente manera  
 
 $$
 \begin{aligned}
@@ -3620,7 +3621,7 @@ Y(t)-\overline{Y}(t) & = Y_n+\theta f_{\lambda}(Y_n^*)\Delta t - (Y_n-f_{\lambda
 & \qquad\quad - g(Y_n^*)(W(t)-W(t_n))\\ 
 & \qquad\qquad - h(Y_n^*)(\widetilde{N}(t)-\widetilde{N}(t_n)). 
 \end{aligned}
-$$ {#eq-6.149}
+$$ {#eq-6.142}
 
 Sea $s=t-t_n$, entonces, como $t\in[n\Delta t,(n+1)\Delta t]$, se tiene que $s\in[0,\Delta t]$. Por lo que
 
@@ -3634,7 +3635,7 @@ $$
 -\Delta t\leq \theta\Delta t-(t-t_n)\leq \Delta t. 
 $$
 
-Con esto, la @eq-6.149 queda acotada mediante
+Con esto, la @eq-6.142 queda acotada mediante
 
 $$
 \begin{aligned}
@@ -3655,7 +3656,7 @@ $$
 & \qquad\qquad\quad +|g(Y_n^*)(W(t)-W(t_n))|^2\\ 
 & \qquad\qquad\quad +|h(Y_n^*)(\widetilde{N}(t)-\widetilde{N}(t_n))|^2\Bigg). 
 \end{aligned}
-$$ {#eq-6.150}
+$$ {#eq-6.143}
 
 Acotemos los términos de deriva, diusión y salto. Para el coeficiente de deriva, $f_{\lambda }$, usaremos la $\textbf{(H5)}$ dada en la @eq-6.13 de la siguiente forma
 
@@ -3666,9 +3667,9 @@ $$
 & \leq 2D(1+|Y_n^*|^q)|Y_n^*|^2+2|f_{\lambda}(0)|^2\\
 & = 2D|Y_n^*|^2+2D|Y_n^*|^{q+2}+2|f_{\lambda}(0)|^2.
 \end{aligned}
-$$ {#eq-6.151}
+$$ {#eq-6.144}
 
-Notemos que $|Y_n^*|^2>0$, por lo que $|Y_n^*|^2\leq 1+|Y_n^*|^{q+2}$, sustituyendo esto en la @eq-6.151
+Notemos que $|Y_n^*|^2>0$, por lo que $|Y_n^*|^2\leq 1+|Y_n^*|^{q+2}$, sustituyendo esto en la @eq-6.144
 
 $$
 \begin{aligned}
@@ -3677,21 +3678,21 @@ $$
 & = 2D + 4D|Y_n^*|^{q+2}+2|f_{\lambda}(0)|^2\\ 
 & = D_1(1+|Y_n^*|^{q+2}),
 \end{aligned}
-$$ {#eq-6.152}
+$$ {#eq-6.145}
 
 donde $D_1:=\max\{2D+2|f_{\lambda}(0)|^2, 4D\}$. Para los términos de difusión y salto haremos uso de la cota dada en la @eq-6.19, con esto tenemos
 
 $$
 |g(Y_n^*)|^2\leq L_{\lambda}(1+|Y_n^*|^2),
-$$ {#eq-6.153}
+$$ {#eq-6.146}
 
 De forma similar se obtiene
 
 $$
 |h(Y_n^*)|^2\leq L_{\lambda}(1+|Y_n^*|^2).
-$$ {#eq-6.154}
+$$ {#eq-6.147}
 
-Sustituyendo la @eq-6.152, @eq-6.153 y @eq-6.154 en la @eq-6.150 tenemos
+Sustituyendo la @eq-6.145, @eq-6.146 y @eq-6.147 en la @eq-6.143 tenemos
 
 $$
 \begin{aligned}
@@ -3700,7 +3701,7 @@ $$
 & \qquad\quad + L_{\lambda}(1+|Y_n^*|^2)|W(t)-W(t_n)|^2\\ 
 & \qquad\quad + L_{\lambda}(1+|Y_n^*|^2)|\widetilde{N}(t)-\widetilde{N}(t_n)|^2\Bigg). 
 \end{aligned} 
-$$ {#eq-6.155}
+$$ {#eq-6.148}
 
 Definimos a las siguientes constantes y notación
 
@@ -3713,7 +3714,7 @@ u & := q+2,\\
 \end{aligned}
 $$
 
-Con estas manipulaciones es posible acotar de manera uniforme la @eq-6.155 obteniendo
+Con estas manipulaciones es posible acotar de manera uniforme la @eq-6.148 obteniendo
 
 $$
 \begin{aligned}
@@ -3722,7 +3723,7 @@ $$
 & \qquad\qquad\quad +(1+|Y_n^*|^u)|\Delta W_n(t)|^2\\ 
 & \qquad\qquad\quad +(1+|Y_n^*|^u)|\Delta \widetilde{N}_n(t)|^2\Bigg). 
 \end{aligned} 
-$$ {#eq-6.156}
+$$ {#eq-6.149}
 
 Al tomar valor esperado y aplicar la linealidad para descomponer en tres términos independientes a la desigualdad anterior, obtenemos
 
@@ -3744,7 +3745,7 @@ $$
 & \qquad\qquad\quad +\mathbb{E}\big[(1+|Y_n^*|^u)|\big]\mathbb{E}\big[\Delta W_n(t)|^2\big]\\ 
 & \qquad\qquad\quad +\mathbb{E}\big[(1+|Y_n^*|^u)|\big]\mathbb{E}\big[\Delta \widetilde{N}_n(t)|^2\big]\Bigg). 
 \end{aligned} 
-$$ {#eq-6.157}
+$$ {#eq-6.150}
 
 Para los términos $\mathbb{E}\big[(1+|Y_n^*|^u)|\big]$ podemos aplicar el @lem-6.2 para acotar el momento de orden $u$ de $Y_n^*$ pues 
 
@@ -3775,16 +3776,16 @@ $$
 \end{aligned}
 $$
 
-Sustituyendo esto en la @eq-6.157, tenemos 
+Sustituyendo esto en la @eq-6.150, tenemos 
 
 $$
 \begin{aligned}
 \mathbb{E}\big[|Y(t) - \overline{Y}(t)|^2\big] & \leq C_0\Big((1+A)\Delta t+(1+A)\Delta t+(1+A)\lambda\Delta t\Big)\\ 
 & \leq C_0(1+A)(2+\lambda)\Delta t.
 \end{aligned} 
-$$ {#eq-6.158}
+$$ {#eq-6.151}
 
-Tomando supremo sobre $t\in[0,T]$. Dado que la @eq-6.158 es uniforme en $t$, es decir, no depende de ningún subintervalo $[t_n,t_{n+1}]$ ni de $s\in[0,\Delta t]$, entonces el supremo preserva la desigualdad 
+Tomando supremo sobre $t\in[0,T]$. Dado que la @eq-6.151 es uniforme en $t$, es decir, no depende de ningún subintervalo $[t_n,t_{n+1}]$ ni de $s\in[0,\Delta t]$, entonces el supremo preserva la desigualdad 
 
 $$
 \sup_{0\leq t\leq T}\mathbb{E}\big[|Y(t) - \overline{Y}(t)|^2\big] \leq C_0(1+A)(2+\lambda)\Delta t.
@@ -3794,9 +3795,9 @@ Basta definir la constante $E_2:=C_0(1+A)(2+\lambda)$ para afirmar el primer inc
 
 $$
 \sup_{0\leq t\leq T}\mathbb{E}\big[|Y(t) - \overline{Y}(t)|^2\big] \leq E_2\Delta t.
-$$ {#eq-6.159}
+$$ {#eq-6.152}
 
-Dado que $r\geq 2$, entonces la desigualdad dada por la @eq-6.156 se conserva al elevar a la potencia $r/2\geq 1$ 
+Dado que $r\geq 2$, entonces la desigualdad dada por la @eq-6.149 se conserva al elevar a la potencia $r/2\geq 1$ 
 
 $$
 \begin{aligned}
@@ -3817,7 +3818,7 @@ $$
 & \qquad\quad\qquad\qquad\quad +(1+|Y_n^*|^u)^{r/2}|\Delta \widetilde{N}_n(t)|^r\Bigg)\\
 & :=C_0^{r/2}\cdot 3^{r/2-1}(T_1(t)+T_2(t)+T_3(t)),  
 \end{aligned}
-$$ {#eq-6.160}
+$$ {#eq-6.153}
 
 donde 
 
@@ -3885,7 +3886,7 @@ $$
 \end{aligned}
 $$
 
-Al tomar valor esperado a la @eq-6.160 y aplicar las cotas anteriores tenemos 
+Al tomar valor esperado a la @eq-6.153 y aplicar las cotas anteriores tenemos 
 
 $$
 \begin{aligned}
@@ -3909,9 +3910,9 @@ Podemos notar que no depende del subintervalo $[t_n,t_{n+1}]$ ni de $s\in[0,\Del
 
 $$
 \sup_{0\leq t\leq T} \mathbb{E}\big[|Y(t)- \overline{Y}(t)|^r\big]\leq E_r\Delta t.
-$$ {#eq-6.161}
+$$ {#eq-6.154}
 
-Para finalizar la prueba, partimos de la @eq-6.156, la cuál recordemos que es válida para todo $t\in_[t_n,t_{n+1}]$ con $s=t-t_n\in[0,\Delta t]$. Multiplicamos ambos lado de dicha desigualdad por el factor $(1+|\overline{Y}(t)|^q+|Y(t)|^q)$ y usando que $|Y_n(t)|=|Y_n^*|$ para todo $t\in[t_n,t_{n+1}]$, obtenemos la siguiente descomposición
+Para finalizar la prueba, partimos de la @eq-6.149, la cuál recordemos que es válida para todo $t\in_[t_n,t_{n+1}]$ con $s=t-t_n\in[0,\Delta t]$. Multiplicamos ambos lado de dicha desigualdad por el factor $(1+|\overline{Y}(t)|^q+|Y(t)|^q)$ y usando que $|Y_n(t)|=|Y_n^*|$ para todo $t\in[t_n,t_{n+1}]$, obtenemos la siguiente descomposición
 
 $$
 \begin{aligned}
@@ -3921,7 +3922,7 @@ $$
 & \qquad + C_0(1+|\overline{Y}(t)|^q+|Y_n^*|^q)(1+|Y_n^*|^u)|\Delta\widetilde{N}_n(t)|^2\\
 & = P_1(t)+P_2(t)+P_3(t),
 \end{aligned}
-$${#eq-6.162}
+$${#eq-6.155}
 
 donde 
 
@@ -3939,7 +3940,7 @@ Notemos para el térmmino $P_1(t)$ ambos factores del producto  tienen segundo m
 
 $$
 \mathbb{E}[P_1(t)] \leq C_0\Delta t^2\left(\mathbb{E}\big[(1+|\overline{Y}(t)|^q+|Y_n^*|^q)^2\big]\right)^{1/2}\Big(\mathbb{E}\big[(1+|Y_n^*|^u)^2\big]\Big)^{1/2}.
-$${#eq-6.163}
+$${#eq-6.156}
 
 Para el primer factor, usamos el @lem-desgsumas y la linealidad del valor esperado, de esta forma tenemos 
 
@@ -3965,7 +3966,7 @@ $$
 \left(\mathbb{E}\big[(1+|\overline{Y}(t)|^q+|Y_n^*|^q)^2\big]\right)^{1/2} \leq 3\Big(1+A_1+A\Big)^{1/2}
 $$
 
-Sustituyendo en @eq-6.163
+Sustituyendo en @eq-6.156
 
 $$
 \mathbb{E}[P_1(t)] \leq C_0\Delta t^2\left(1+A_1+A_2\right)^{1/2}\Big(\mathbb{E}\big[(1+|Y_n^*|^u)^2\big]\Big)^{1/2}
@@ -3988,9 +3989,9 @@ $$
 \mathbb{E} & [C_0(1+|\overline{Y}(t)|^q+|Y_n^*|^q)(1+|Y_n^*|^u)\Delta t^2]\\
 & \leq C_0\left(1+A_1+A_2\right)^{1/2}(2+2A)^{1/2}\Delta t
 \end{aligned}
-$$ {#eq-auxiliar009}
+$$ {#eq-6.157}
 
-Para $P_2(t)$ el factor $\big(1+|\overline{Y}(t)|^q\big)$ depende de $\Delta W_n(t)$ a través de $\overline{Y}(t)$, lo que nos impide factorizar la esperanza de forma directa. Para resolver esto, usaremos expandimos $|\overline{Y}(t)|^q$ usando la representación dada en el @lem-6.3 en la @eq-6.93, usando el @lem-desgsumas obtenemos
+Para $P_2(t)$ el factor $\big(1+|\overline{Y}(t)|^q\big)$ depende de $\Delta W_n(t)$ a través de $\overline{Y}(t)$, lo que nos impide factorizar la esperanza de forma directa. Para resolver esto, usaremos expandimos $|\overline{Y}(t)|^q$ usando la representación dada en el @lem-6.3 en la @eq-6.86, usando el @lem-desgsumas obtenemos
 
 $$
 \begin{aligned}
@@ -4200,7 +4201,7 @@ $$
 & \leq C_0'K_{2a}A\Delta t+ C_0'K_{2b}c_{q+2}A\Delta t+C_0'C_{q,\lambda}A\Delta t\\ 
 & =(C_0'K_{2a}A+C_0'K_{2b}c_{q+2}A+C_0'C_{q,\lambda}A)\Delta t
 \end{aligned}
-$$ {#eq-auxiliar010}
+$$ {#eq-6.158}
 
 Por último para $P_3(t) = C_0(1+|\overline{Y}(t)|^q+|Y_n^*|^q)(1+|Y_n^*|^u)|\Delta\widetilde{N}_n|$, análogamente se realiza el mismo procedimiento que se hizo con $P_2(t)$. Primero se expande el término $\overline{Y}(t)$, realizando el producto de los factores correspondientes obtenemos nuevamente tres sub-terminos de tal forma que 
 
@@ -4257,9 +4258,9 @@ $$
 & \leq K_{3a}A\Delta t+ K_{3b}\lambda \Delta t+C_{q+2,\lambda}\Delta t\\ 
 & =(K_{3a}A+ K_{3b}\lambda +C_{q+2,\lambda})\Delta t
 \end{aligned}
-$$ {#eq-auxiliar011}
+$$ {#eq-6.159}
 
-Tomando valor esperado a la @eq-6.162 y juntando todas las cotas establecidas por la @eq-auxiliar009, la @eq-auxiliar010 y @eq-auxiliar011 obtenemos 
+Tomando valor esperado a la @eq-6.155 y juntando todas las cotas establecidas por la @eq-6.157, la @eq-6.158 y @eq-6.159 obtenemos 
 
 $$
 \begin{aligned}
@@ -4276,9 +4277,9 @@ donde $E_q^*$ es la constante que absorbe las obtenidas en el acotamiento del va
 
 $$
 \sup_{0\leq t\leq T} \mathbb{E}\big[(1+|\overline{Y}(t)|^q +|Y(t)|^q)|\overline{Y}(t)-Y(t)|^2\big]\leq E_q^*\Delta t.
-$$ {#eq-auxiliar012}
+$$ {#eq-6.160}
 
-Por la @eq-6.159, la @eq-6.161 y la @eq-auxiliar012 podemos dar por concluido el lema.
+Por la @eq-6.152, la @eq-6.154 y la @eq-6.160 podemos dar por concluido el lema.
 
 :::
 
@@ -4340,7 +4341,7 @@ $$
 & = DTE_q^*\Delta t\\
 & = C\Delta t,
 \end{aligned} 
-$$ {#eq-auxiliar013}
+$$ {#eq-6.161}
 
 donde $C:=DE_q^*T$, la cual depende únicamente de $D$, $E_q^*$ y $T$, pero es independiente de $\Delta t$ y $N_T$. 
 
@@ -4371,7 +4372,7 @@ $$
 & = L_gE_2T\Delta t\\ 
 & \leq C\Delta t. 
 \end{aligned}
-$$ {#eq-auxiliar014}
+$$ {#eq-6.162}
 
 Ahora $C:=\max\{DE_q^*T ,L_gE_2T\}$, notemos que $C$ se mantiene como una constante independiente de $\Delta t$ y $N_T$.
 
@@ -4381,9 +4382,9 @@ $$
 \begin{aligned}
 \mathbb{E}\Bigg[\int_0^T |h(\overline{Y}(u-))-h(Y(u-))|^2du\Bigg] & \leq C\Delta t. 
 \end{aligned}
-$$ {#eq-auxiliar015}
+$$ {#eq-6.163}
 
-Por lo tanto, por la @eq-auxiliar013, la @eq-auxiliar014 y la @eq-auxiliar015 damos por concluido el corolario. 
+Por lo tanto, por la @eq-6.161, la @eq-6.162 y la @eq-6.163 damos por concluido el corolario. 
 
 :::
 
@@ -4423,7 +4424,7 @@ $$
 X(t) & = X_0+\int_0^t f_{\lambda}(X(s-))ds+\int_0^t g(X(s-))dW(s)\\ 
 & \qquad\quad  + \int_0^t h(X(s-))d\widetilde{N}(s). 
 \end{aligned}
-$$ {#eq-6.165}
+$$ {#eq-6.164}
 
 Mientras que la aproximación continua $\overline{Y}(t)$ está definida en la @eq-6.08. Restando ambas expresiones integrales, obtenemos la representación integral del error
 
@@ -4441,7 +4442,7 @@ $$
   dE(t) & = [f_{\lambda}(Y(t-))-f_{\lambda}(X(t-))]dt + [g(Y(t-))-g(X(t-))]dW(t)\\ 
   & \qquad\qquad + [h(Y(t-))-h(X(t-))]d\widetilde{N}(t). 
 \end{aligned}
-$$ {#eq-6.166}
+$$ {#eq-6.165}
 
 Dado que $E(t)$ es una semimartingala càdlag en $\mathbb{R}$, haremos uso del @thm-formulaito para procesos con saltos. Para una función $V\in C^2(\mathbb{R})$, esta fórmula descompone el diferencial $dV(E(t))$ en tres sumandos: la dinámica continua (deriva y difusión), la corrección de Itô debida a la variación cuadrática continua, y el efecto de los saltos discontinuos. Formalmente, se escribe como
 
@@ -4451,9 +4452,9 @@ $$
   & \quad + \underbrace{\Big[V(E(t-)+\Delta E(t))-V(E(t-))}_{\text{salto}}\\ 
   & \qquad\qquad\qquad\quad\underbrace{-V'(E(t-))\Delta E(t)\Big]dN(t)}_{\text{salto}}
 \end{aligned}
-$$ {#eq-6.167}
+$$ {#eq-6.166}
 
-En nuestro caso, para aplicar la fórmula de Itô usaremos la función $V(E)=E^2$, la cuál pertenece a $C^2(\mathbb{R})$ con primera y segunda derivada dadas por $V'(E)=2E$ y $V''(E)=2$ respectivamente. Por lo que, al sustituir dichas derivadas en el término de salto en la @eq-6.167 la expresión se simplifica de la siguiente forma
+En nuestro caso, para aplicar la fórmula de Itô usaremos la función $V(E)=E^2$, la cuál pertenece a $C^2(\mathbb{R})$ con primera y segunda derivada dadas por $V'(E)=2E$ y $V''(E)=2$ respectivamente. Por lo que, al sustituir dichas derivadas en el término de salto en la @eq-6.166 la expresión se simplifica de la siguiente forma
 
 $$
 \begin{aligned}
@@ -4463,13 +4464,13 @@ $$
 \end{aligned}
 $$
 
-Sustituyendo las derivadas de la función $V(E)$, la @eq-6.167 se simplifica de la siguiente manera con $V(E(t))=E(t)^2$
+Sustituyendo las derivadas de la función $V(E)$, la @eq-6.166 se simplifica de la siguiente manera con $V(E(t))=E(t)^2$
 
 $$
 d(E(t)^2)=2E(t-)dE(t)+(dE(t))^2+(\Delta E(t))^2dN(t). 
-$$ {#eq-6.168}
+$$ {#eq-6.167}
 
-De la @eq-6.166 definimos la siguiente notación
+De la @eq-6.165 definimos la siguiente notación
 
 - $A(t)=f_{\lambda}(Y(t-))-f_{\lambda}(X(t-))$,
 
@@ -4485,7 +4486,7 @@ $$
 & \qquad +2A(t)B(t)dt\cdot dW(t)+2A(t)C(t)dt\cdot d\widetilde{N}(t)\\ 
 & \qquad\quad + 2B(t)C(t)dW(t)\cdot d\widetilde{N}(t). 
 \end{aligned}
-$$ {#eq-6.169}
+$$ {#eq-6.168}
 
 Haciendo uso de la @prp-reglasito podemos afirmar que $(dt)^2=0$, $dt\cdot dW(t)=0$, $dt\cdot d\widetilde{N}(t)=0$, $dW(t)\cdot d\widetilde{N}(t)=0$, mientras que $(dW(t))^2=dt$, por la definición del proceso de Poisson compensado se tiene
 
@@ -4493,7 +4494,7 @@ $$
 (d\widetilde{N}(t))^2=(dN(t))^2-2\lambda dN(t)dt+\lambda^2(dt)^2. 
 $$
 
-Usando propiedades del proceso de Poisson tenemos que $(dN(t))^2=dN(t)$, mientras que por la @prp-reglasito $dN(t)\cdot dt=0$, por tanto $(d\widetilde{N}(t))^2=dN(t)$, la @eq-6.169 queda de la forma
+Usando propiedades del proceso de Poisson tenemos que $(dN(t))^2=dN(t)$, mientras que por la @prp-reglasito $dN(t)\cdot dt=0$, por tanto $(d\widetilde{N}(t))^2=dN(t)$, la @eq-6.168 queda de la forma
 
 $$
 (dE(t))^2 = B^2(t)dt+C^2(t)dN(t), 
@@ -4506,9 +4507,9 @@ $$
 (dE(t))^2 & =(g(Y(t-))-g(X(t-)))^2dt\\ 
 & \qquad\qquad\qquad+(h(Y(t-))-h(X(t-)))^2dN(t). 
 \end{aligned} 
-$$ {#eq-6.170}
+$$ {#eq-6.169}
 
-Falta interpretar el término $\Delta e(t)$ en la @eq-6.168. Este operador se define mediante
+Falta interpretar el término $\Delta e(t)$ en la @eq-6.167. Este operador se define mediante
 
 $$
 \Delta E(t):=E(t)-E(t-),
@@ -4520,14 +4521,14 @@ $$
 \Delta E(t)=\Delta \overline{Y}(t)-\Delta X(t).
 $$
 
-Recordemos que el momento inicial $X_0$ y $Y_0$ es determinista y constante en el tiempo, por lo que $\Delta(X_0)=0$ y $\Delta(Y_0)=0$. Para las integrales de Lebesgue de la solución exacta en su forma integral y la aproximación continua $\overline{Y}(t)$ dadas en @eq-6.165 y @eq-6.08 respectivamente tienen trayectorias continuas casi seguramente, por lo que al aplicar el operador $\Delta$ a dichas integrales tenemos que
+Recordemos que el momento inicial $X_0$ y $Y_0$ es determinista y constante en el tiempo, por lo que $\Delta(X_0)=0$ y $\Delta(Y_0)=0$. Para las integrales de Lebesgue de la solución exacta en su forma integral y la aproximación continua $\overline{Y}(t)$ dadas en @eq-6.164 y @eq-6.08 respectivamente tienen trayectorias continuas casi seguramente, por lo que al aplicar el operador $\Delta$ a dichas integrales tenemos que
 
 $$
 \begin{aligned}
   \Delta \left(\int_0^t f_{\lambda}(X(s-))ds\right) & =0,\\
   \Delta \left(\int_0^t f_{\lambda}(Y(s-))ds\right) & =0.
 \end{aligned} 
-$$ {#eq-6.171}
+$$ {#eq-6.170}
 
 De igual forma, bajo las hipótesis de los coeficientes de Lipschitz, los términos de integrales respecto al movimiento browniano admiten una versión con trayectorias continuas casi seguramente, por lo que no presentan discontinuidades. Con esto
 
@@ -4536,7 +4537,7 @@ $$
   \Delta\left(\int_0^t g(X(s-))dW(s)\right)&=0\\ 
   \Delta\left(\int_0^t g(Y(s-))dW(s)\right)&=0
 \end{aligned}
-$$ {#eq-6.172}
+$$ {#eq-6.171}
 
 La integral estocástica con respecto a un proceso de Poisson es un proceso que permanece constante entre los eventos de salto y solo cambia exactamente cuando $N(t)$ registra un salto. Con esto, el tamaño del salto de la integral en cualquier instante $t$ es el valor de la función, en nuestro caso, $h(x)$ justo antes de que ocurra el evento, multiplicado por la magnitud del salto del proceso de Poisson, es decir
 
@@ -4554,9 +4555,9 @@ $$
   \Delta \left(\int_0^t h(X(s-))d\widetilde{N}(s)\right) & = h(X(t-))\Delta N(t),\\
    \Delta \left(\int_0^t h(Y(s-))d\widetilde{N}(s)\right) & = h(Y(t-))\Delta N(t).
 \end{aligned}  
-$$ {#eq-6.173}
+$$ {#eq-6.172}
 
-Aplicando el operador de salto a la solución exacta en la @eq-6.165 y considerar @eq-6.171, @eq-6.172 y @eq-6.173
+Aplicando el operador de salto a la solución exacta en la @eq-6.164 y considerar @eq-6.170, @eq-6.171 y @eq-6.172
 
 $$
 \begin{aligned}
@@ -4594,9 +4595,9 @@ $$
   (\Delta E(t))^2 & = [h(Y(t-))-h(X(t-))]^2(\Delta N(t))^2\\ 
   & = [h(Y(t-))-h(X(t-))]^2\Delta N(t)
 \end{aligned}
-$$ {#eq-6.174}
+$$ {#eq-6.173}
 
-Sustituyendo @eq-6.166, @eq-6.170 y @eq-6.174 en la @eq-6.168 tenemos
+Sustituyendo @eq-6.165, @eq-6.169 y @eq-6.173 en la @eq-6.167 tenemos
 
 $$
 \begin{aligned}
@@ -4607,7 +4608,7 @@ d(E(t)^2) & = 2E(t-)[f_{\lambda}(Y(t-))-f_{\lambda}(X(t-))]dt\\
   & \qquad + [h(Y(t-))-h(X(t-))]^2dN(t)\\ 
   & \qquad + [h(Y(t-))-h(X(t-))]^2\Delta N(t)dN(t)
 \end{aligned}
-$$ {#eq-6.175}
+$$ {#eq-6.174}
 
 Dado que el proceso de Poisson estándar presenta saltos de magnitud unitaria, se satisface $\Delta N(t)=\{0,1\}$. Bajo nuestro contexto de integración estocástica, el faltor $\Delta N(t)$ actúa como la función indicadora de los tiempos de salto. Puesto que la medida de integración $dN(t)$ está concentrada exclusivamente en dichos instantes, es decir, donde $\Delta N(t)=1$, se cumple
 
@@ -4615,7 +4616,7 @@ $$
 \Delta N(t)dN(t)=dN(t). 
 $$
 
-Sustituyendo esta propiedad en la @eq-6.175 y factorizar los términos en común obtenemos
+Sustituyendo esta propiedad en la @eq-6.174 y factorizar los términos en común obtenemos
 
 $$
 \begin{aligned}
@@ -4673,7 +4674,7 @@ $$
   & \qquad + 2\lambda\int_0^t[h(Y(s-))-h(X(s-))]^2ds\\
   & \qquad +M_1(t)+M_2(t)+M_3(t),
 \end{aligned}
-$$ {#eq-6.176}
+$$ {#eq-6.175}
 
 donde
 
@@ -4685,11 +4686,11 @@ $$
 \end{aligned}
 $$
 
-Para el término de deriva de la @eq-6.176, podemos acotar usando la @eq-6.14, para nuesto caso, tomaremos a $x=\overline{Y}(s-)$, $y=X(s-)$ y $x-y=E(s-)=\overline{Y}(s-)-X(s-)$, con esto
+Para el término de deriva de la @eq-6.175, podemos acotar usando la @eq-6.14, para nuesto caso, tomaremos a $x=\overline{Y}(s-)$, $y=X(s-)$ y $x-y=E(s-)=\overline{Y}(s-)-X(s-)$, con esto
 
 $$
 E(s-)[f_{\lambda}(\overline{Y}(s-))-f_{\lambda}(X(s-))]\leq K_{\lambda}|E(s-)|^2.
-$$ {#eq-6.177}
+$$ {#eq-6.176}
 
 De manera similar, para los términos de difusión y salto correspondientes a las funciones $g$ y $h$ respectivamente podemos acotarlas usando las hipótesis dadas en la @eq-6.010 y @eq-6.11 de tal forma que
 
@@ -4698,9 +4699,9 @@ $$
   |g(Y(s-))-g(X(s-))|^2 & \leq L_g|Y(s-)-X(s-)|^2,\\ 
   |h(Y(s-))-h(X(s-))|^2 & \leq L_h|Y(s-)-X(s-)|^2. 
 \end{aligned}
-$$ {#eq-6.178}
+$$ {#eq-6.177}
 
-Sustituyendo @eq-6.177 y @eq-6.178 en la @eq-6.176 se tiene
+Sustituyendo @eq-6.176 y @eq-6.177 en la @eq-6.175 se tiene
 
 $$
 \begin{aligned}
@@ -4714,15 +4715,15 @@ $$
   & \qquad + (L_g+2\lambda L_h)\int_0^t |Y(s-)-X(s-)|^2ds\\ 
   & \qquad +M_1(t)+M_2(t)+M_3(t).
 \end{aligned}
-$$ {#eq-6.179}
+$$ {#eq-6.178}
 
-Usando el @lem-young para el primer término de la @eq-6.179 tenemos
+Usando el @lem-young para el primer término de la @eq-6.178 tenemos
 
 $$
 2E(s-)(f_{\lambda}(Y(s-))-f_{\lambda}(\overline{Y}(s-)))\leq |f_{\lambda}(Y(s-))-f_{\lambda}(\overline{Y}(s-))|^2+|E(s-)|^2.
 $$
 
-Sustituyendo esto en la @eq-6.179 tenemos
+Sustituyendo esto en la @eq-6.178 tenemos
 
 $$
 \begin{aligned}
@@ -4732,7 +4733,7 @@ $$
   & \qquad + (L_g+2\lambda L_h)\int_0^t |Y(s-)-X(s-)|^2ds\\ 
   & \qquad +M_1(t)+M_2(t)+M_3(t).
 \end{aligned}
-$$ {#eq-6.180}
+$$ {#eq-6.179}
 
 Usando la hipótesis dada en la @eq-6.13 para el término de deriva, podemos afirmar que existe $D>0$ y $q\in\mathbb{Z}$, tal que es posible acotarlo de la siguiente forma
 
@@ -4740,7 +4741,7 @@ $$
 |f_{\lambda}(Y(s-))-f_{\lambda}(\overline{Y}(s-))|^2\leq D\left(1+|Y(s-)|^q+|\overline{Y}(s-)|^q\right)|Y(s-)-\overline{Y}(s-)|^2. 
 $$
 
-Con esto, ordenando la @eq-6.180 y sustituyendo esta cota se tiene
+Con esto, ordenando la @eq-6.179 y sustituyendo esta cota se tiene
 
 $$
 \begin{aligned}
@@ -4751,7 +4752,7 @@ $$
   & \qquad + D \int_0^t \left(1+|Y(s-)|^q+|\overline{Y}(s-)|^q\right)|Y(s-)-\overline{Y}(s-)|^2ds\\
   & \qquad +M_1(t)+M_2(t)+M_3(t).
 \end{aligned}
-$$ {#eq-6.181}
+$$ {#eq-6.180}
 
 Por otro lado, tenemos que $(L_g+2\lambda L_h)>0$, por la forma en que están definidas las constantes $\lambda$, $L_g$ y $L_h$. De la siguiente igualdad, donde recordemos que $E(s-)=\overline{Y}(s-)-X(s-)$, tenemos
 
@@ -4790,7 +4791,7 @@ $$
 \end{aligned}
 $$
 
-Basta notar que $1\leq \left(1+|Y(s-)|^q+|\overline{Y}(s-)|^q\right)$, considerando tambien la desigualdad anterior, podemos obtener en la @eq-6.181 la siguiente cota
+Basta notar que $1\leq \left(1+|Y(s-)|^q+|\overline{Y}(s-)|^q\right)$, considerando tambien la desigualdad anterior, podemos obtener en la @eq-6.180 la siguiente cota
 
 $$
 \begin{aligned}
@@ -4809,7 +4810,7 @@ $$
   & \qquad + D_1\int_0^t\left(1+|Y(s-)|^q+|\overline{Y}(s-)|^q\right)|Y(s-)-\overline{Y}(s-)|^2ds\\ 
   & \qquad + M_1(t)+M_2(t)+M_3(t), 
 \end{aligned}
-$$ {#eq-6.182}
+$$ {#eq-6.181}
 
 donde
 
@@ -4826,13 +4827,13 @@ $$
   & \qquad + D_1\sup_{0\leq s\leq t}\left(\int_0^s\left(1+|Y(u-)|^q+|\overline{Y}(u-)|^q\right)|Y(u-)-\overline{Y}(u-)|^2du\right)\\ 
   & \qquad + \sup_{0\leq s\leq t}M_1(s) + \sup_{0\leq s\leq t} M_2(s) + \sup_{0\leq s\leq t} M_3(t).
 \end{aligned}
-$$ {#eq-6.183}
+$$ {#eq-6.182}
 
 Notemos que tanto la primer integral como la segunda son crecientes en $s$ por lo tanto podemos simplificarlas mediante
 
 $$
 \sup_{0\leq s\leq t}\left(\int_0^s |E(r-)|^2dr\right)= \int_0^t |E(s-)|^2ds. 
-$$ {#eq-6.184}
+$$ {#eq-6.183}
 
 y 
 
@@ -4841,9 +4842,9 @@ $$
 D_1\sup_{0\leq s\leq t} & \left(\int_0^s\left(1+|Y(u-)|^q+|\overline{Y}(u-)|^q\right)|Y(u-)-\overline{Y}(u-)|^2du\right)\\ 
 & = D_1 \int_0^t\left(1+|Y(s-)|^q+|\overline{Y}(s-)|^q\right)|Y(s-)-\overline{Y}(s-)|^2ds.
 \end{aligned}
-$$ {#eq-6.185}
+$$ {#eq-6.184}
 
-Por tanto, sustituyendo la @eq-6.184 y la @eq-6.185 en la @eq-6.183 tenemos
+Por tanto, sustituyendo la @eq-6.183 y la @eq-6.184 en la @eq-6.182 tenemos
 
 $$
 \begin{aligned}
@@ -4862,7 +4863,7 @@ $$
   & \qquad + D_1\mathbb{E}\Bigg[\int_0^t\left(1+|Y(s-)|^q+|\overline{Y}(s-)|^q\right)|Y(s-)-\overline{Y}(s-)|^2ds\Bigg]\\ 
   & \qquad + \mathbb{E}\Bigg[\sup_{0\leq s\leq t}M_1(s)\Bigg] + \mathbb{E}\Bigg[\sup_{0\leq s\leq t} M_2(s)\Bigg] + \mathbb{E}\Bigg[\sup_{0\leq s\leq t} M_3(t)\Bigg].
 \end{aligned}
-$$ {#eq-6.186}
+$$ {#eq-6.185}
 
 Dado que $|E(s-)|^2\geq 0$ y dicho proceso es medible, por el @thm-fubinotonelli se cumple
 
@@ -4870,7 +4871,7 @@ $$
 \mathbb{E}\Bigg[\int_0^t |E(s-)|^2ds\Bigg] = \int_0^t\mathbb{E}\Big[|E(s)|^2\Big]ds. 
 $$
 
-Por otro lado, para el segundo término de @eq-6.186, basta notar que el integrando es no negativo, lo que nos permite aplicar el @thm-fubinotonelli, obteniendo
+Por otro lado, para el segundo término de @eq-6.185, basta notar que el integrando es no negativo, lo que nos permite aplicar el @thm-fubinotonelli, obteniendo
 
 $$
 \begin{aligned}
@@ -4879,7 +4880,7 @@ $$
 \end{aligned}
 $$
 
-La @eq-6.186 queda de acotada mediante
+La @eq-6.185 queda de acotada mediante
 
 $$
 \begin{aligned}
@@ -4888,7 +4889,7 @@ $$
   & \qquad + D_1\int_0^t\mathbb{E}\Bigg[\left(1+|Y(s)|^q+|\overline{Y}(s)|^q\right)|\overline{Y}(s)-Y(s)|^2\Bigg]ds\\ 
   & \qquad + \mathbb{E}\Bigg[\sup_{0\leq s\leq t}M_1(s)\Bigg] + \mathbb{E}\Bigg[\sup_{0\leq s\leq t} M_2(s)\Bigg] + \mathbb{E}\Bigg[\sup_{0\leq s\leq t} M_3(t)\Bigg].
 \end{aligned}
-$$ {#eq-6.187}
+$$ {#eq-6.186}
 
 Por el @lem-6.5 podemos afirmar que existe una constante $E_q^*>0$ la cual es independiente de $\Delta t$ y $N_T$ tal que satisface 
 
@@ -4896,7 +4897,7 @@ $$
 \mathbb{E}\Bigg[\left(1+|Y(s)|^q+|\overline{Y}(s)|^q\right)|\overline{Y}(s)-Y(s)|^2\Bigg]\leq E_q^*\Delta t. 
 $$
 
-Por lo tanto la @eq-6.187 se reduce a la forma 
+Por lo tanto la @eq-6.186 se reduce a la forma 
 
 $$
 \begin{aligned}
@@ -4908,7 +4909,7 @@ $$
   & \qquad + D_1ET \Delta t\\ 
   & \qquad + \mathbb{E}\Bigg[\sup_{0\leq s\leq t}M_1(s)\Bigg] + \mathbb{E}\Bigg[\sup_{0\leq s\leq t} M_2(s)\Bigg] + \mathbb{E}\Bigg[\sup_{0\leq s\leq t} M_3(t)\Bigg]. 
 \end{aligned}
-$$ {#eq-6.192}
+$$ {#eq-6.187}
 
 Usaremos el @thm-BDG para acotar a los procesos $M_1(t)$, $M_2(t)$ y $M_3(t)$, sin embargo es necesario garantizar que dichos procesos son martingalas. Para ello, basta demostrar que sus integrandos pertenecen al espacio $L^2$. 
 
@@ -4920,13 +4921,13 @@ $$
 \mathbb{E}\Big[|X(s)|^4\Big] & \leq \mathbb{E}\Bigg[\sup_{0\leq t\leq T}|X(t)|^p\Bigg]\leq A_2,\\
 \mathbb{E}\Big[|Y(s)-\overline{Y}(s)|^2\Big] & \leq \mathbb{E}\Bigg[\sup_{0\leq t\leq T}|Y(t)-\overline{Y}(t)|^2\Bigg]\leq E_2\Delta t.
 \end{aligned}
-$$ {#eq-agregar01}
+$$ {#eq-6.188}
 
 Para que $M_1(t)$ pertenezca al espacio $L^2$, debemos demostrar que es un martingala cuadrado-integrable. Esto equivale a probar que la esperanza de la integral del cuadrado de su integrando es finita, es decir 
 
 $$
 \mathbb{E}\Bigg[\int_0^t |2E(s)(g(Y(s))-g(X(s)))|^2\, ds\Bigg]<\infty.
-$$ {#eq-agregar02}
+$$ {#eq-6.189}
 
 Haciendo uso de la @eq-6.010 para obtener la siguiente cota al integrando 
 
@@ -4939,7 +4940,7 @@ $$
 \end{aligned}
 $$
 
-Sustituyendo esto en la @eq-agregar02 y aplicar el @thm-fubinotonelli, se obtiene 
+Sustituyendo esto en la @eq-6.189 y aplicar el @thm-fubinotonelli, se obtiene 
 
 $$
 \begin{aligned}
@@ -4959,7 +4960,7 @@ $$
 \end{aligned}
 $$
 
-Al sustituir  esto y usar la independencia entre los procesos $|E(s)|^2$ y $|Y(s)-\overline{Y}(s)|^2$ además de usar también las cotas definidas en la @eq-agregar01 se afirma que 
+Al sustituir  esto y usar la independencia entre los procesos $|E(s)|^2$ y $|Y(s)-\overline{Y}(s)|^2$ además de usar también las cotas definidas en la @eq-6.188 se afirma que 
 
 $$
 \begin{aligned}
@@ -5016,7 +5017,7 @@ Comenzando con el proceso $M_1(t)$, aplicamos el @thm-BDG con exponente $q=1$. D
 
 $$
 \mathbb{E}\left[\sup_{0\leq s\leq t}|M_1(s)|\right] \leq C_1\mathbb{E}\left[[ M_1]_t^{1/2}\right],
-$$ {#eq-6.193}
+$$ {#eq-6.190}
 
 donde $[ M_1]_t$ está denotando a la variación de dicho proceso, la cuál está dada por la integral de Lebesgue del cuadrado del integrando estocástico, es decir
 
@@ -5057,7 +5058,7 @@ Por lo tanto, tomando raíz cuadrada y usando su propiedad distributiva es posib
 
 $$
 [ M_1]_t^{1/2}\leq \sqrt{8L_g}\left(\sup_{0\leq r\leq t}|E(r)|^2\int_0^t\Big(|Y(s-)-\overline{Y}(s-)|^2+|E(s-)|^2\Big)ds\right)^{1/2}.
-$$ {#eq-6.194}
+$$ {#eq-6.191}
 
 Aplicaremos el @lem-young en su versión generalizada, dado $\varepsilon>0$, el cuál definiremos más adelante, se satisface lo siguiente
 
@@ -5069,7 +5070,7 @@ $$
 \end{aligned}
 $$
 
-Sustituyendo esto y la @eq-6.194 en la @eq-6.193 tenemos
+Sustituyendo esto y la @eq-6.191 en la @eq-6.190 tenemos
 
 $$
 \begin{aligned}
@@ -5079,9 +5080,9 @@ $$
 & = \frac{C_1 2\sqrt{2L_g}}{2\varepsilon}\mathbb{E}\Bigg[\sup_{0\leq s\leq t}|E(s)|^2\Bigg]\\ 
 & \qquad\quad + \frac{C_1 2\sqrt{2L_g}\varepsilon}{2}\mathbb{E}\Bigg[\int_0^t \Big(|Y(s-)-\overline{Y}(s-)|^2+|E(s-)|^2ds\Big)\Bigg].
 \end{aligned}
-$$ {#eq-6.195}
+$$ {#eq-6.192}
 
-Aplicando el @thm-fubinotonelli al segundo término de la @eq-6.195 se tiene
+Aplicando el @thm-fubinotonelli al segundo término de la @eq-6.192 se tiene
 
 $$
 \begin{aligned}
@@ -5101,7 +5102,7 @@ $$
 & \qquad\quad + 12C_1^2L_g\int_0^t \mathbb{E}\Big[|E(s-)|^2ds\Big]\\ 
 & \qquad\quad + 12C_1^2L_g\int_0^t \mathbb{E}\Big[|Y(s-)-\overline{Y}(s-)|^2\Big]ds. 
 \end{aligned}
-$$ {#eq-6.196}
+$$ {#eq-6.193}
 
 Notemos que para $s\in [0,t]\subset [0,T]$ se satisface
 
@@ -5116,9 +5117,9 @@ $$
 \mathbb{E}\Big[|Y(s-)-\overline{Y}(s-)|^2\Big] & \leq \mathbb{E}\Big[\sup_{0\leq t\leq T}|Y(t-)-\overline{Y}(t-)|^2\Big]\\ 
 & \leq E_2\Delta t. 
 \end{aligned}
-$$ {#eq-6.197}
+$$ {#eq-6.194}
 
-Por lo tanto, de la @eq-6.196 se tiene
+Por lo tanto, de la @eq-6.193 se tiene
 
 $$
 \begin{aligned}
@@ -5130,13 +5131,13 @@ $$
 & \qquad\quad + 12C_1^2L_g\int_0^t \mathbb{E}\Big[|E(s)|^2ds\Big]\\ 
 & \qquad\quad + 12C_1^2L_g T E_2\Delta t.
 \end{aligned}
-$$ {#eq-6.198}
+$$ {#eq-6.195}
 
 Usaremos un procedimiento similar para acotar el proceso $M_2(t)$. Por @thm-BDG, existe una constante $C_2>0$ independiente de $\Delta t$ tal que
 
 $$
 \mathbb{E}\Bigg[\sup_{0\leq s\leq t}|M_2(s)|\Bigg]\leq C_2\mathbb{E}\Big[[ M_2]_t^{1/2}\Big]. 
-$$ {#eq-6.199}
+$$ {#eq-6.196}
 
 Para una integral estocástica con respecto al proceso de Poisson compensado $\widetilde{N}(s)$; la variación cuadratica $[ M_2]_t$ se obtiene por el @thm-doobmeyer, obteniendo en nuestro caso
 
@@ -5148,7 +5149,7 @@ Dado que el coeficiente de salto $h$ también cumple con la condición de Lipsch
 
 $$
 [ M_2]_t^{1/2} = \sqrt{8\lambda L_h}\left(\sup_{0\leq s\leq t}|E(s)|^2\int_0^t |Y(s-)-\overline{Y}(s-)|^2+|E(s-)|^2ds\right)^{1/2}.
-$$ {#eq-6.200}
+$$ {#eq-6.197}
 
 Usando el @lem-young en su versión generalizada, para $\delta>0$ se satisface
 
@@ -5159,7 +5160,7 @@ $$
 \end{aligned}
 $$
 
-Sustituyendo lo anterior y la @eq-6.200 en la @eq-6.199 obtenemos
+Sustituyendo lo anterior y la @eq-6.197 en la @eq-6.196 obtenemos
 
 $$
 \begin{aligned}
@@ -5173,7 +5174,7 @@ $$
 \end{aligned}
 $$
 
-Definiendo a $\delta=6C_2\sqrt{2\lambda L_h}$, usando la @eq-6.197, la expresión anterior se reduce a
+Definiendo a $\delta=6C_2\sqrt{2\lambda L_h}$, usando la @eq-6.194, la expresión anterior se reduce a
 
 $$
 \begin{aligned}
@@ -5184,13 +5185,13 @@ $$
 & \qquad + 12C_2^2\lambda L_h\int_0^t \mathbb{E}\Big[|E(s-)|^2\Big]ds\\ 
 & \qquad + 12C_2^2\lambda L_h T E_2\Delta t. 
 \end{aligned}
-$$ {#eq-6.201}
+$$ {#eq-6.198}
 
 Por último, acotaremos el proceso $M_3(t)$, por el @thm-BDG, existe una constante $C_3>0$ tal que
 
 $$
 \mathbb{E}\Bigg[\sup_{0\leq s\leq t}|M_3(s)|\Bigg]\leq C_3\mathbb{E}\Big[[ M_3]_t^{1/2}\Big],
-$$ {#eq-6.202}
+$$ {#eq-6.199}
 
 donde de igual manera que con el proceso $M_2(t)$, la variación cuadrática de $M_3(t)$ está dada por la siguiente integral
 
@@ -5217,7 +5218,7 @@ $$
 & \leq 2\sqrt{2\lambda}L_h\Bigg[\Bigg(\int_0^t |Y(s-)-\overline{Y}(s-)|^4ds\Bigg)^{1/2}\\ 
 & \qquad\qquad\qquad + \Bigg(\int_0^t |E(s-)|^4ds\Bigg)^{1/2}\Bigg].
 \end{aligned}
-$$ {#eq-6.203}
+$$ {#eq-6.200}
 
 El término $|E(s-)|^4$ podemos acotarlo de la siguiente forma
 
@@ -5231,7 +5232,7 @@ $$
 |Y(s-)-\overline{Y}(s-)|^4 \leq \Bigg(\sup_{0\leq r\leq t}|Y(r)-\overline{Y}(r)|^2\Bigg)^2. 
 $$
 
-Sustituyendo ambas cotas en @eq-6.203 tenemos
+Sustituyendo ambas cotas en @eq-6.200 tenemos
 
 $$
 \begin{aligned}
@@ -5240,7 +5241,7 @@ $$
 & \leq  2\sqrt{2\lambda}L_h\Bigg[\Bigg(\Bigg(\sup_{0\leq r\leq t}|E(r)|^2\Bigg)\int_0^t |E(s-)|^2ds\Bigg)^{1/2}\\ 
 & \qquad\qquad\qquad + \sqrt{T}\sup_{0\leq r\leq t}|Y(r)-\overline{Y}(r)|^2\Bigg].
 \end{aligned}
-$$ {#eq-6.204}
+$$ {#eq-6.201}
 
 Usamos nuevamente por el @lem-young, para $\mu>0$ se cumple
 
@@ -5248,7 +5249,7 @@ $$
 \Bigg(\Bigg(\sup_{0\leq r\leq t}|E(r)|^2\Bigg)\int_0^t |E(s-)|^2ds\Bigg)^{1/2}\leq \frac{1}{2\mu}\sup_{0\leq r\leq t}|E(r)|^2+\frac{\mu}{2}\int_0^t |E(s-)|^2ds.
 $$
 
-Al sustituir y reducir en la @eq-6.204
+Al sustituir y reducir en la @eq-6.201
 
 $$
 \begin{aligned}
@@ -5261,7 +5262,7 @@ $$
 \end{aligned}
 $$
 
-Sustituyendo en @eq-6.202 y usando la propiedad distributiva del valor esperado tenemos
+Sustituyendo en @eq-6.199 y usando la propiedad distributiva del valor esperado tenemos
 
 $$
 \begin{aligned}
@@ -5271,7 +5272,7 @@ $$
 \end{aligned}
 $$
 
-Tomamos a $\mu=6C_3\sqrt{2\lambda}L_h$, al usar la @eq-6.197 y el @thm-fubinotonelli podemos reducir la expresión anterior como se sigue
+Tomamos a $\mu=6C_3\sqrt{2\lambda}L_h$, al usar la @eq-6.194 y el @thm-fubinotonelli podemos reducir la expresión anterior como se sigue
 
 $$
 \begin{aligned}
@@ -5279,9 +5280,9 @@ $$
 & \qquad\quad+ 12(C_3L_h)^2\lambda\int_0^t \mathbb{E}\Big[|E(s-)|^2\Big]ds\\  
 & \qquad\quad + 2C_3\sqrt{2\lambda T}L_hE_2\Delta t.
 \end{aligned}
-$$ {#eq-6.205}
+$$ {#eq-6.202}
 
-Sumando las cotas de la @eq-6.198, @eq-6.201 y @eq-6.205 tenemos que
+Sumando las cotas de la @eq-6.195, @eq-6.198 y @eq-6.202 tenemos que
 
 $$
 \begin{aligned}
@@ -5292,7 +5293,7 @@ $$
 & = \frac{1}{2}\mathbb{E}\Bigg[\sup_{0\leq s\leq t}|E(s)|^2\Bigg] + \overline{A} \int_0^t \mathbb{E}\Big[|E(s-)|^2\Big]ds + \overline{B} \Delta t\\ 
 & \leq \frac{1}{2}\mathbb{E}\Bigg[\sup_{0\leq s\leq t}|E(s)|^2\Bigg] + \overline{D} \int_0^t \mathbb{E}\Big[|E(s-)|^2\Big]ds+ \overline{D} \Delta t, 
 \end{aligned}
-$$ {#eq-6.206}
+$$ {#eq-6.203}
 
 donde
 
@@ -5304,7 +5305,7 @@ $$
 \end{aligned}
 $$
 
-Por lo tanto, de la @eq-6.192
+Por lo tanto, de la @eq-6.187
 
 $$
 \begin{aligned}
@@ -5317,7 +5318,7 @@ $$
   & \leq \mathcal{D}\int_0^t\mathbb{E}\Big[|E(s-)|^2\Big]ds\\ 
   & \qquad +\mathcal{D}\Delta t,
 \end{aligned}
-$$ {#eq-6.207}
+$$ {#eq-6.204}
 
 donde $\mathcal{D}$ se define como
 
@@ -5337,7 +5338,7 @@ $$
 \int_0^t \mathbb{E}\Big[|E(s-)|^2\Big]ds\leq \int_0^t \mathbb{E}\Bigg[\sup_{0\leq u\leq s}|E(u)|^2\Bigg]ds
 $$
 
-La @eq-6.207 queda de la siguiente forma
+La @eq-6.204 queda de la siguiente forma
 
 $$
 \begin{aligned}
@@ -5345,7 +5346,7 @@ $$
   & \leq \mathcal{D} \int_0^t \mathbb{E}\Bigg[\sup_{0\leq u\leq s}|E(u)|^2\Bigg]ds\\ 
   & \qquad +\mathcal{D}\Delta t,
 \end{aligned}
-$$ {#eq-6.208}
+$$ {#eq-6.205}
 
 esto para toda $t\in[0,T]$. Haremos uso del @thm-gronwall, el cuál establece que si una función no negativa y continua, $u(t)$, en el intervalo $[0,T]$, y existen constantes no negativas $\alpha$ y $\beta$ tales que
 
@@ -5353,7 +5354,7 @@ $$
 u(t)\leq \alpha +\beta\int_0^t u(s)ds, \qquad\forall t\in[0,T],
 $$
 
-entonces se garantiza que $u(t)\leq \alpha e^{\beta t}$. Con esto, basta tomar a $\alpha = \mathcal{D}\Delta t$, $\beta= \mathcal{D}$ y $\displaystyle u(t) = \mathbb{E}\Bigg[\sup_{0\leq s\leq t}|E(s)|^2\Bigg]$, aplicando directamente esta desigualdad a la @eq-6.208, se deduce
+entonces se garantiza que $u(t)\leq \alpha e^{\beta t}$. Con esto, basta tomar a $\alpha = \mathcal{D}\Delta t$, $\beta= \mathcal{D}$ y $\displaystyle u(t) = \mathbb{E}\Bigg[\sup_{0\leq s\leq t}|E(s)|^2\Bigg]$, aplicando directamente esta desigualdad a la @eq-6.205, se deduce
 
 $$
 \mathbb{E}\Bigg[\sup_{0\leq s\leq t}|E(s)|^2\Bigg]\leq \mathcal{D}e^{\mathcal{D}t}\Delta t. 
