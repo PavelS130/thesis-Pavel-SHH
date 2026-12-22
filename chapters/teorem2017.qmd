@@ -926,14 +926,14 @@ Sustituyendo todas las expresiones obtenidas en cada paso anterior, se obtiene
 
 $$
   \begin{aligned}
-    |Y_n|^{2p} & \leq 10^{p-1}\Bigg\{|Y_0|^{2p}+ n^{p-1}(4 L_{\lambda}\Delta t)^p\sum\limits_{j=0}^{n-1}|Y_j|^{2p}\\ 
+    |Y_n|^{2p} & \leq 10^{p-1}\Bigg(|Y_0|^{2p}+ n^{p-1}(4 L_{\lambda}\Delta t)^p\sum\limits_{j=0}^{n-1}|Y_j|^{2p}\\ 
     & \quad +(4 L_{\lambda}T)^p + \Bigg|\sum\limits_{j=0}^{n-1}|g(Y_j^*)\Delta W_j|^2\Bigg|^p\\ 
     & \quad + \Bigg|\sum\limits_{j=0}^{n-1}|h(Y_j^*)\Delta \widetilde{N}_j|^2\Bigg|^{p}\\ 
     & \quad + 2^p\left(\frac{1}{\theta}-1\right)^p\left|\sum\limits_{j=0}^{n-1}Y_j\,g(Y_j^*)\Delta W_j\right|^p\\ 
     & \quad + 2^p\left(\frac{1}{\theta}-1\right)^p\left|\sum\limits_{j=0}^{n-1}Y_j\,h(Y_j^*)\Delta\widetilde{N}_j\right|^p\\ 
     & \quad + \left(\frac{2}{\theta}\right)^p\left|\sum\limits_{j=0}^{n-1}Y_j^*\,g(Y_j^*)\Delta W_j\right|^p\\ 
     & \quad + \left(\frac{2}{\theta}\right)^p\left|\sum\limits_{j=0}^{n-1}Y_j^*\,h(Y_j^*)\Delta\widetilde{N}_j\right|^p\\ 
-    & \quad + 2^p\left|\sum\limits_{j=0}^{n-1}g(Y_j^*)\Delta W_j\, h(Y_j^*)\Delta\widetilde{N}_j\right|^p\Bigg\}.
+    & \quad + 2^p\left|\sum\limits_{j=0}^{n-1}g(Y_j^*)\Delta W_j\, h(Y_j^*)\Delta\widetilde{N}_j\right|^p\Bigg).
   \end{aligned}
 $$ {#eq-6.40}
 
@@ -1287,7 +1287,6 @@ $$
   \end{aligned}
 $$ {#eq-6.55}
 
-
 Para acotar el quinto término de @eq-6.42, correspondiente a 
 
 $$
@@ -1337,7 +1336,7 @@ Para el segundo término de @eq-auxiliar002 haremos uso de la @prp-BR, la cual a
 $$
 \begin{aligned}
 \mathbb{E} & \Bigg[\Bigg|\sum_{j=0}^{M-1}|h(Y_j^*)|^2\xi_j\Bigg|^p\Bigg]\\ 
-& \leq C_p\Bigg[\mathbb{E}\Bigg[\Bigg(\sum_{j=0}^{M-1}\mathbb{E\Big[||h(Y_j^*)|^2\xi_j|^2|\mathcal{F}_{t_j}\Big]}\Bigg)^{p/2}\Bigg]\\ 
+& \leq C_p\Bigg[\mathbb{E}\Bigg[\Bigg(\sum_{j=0}^{M-1}\mathbb{E}\Big[||h(Y_j^*)|^2\xi_j|^2|\mathcal{F}_{t_j}\Big]\Bigg)^{p/2}\Bigg]\\ 
 & \qquad\qquad + \sum_{j=0}^{M-1}\mathbb{E}\Big[||h(Y_j^*)|^2\xi_j|^p\Big]\Bigg].
 \end{aligned}
 $$ {#eq-auxiliar004}
@@ -3019,7 +3018,6 @@ $$ {#eq-6.124}
 
 Finalmente, para el quinto término de la @eq-6.121. Recordemos la cota derivada en la @eq-6.110, donde demostramos que la diferencia de saltos está cotada por $K(1+|x|^p)$. Dado que $(1+|x|^p)\leq 2^{(p-2)/2}(1+x^2)^{p/2}$, podemos acotar este término directamente como 
 
-
 $$
 \begin{aligned}
 \lambda((1 & +(x+h(x))^2)^{p/2}-(1+x^2)^{p/2})\\ 
@@ -3037,7 +3035,7 @@ $$
  & \quad + \mathbb{E}\Bigg[\int_0^{t\wedge\tau_N}L_{\lambda}p(1+X(s-)^2)^{p/2}ds\Bigg]\\
  & \quad + \mathbb{E}\Bigg[\int_0^{t\wedge\tau_N}L_{\lambda}p(1+X(s-)^2)^{p/2}ds\Bigg]\\ 
  & \quad + \mathbb{E}\Bigg[\int_0^{t\wedge\tau_N}\frac{p(p-2)(1+L_{\lambda}^2)}{8}(1+X(s-)^2)^{p/2}ds\Bigg]\\ 
- & \quad + \mathbb{E}\Bigg[\int_0^{t\wedge\tau_N}(\lambda K 2^{(p-2)/2}(1+x^2)^{p/2}ds\Bigg].
+ & \quad + \mathbb{E}\Bigg[\int_0^{t\wedge\tau_N}(\lambda K 2^{(p-2)/2})(1+X(s-)^2)^{p/2}ds\Bigg].
 \end{aligned}
 $$ {#eq-6.126}
 
@@ -3262,7 +3260,7 @@ $$
 & = (3+\lambda)L_{\lambda}(1+x^2).
 \end{aligned}
 $$
-  
+
 Entonces la @eq-6.138 se reduce a
 
 $$
@@ -3397,7 +3395,6 @@ M_{\widetilde{N},1}(\tau) & : = \int_0^{\tau} X(s-)h(X(s-))\,d\widetilde{N}(s)\\
 M_{\widetilde{N},2}(\tau) & : = \int_0^{\tau} h(X(s-))^2\,d\widetilde{N}(s). 
 \end{aligned}
 $$
-
 
 Afirmamos que dichos procesos son martingalas. Para ello, desmotraremos que sus integrandos pertenecen al espacio $L^2$. Haciendo uso de la cota de crecimiento lineal dada por la @eq-6.19, podemos acotar los cuadrados de nuestros integrandos de la siguiente manera
 
